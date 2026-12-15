@@ -1,0 +1,62 @@
+name: QA run in CI
+
+# Runs the deterministic steps of a QA run headless in CI and uploads the run folder, so an agent
+# (in any tool) can continue from the downloaded files exactly as after a local run.
+#   steps = "execute"           -> `qa chunk` (if needed) + `qa run-chunk` for every chunk
+#   steps = "run-chunk chunk-02" or "snapshot home goto:/ ; verify-trace"  -> those qa commands, in order
+# Dispatch it on the branch that holds the run folder.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run id (folder under qa-runs/)
+        required: true
+      steps:
+        description: '"execute", or qa commands separated by ";"'
+        required: true
+        default: execute
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      QA_RUN: ${{ inputs.run_id }}
+      STEPS: ${{ inputs.steps }}
+      BASE_URL: ${{ vars.BASE_URL || 'https://practicesoftwaretesting.com' }}
+      API_URL: ${{ vars.API_URL || 'https://api.practicesoftwaretesting.com' }}
+      BROWSERS: ${{ vars.BROWSERS || 'chromium' }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Run qa steps
+        run: |
+          set -u
+          if [ "$STEPS" = "execute" ]; then
+            test -f "qa-runs/$QA_RUN/03-execute/chunks.json" || npm run qa -- chunk
+            ids=$(node -e "console.log(require('./qa-runs/'+process.env.QA_RUN+'/03-execute/chunks.json').map(c=>c.id).join(' '))")
+            for id in $ids; do npm run qa -- run-chunk "$id"; done
+          else
+            IFS=';' read -ra cmds <<< "$STEPS"
+            for c in "${cmds[@]}"; do
+              c="$(echo "$c" | xargs)"; [ -z "$c" ] && continue
+              echo "::group::qa $c"; eval "npm run qa -- $c" || echo "::warning::qa $c exited with $?"; echo "::endgroup::"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-run-${{ inputs.run_id }}
+          path: qa-runs/${{ inputs.run_id }}
+          include-hidden-files: true
+          retention-days: 14

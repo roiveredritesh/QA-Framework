@@ -11,6 +11,7 @@ import { buildReport, checkReport, type ReportData } from './lib/report.ts';
 import { checkpoint, initRun, recordGate, statusReport, type GateDecision } from './lib/run.ts';
 import { appendLog, assertCanStart, listRuns, readState, resolveRun, setPhase, upsertItem, writeState, PHASES, type Phase, type PhaseStatus, type ItemStatus } from './lib/state.ts';
 import { syncAdapters } from './lib/sync.ts';
+import { parseSteps, snapshot } from './lib/snapshot.ts';
 import { QaError, ROOT, nowIso, parseArgs, readJson } from './lib/util.ts';
 
 const HELP = `qa: deterministic helper for the QA framework. Usage: npm run qa -- <command> [options]
@@ -39,6 +40,11 @@ Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
 Plan
   lint-cases [--drafts] [--write]  Validate cases (test-plan.md, or 01-plan/cases/*.md with --drafts);
                                    --write also writes 01-plan/traceability.md.
+  snapshot <name> <step>... [--base-url URL]
+                                   Headless read-only page snapshot (test ids, headings, ARIA) into
+                                   01-plan/exploration/<name>.snapshot.md. Steps: goto:/path click:<test-id>
+                                   fill:<test-id>=text press:<test-id>=Enter snap:<label>. Use when no
+                                   Playwright MCP is available (e.g. in CI).
 Generate
   batches [--force]                Split approved cases into writer batches.
   verify-trace                     Every approved case maps to exactly one test (playwright --list).
@@ -191,6 +197,16 @@ async function main(argv: string[]): Promise<number> {
       for (const e of res.errors) out(`ERROR ${e}`);
       for (const w of res.warnings) out(`WARN  ${w}`);
       return res.errors.length ? 1 : 0;
+    }
+    case 'snapshot': {
+      const dir = run();
+      const [name, ...stepSpecs] = pos;
+      if (!name || !stepSpecs.length) throw new QaError('Usage: snapshot <name> <step>...');
+      const base = typeof args['base-url'] === 'string' ? args['base-url'] : process.env.BASE_URL;
+      if (!base) throw new QaError('Set BASE_URL or pass --base-url');
+      const file = await snapshot(dir, name, base, parseSteps(stepSpecs));
+      out(`wrote ${file.replace(ROOT + '/', '')}`);
+      return 0;
     }
     case 'batches': {
       const dir = run();
