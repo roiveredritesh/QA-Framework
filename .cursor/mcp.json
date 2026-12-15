@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "atlassian": { "url": "https://mcp.atlassian.com/v2/mcp" },
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
+  }
+}

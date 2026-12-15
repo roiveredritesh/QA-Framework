@@ -1,6 +1,6 @@
 # QA Framework: Architecture and Implementation Plan
 
-Status: **Draft for review** (no implementation yet)
+Status: **Approved** 2026-12-15; implementation in progress (see milestones §11)
 Date: 2026-12-15 (rev 2: Jira via Atlassian MCP, setup check, Copilot in VS Code, demo pilot)
 
 ## 1. Goal
@@ -239,7 +239,7 @@ Resume works across tools: start in Claude Code, resume in Cursor, finish in Cop
 | Project instructions | `CLAUDE.md` (can import `AGENTS.md`) | `AGENTS.md`, `.cursor/rules/*.mdc` | `AGENTS.md` or `.github/copilot-instructions.md` |
 | Custom agents/subagents | `.claude/agents/*.md` | `.cursor/agents/*.md` (also reads `.claude/agents/`; `.cursor` wins on name clash) | `.github/agents/*.agent.md` |
 | Per-agent model | `model: sonnet / haiku / <full id>` | `model: <model id>`; **known bug: subagent model not always honored** | `model:` (name or preference list), subject to plan/org policy |
-| Subagent nesting | Yes, up to 3 levels below main | Main + direct subagents can spawn; grandchildren can't | Copilot harness: `task` tool; nesting not documented for it (Local harness needs a setting, max depth 5) |
+| Subagent nesting | Yes, up to 3 levels below main by default; `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` can lower it (cloud sessions set 1, seen in M0) | Main + direct subagents can spawn; grandchildren can't | Copilot harness: `task` tool; nesting not documented for it (Local harness needs a setting, max depth 5) |
 | Skills (`SKILL.md`) | `.claude/skills/` | `.agents/skills/`, `.cursor/skills/`, also `.claude/skills/` | `.github/skills/` (Copilot harness) |
 | Slash commands | skills (user-invocable) | skills `/skill-name` | skills `user-invocable` / `.github/prompts/*.prompt.md` |
 | Hide worker agents from picker | n/a | n/a | `user-invocable: false` |

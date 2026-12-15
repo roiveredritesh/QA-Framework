@@ -1,0 +1,5 @@
+{
+  "_comment": "Tier -> model per tool. Cursor and Copilot values are best guesses until M0 confirms them; edit here, then run `node spike/build-adapters.mjs`.",
+  "sonnet": { "claude-code": "sonnet", "cursor": "claude-sonnet-5-5", "copilot": ["Claude Sonnet 5.5 (copilot)"] },
+  "haiku":  { "claude-code": "haiku",  "cursor": "claude-haiku-5-5",  "copilot": ["Claude Haiku 5.5 (copilot)"] }
+}
