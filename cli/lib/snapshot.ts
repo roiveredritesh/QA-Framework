@@ -25,7 +25,7 @@ interface Page {
   waitForTimeout(ms: number): Promise<void>;
   title(): Promise<string>;
   url(): string;
-  getByTestId(id: string): { first(): { click(): Promise<void>; fill(v: string): Promise<void>; press(k: string): Promise<void> } };
+  getByTestId(id: string): { first(): { click(o?: object): Promise<void>; fill(v: string, o?: object): Promise<void>; press(k: string, o?: object): Promise<void> } };
   locator(sel: string): { ariaSnapshot(): Promise<string> };
   evaluate<T>(fn: (attr: string) => T, arg: string): Promise<T>;
 }
@@ -72,10 +72,18 @@ export async function snapshot(runDir: string, name: string, baseUrl: string, st
       if (s.kind === 'goto') {
         await page.goto(s.target!, { waitUntil: 'domcontentloaded', timeout: 30_000 });
         await snap(`goto ${s.target}`);
-      } else if (s.kind === 'click') await page.getByTestId(s.target!).first().click();
-      else if (s.kind === 'fill') await page.getByTestId(s.target!).first().fill(s.value ?? '');
-      else if (s.kind === 'press') await page.getByTestId(s.target!).first().press(s.value ?? 'Enter');
-      else await snap(s.target || 'snapshot');
+      } else if (s.kind === 'snap') await snap(s.target || 'snapshot');
+      else {
+        // A missing element is a finding, not a crash: note it and keep exploring.
+        try {
+          const el = page.getByTestId(s.target!).first();
+          if (s.kind === 'click') await el.click({ timeout: 8_000 });
+          else if (s.kind === 'fill') await el.fill(s.value ?? '', { timeout: 8_000 });
+          else await el.press(s.value ?? 'Enter', { timeout: 8_000 });
+        } catch (e) {
+          sections.push(`> Step \`${s.kind}:${s.target}\` failed: ${String((e as Error).message).split('\n')[0]}\n`);
+        }
+      }
     }
   } finally {
     await browser.close();

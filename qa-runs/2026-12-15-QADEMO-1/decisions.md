@@ -1,0 +1,8 @@
+# Decisions
+
+Every gate decision, with the approver's own words.
+
+## 2026-12-15T06:21:21Z · gate intake: approved
+
+- **By:** Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
+- **Words:** Merge all the PR by yourself and complete all the tasks as per our plan
