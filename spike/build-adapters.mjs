@@ -17,7 +17,7 @@ const yaml = (obj) =>
   '---\n' +
   Object.entries(obj)
     .filter(([, v]) => v !== undefined)
-    .map(([k, v]) => `${k}: ${Array.isArray(v) ? JSON.stringify(v) : typeof v === 'string' && /[:#'"\[\]{}]/.test(v) ? JSON.stringify(v) : v}`)
+    .map(([k, v]) => `${k}: ${Array.isArray(v) ? JSON.stringify(v) : typeof v === 'string' && /[:#'"[\]{}]/.test(v) ? JSON.stringify(v) : v}`)
     .join('\n') +
   '\n---\n';
 

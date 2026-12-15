@@ -10,7 +10,6 @@ import { ApiClient } from '../api/client.ts';
 type Fixtures = { api: APIRequestContext; apiClient: ApiClient };
 
 export const test = base.extend<Fixtures>({
-  // eslint-disable-next-line no-empty-pattern
   api: async ({}, use) => {
     const ctx = await pwRequest.newContext({
       baseURL: process.env.API_URL || 'https://api.practicesoftwaretesting.com',

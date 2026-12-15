@@ -45,7 +45,7 @@ function worst(outcomes: string[]): string {
   return 'passed';
 }
 
-export function buildReportData(runDir: string, merged: FlatResult[], perChunk: FlatResult[], cases: TestCase[], triage: Map<string, TriageEntry>, state: RunState, root = ROOT): ReportData {
+export function buildReportData(runDir: string, merged: FlatResult[], perChunk: FlatResult[], cases: TestCase[], triage: Map<string, TriageEntry>, state: RunState): ReportData {
   const acs = loadAcs(runDir);
   const attachmentsByKey = new Map(perChunk.map((r) => [`${r.id}|${r.project}`, r.attachments]));
   const results = merged.map((r) => {
@@ -241,7 +241,7 @@ export function buildReport(runDir: string, opts: { skipHtml?: boolean } = {}, r
   });
   const triage = new Map<string, TriageEntry>();
   for (const c of chunks) for (const t of parseTriage(parseFrontMatter(readText(chunkFilePath(runDir, c.id))).body)) triage.set(t.key, t);
-  const data = buildReportData(runDir, merged, perChunk, loadPlanCases(runDir), triage, state, root);
+  const data = buildReportData(runDir, merged, perChunk, loadPlanCases(runDir), triage, state);
   const reportDir = join(runDir, '04-report');
   writeJson(join(reportDir, 'report-data.json'), { ...data, results: data.results.map(({ screenshot, ...r }) => ({ ...r, hasScreenshot: !!screenshot })) });
   if (!opts.skipHtml) {

@@ -78,7 +78,7 @@ function rel(root: string, p: string): string {
   return relative(root, p).split('\\').join('/');
 }
 
-export function factsTable(results: FlatResult[], runDir: string, root = ROOT): string {
+export function factsTable(results: FlatResult[], runDir: string): string {
   return mdTable(
     ['Case', 'Test', 'Location', 'Outcome', 'Duration', 'Error', 'Evidence'],
     results.map((r) => [
@@ -133,7 +133,7 @@ export function runChunk(runDir: string, id: string, root = ROOT): { counts: Ret
   const report = readJson<PwReport>(jsonPath);
   const results = flattenResults(report, root);
   const c = counts(results);
-  const facts = factsTable(results, runDir, root);
+  const facts = factsTable(results, runDir);
   const failures = results.filter((r) => r.outcome === 'failed' || r.outcome === 'flaky');
   const existing = parseFrontMatter(readText(chunkFilePath(runDir, id))).body;
   const oldTriage = existing.includes('## Triage') ? existing.slice(existing.indexOf('## Triage')) : '';
@@ -198,7 +198,7 @@ export function verifyChunk(runDir: string, id: string, root = ROOT): string[] {
   if (!existsSync(jsonPath)) return [`${id}: raw results missing (${rel(runDir, jsonPath)}); rerun the chunk`];
   const results = flattenResults(readJson<PwReport>(jsonPath), root);
   const c = counts(results);
-  const facts = factsTable(results, runDir, root);
+  const facts = factsTable(results, runDir);
   const between = body.split(FACTS_START)[1]?.split(FACTS_END)[0]?.trim() ?? '';
   if (between !== facts.trim()) problems.push(`${id}: results table was edited or does not match the JSON`);
   if (data.facts_sha256 !== sha256(facts)) problems.push(`${id}: facts hash mismatch`);
