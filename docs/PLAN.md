@@ -339,7 +339,7 @@ There is no real app or ticket yet, so the pilot uses **Toolshop** ([practicesof
 - It has public test accounts and its source is on GitHub ([testsmith-io/practice-software-testing](https://github.com/testsmith-io/practice-software-testing)), so we can run it locally if the shared instance is slow.
 - Facts from [API Challenges' Toolshop page](https://apichallenges.com/practice-sites/apps/toolshop). The database is shared, so tests must create their own data and use no real personal data.
 
-Sample tickets, created as real issues in a Jira project for the pilot (e.g. key `QADEMO`) so the Atlassian MCP path is exercised end to end:
+Sample tickets, stored in the repo as `pilot/tickets/QADEMO-*.md` and fed in as pasted input, so the pilot needs no Jira project. Ritesh will test the Atlassian MCP path on his own setup and report which fallbacks are needed:
 
 **QADEMO-1 · Customer can search, filter and add a product to the cart** (scope: web)
 - AC1: Searching "pliers" shows only products whose name contains "pliers".
@@ -376,8 +376,8 @@ Answered 2026-12-15: Jira comes through the **Atlassian MCP server** with a setu
 
 Still open:
 
-1. **Pilot Jira project**: can we create a small Jira project (e.g. `QADEMO`) on your Atlassian site for the three sample tickets, or should the pilot use pasted tickets?
-2. **Pilot app**: OK to use Toolshop (§11.1) for the pilot?
+1. **Pilot app**: OK to use Toolshop (§11.1) for the pilot?
+2. **Atlassian MCP fallbacks**: Ritesh is testing the MCP on his setup and will report which fallbacks are needed.
 3. **CI**: should runs also be executable headless in CI (GitHub Actions) without an AI tool, using only the `qa` CLI on already-approved tests?
 4. **Browsers/devices**: Chromium only, or Chromium + Firefox + WebKit (+ mobile viewports)?
 5. **Auto-healing** in Execute: allowed (1 attempt, test defects only, shown at Gate 3), or report-only?
