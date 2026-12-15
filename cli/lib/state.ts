@@ -66,6 +66,17 @@ export function resolveRun(explicit?: string | boolean, root = ROOT): string {
   return runDir(open.id, root);
 }
 
+/** Folder name under tests/specs/<ui|api>/ that holds this run's specs. */
+export function specSlug(state: RunState): string {
+  return String(state.slug || state.run_id).toLowerCase();
+}
+
+/** Keep only tests that belong to this run (path contains /<slug>/). */
+export function ownTests<T extends { file: string }>(state: RunState, tests: T[]): T[] {
+  const slug = `/${specSlug(state)}/`;
+  return tests.filter((t) => `/${t.file}`.includes(slug));
+}
+
 export function readState(dir: string): RunState {
   const text = readText(join(dir, 'state.md'));
   if (!text) throw new QaError(`No state.md in ${dir}`);

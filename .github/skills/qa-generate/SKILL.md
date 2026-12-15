@@ -39,7 +39,8 @@ object at once; give batches that share a page object to the same round sequenti
 > Write Playwright tests for batch `<batch-id>` of run `RUN`. Cases: `<TC ids>` in `RUN/01-plan/test-plan.md`
 > (area `<area>`). Scope `<scope>`. Follow `.claude/skills/qa-generate/reference/conventions.md`
 > (Copilot: `.github/skills/qa-generate/reference/conventions.md`). Put specs in
-> `tests/specs/<ui|api>/<run-slug>/<area-slug>.spec.ts`. Write `RUN/02-generate/batches/<batch-id>.md`
+> `tests/specs/<ui|api>/<run-slug>/<area-slug>.<batch-id>.spec.ts` (one file per batch, so writers never
+> edit the same spec). Write `RUN/02-generate/batches/<batch-id>.md`
 > from the batch-report template. Reply in one line.
 
 Mark the item `in_progress` before starting it.

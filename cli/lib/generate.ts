@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { loadPlanCases, type TestCase } from './cases.ts';
 import { loadConfig } from './config.ts';
 import { listTests, type FlatTest } from './playwright.ts';
-import { readState, upsertItem, appendLog } from './state.ts';
+import { readState, upsertItem, appendLog, ownTests, specSlug } from './state.ts';
 import { QaError, ROOT, mdTable, readJson, writeJson, writeText } from './util.ts';
 
 export interface Batch { id: string; area: string; type: string; cases: string[] }
@@ -95,13 +95,14 @@ export function checkTrace(cases: TestCase[], tests: FlatTest[], scope: string):
 export function verifyTrace(runDir: string, root = ROOT): TraceResult {
   const state = readState(runDir);
   const cases = loadPlanCases(runDir);
-  const { tests } = listTests(join(runDir, '02-generate', 'list.json'), [], root);
+  const { tests: all } = listTests(join(runDir, '02-generate', 'list.json'), [], root);
+  const tests = ownTests(state, all);
   const res = checkTrace(cases, tests, state.scope);
   writeText(
     join(runDir, '02-generate', 'trace-check.md'),
     `# Trace check
 
-Written by \`qa verify-trace\` from \`playwright test --list\`. Every approved case must map to exactly one test.
+Written by \`qa verify-trace\` from \`playwright test --list\`, for specs under \`tests/specs/*/${specSlug(state)}/\`. Every approved case must map to exactly one test.
 
 **Result: ${res.errors.length ? `FAIL (${res.errors.length} errors)` : 'PASS'}** · ${cases.length} cases · ${tests.length} test runs listed (tests × projects)
 

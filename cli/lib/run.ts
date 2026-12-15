@@ -40,6 +40,8 @@ export function initRun(opts: InitOptions, root = ROOT): string {
 
   const title = opts.title || (source.type === 'jira' ? source.ref : runId);
   const state = newState({ runId, title, tool, mode, source, scope: opts.scope as RunState['scope'] });
+  // Specs for this run live under tests/specs/<ui|api>/<slug>/, so case ids only need to be unique per ticket.
+  state.slug = refSlug.toLowerCase();
   writeState(dir, state, '## Log\n');
   appendLog(dir, 'qa init', `run created (tool ${tool}, mode ${mode}: ${reason})`);
 

@@ -10,8 +10,8 @@ tests/
   pages/<Name>Page.ts       # Page Object Model, one class per page or component
   api/<resource>.ts         # typed API helpers; api/client.ts is the shared client
   api/schemas.ts            # response shape checks
-  specs/ui/<run-slug>/<area>.spec.ts
-  specs/api/<run-slug>/<area>.spec.ts
+  specs/ui/<run-slug>/<area>.<batch-id>.spec.ts
+  specs/api/<run-slug>/<area>.<batch-id>.spec.ts
 ```
 
 `<run-slug>` is the ticket key in lower case (e.g. `qademo-1`), so suites from different tickets stay apart.

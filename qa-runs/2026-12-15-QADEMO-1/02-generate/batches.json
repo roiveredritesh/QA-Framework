@@ -1,0 +1,53 @@
+[
+  {
+    "id": "batch-01",
+    "area": "Product search",
+    "type": "UI",
+    "cases": [
+      "TC-001",
+      "TC-002",
+      "TC-003"
+    ]
+  },
+  {
+    "id": "batch-02",
+    "area": "Category filter and price sort",
+    "type": "UI",
+    "cases": [
+      "TC-020",
+      "TC-021",
+      "TC-022"
+    ]
+  },
+  {
+    "id": "batch-03",
+    "area": "Add to cart from product page",
+    "type": "UI",
+    "cases": [
+      "TC-040",
+      "TC-041",
+      "TC-042",
+      "TC-043"
+    ]
+  },
+  {
+    "id": "batch-04",
+    "area": "Cart page totals and removal",
+    "type": "UI",
+    "cases": [
+      "TC-060",
+      "TC-061",
+      "TC-062",
+      "TC-063",
+      "TC-064"
+    ]
+  },
+  {
+    "id": "batch-05",
+    "area": "Cart page totals and removal",
+    "type": "UI",
+    "cases": [
+      "TC-065"
+    ]
+  }
+]
