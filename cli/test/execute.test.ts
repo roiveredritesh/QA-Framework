@@ -77,7 +77,7 @@ test('execute pipeline: chunk → run → triage → verify → merge → report
 
   const n = join(dir, '04-report', 'narrative');
   writeFileSync(join(n, 'executive-summary.md'), 'Not ready. 3 passed and 1 failed.');
-  writeFileSync(join(n, 'risk-assessment.md'), '- Search returns stale items.');
+  writeFileSync(join(n, 'risk-assessment.md'), '- Search returns stale items; TC-064 passed, so removal works.');
   writeFileSync(join(n, 'next-steps.md'), '- Dev: fix search.');
   assert.match(checkReport(dir, data).join('\n'), /says "3 passed" but the data says 2/);
   writeFileSync(join(n, 'executive-summary.md'), 'Not ready. 2 passed, 1 failed, 1 skipped (66.7% pass).');

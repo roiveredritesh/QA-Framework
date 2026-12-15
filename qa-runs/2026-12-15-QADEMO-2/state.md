@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-2
 title: QADEMO-2 Products API
 created: 2026-12-15T06:20:43Z
-updated: 2026-12-15T06:44:18Z
+updated: 2026-12-15T06:46:10Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-2.md"}
 scope: api
-phase: execute
+phase: report
 phase_status: awaiting_approval
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"awaiting_approval","report":"pending"}
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"awaiting_approval"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1, AC4; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC2, AC4; TC-020..TC-039"}
@@ -23,6 +23,9 @@ work_items:
   - {"status":"done","id":"chunk-01","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
   - {"status":"done","id":"chunk-02","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
   - {"status":"done","id":"chunk-03","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
+  - {"status":"done","id":"narrative-executive-summary","phase":"report"}
+  - {"status":"done","id":"narrative-risk-assessment","phase":"report"}
+  - {"status":"done","id":"narrative-next-steps","phase":"report"}
 slug: qademo-2
 ---
 
@@ -53,3 +56,8 @@ slug: qademo-2
 - 2026-12-15T06:43:13Z qa verify-chunk: chunk-03 verified
 - 2026-12-15T06:43:48Z qa merge: 18 tests: 18 passed, 0 failed, 0 flaky, 0 skipped
 - 2026-12-15T06:44:18Z phase: execute → awaiting_approval
+- 2026-12-15T06:44:50Z gate: execute approved by Ritesh (decision card in the project thread, 2026-12-15 06:44 UTC)
+- 2026-12-15T06:44:50Z phase: report → in_progress
+- 2026-12-15T06:44:51Z qa report: summary.html and playwright-report built (18 tests)
+- 2026-12-15T06:45:32Z qa report: summary.html and playwright-report built (18 tests)
+- 2026-12-15T06:46:10Z phase: report → awaiting_approval

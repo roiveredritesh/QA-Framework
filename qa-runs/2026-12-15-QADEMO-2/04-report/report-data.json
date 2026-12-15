@@ -1,0 +1,875 @@
+{
+  "generated": "2026-12-15T06:45:31Z",
+  "run": {
+    "run_id": "2026-12-15-QADEMO-2",
+    "title": "QADEMO-2 Products API",
+    "source": {
+      "type": "file",
+      "ref": "pilot/tickets/QADEMO-2.md"
+    },
+    "scope": "api",
+    "tool": "claude-code",
+    "mode": "flat",
+    "created": "2026-12-15T06:20:43Z",
+    "commit": "435f474",
+    "baseUrl": "https://practicesoftwaretesting.com",
+    "apiUrl": "https://api.practicesoftwaretesting.com"
+  },
+  "totals": {
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "passRate": 100,
+    "durationMs": 10285
+  },
+  "acs": [
+    {
+      "id": "AC1",
+      "text": "`GET /products` returns a paginated list with the documented fields.",
+      "cases": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC2",
+      "text": "`GET /products/search?q=<term>` returns only matching products.",
+      "cases": [
+        "TC-020",
+        "TC-021",
+        "TC-022"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC3",
+      "text": "`GET /products/{id}` returns 200 for a valid id and 404 for an unknown id.",
+      "cases": [
+        "TC-040",
+        "TC-041",
+        "TC-042"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC4",
+      "text": "Responses match the schema in the Swagger docs.",
+      "cases": [
+        "TC-005",
+        "TC-006",
+        "TC-023",
+        "TC-024",
+        "TC-025",
+        "TC-043",
+        "TC-044",
+        "TC-045"
+      ],
+      "status": "covered-passing"
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "GET /products returns a paginated list with the documented fields",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product list",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "GET /products with page=2 returns the second page with the same pagination fields",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product list",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "GET /products with a page beyond the last page returns an empty page, not an error",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product list",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "GET /products with a non-numeric or negative page is rejected or handled without a server error",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product list",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "title": "GET /products 200 response has the documented list fields and types",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product list",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "title": "GET /products?page=2 response also matches the list schema",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product list",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-020",
+      "title": "GET /products/search?q=hammer returns only matching products",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product search",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-021",
+      "title": "GET /products/search with a term that matches nothing returns an empty result",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product search",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-022",
+      "title": "Search term is case-insensitive",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product search",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-023",
+      "title": "Search response body matches the Swagger schema for the search response",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product search",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-024",
+      "title": "Search response for a term with special characters is still schema-valid JSON",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product search",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-025",
+      "title": "Search response for an empty q value follows the documented error or result shape",
+      "type": "API",
+      "priority": "P3",
+      "area": "Product search",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-040",
+      "title": "GET /products/{id} returns 200 for a valid id",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product detail",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-041",
+      "title": "GET /products/{id} returns 404 for an unknown id",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product detail",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-042",
+      "title": "GET /products/{id} returns 404, not 200 or 5xx, for boundary and malformed ids",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product detail",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-043",
+      "title": "200 product detail body has the documented fields with the right types",
+      "type": "API",
+      "priority": "P1",
+      "area": "Product detail",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-044",
+      "title": "404 error body is a JSON error object with a message string",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product detail",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-045",
+      "title": "Detail field types are correct for id, numeric and boolean fields",
+      "type": "API",
+      "priority": "P2",
+      "area": "Product detail",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "90413921e36fb8395536-f2968658f180d5140591",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+      "line": 27,
+      "title": "GET /products/{id} returns 200 with the requested product",
+      "project": "api",
+      "tcIds": [
+        "TC-040"
+      ],
+      "tags": [
+        "TC-040",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 733,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=90413921e36fb8395536-f2968658f180d5140591",
+      "hasScreenshot": false
+    },
+    {
+      "id": "90413921e36fb8395536-3dad04da91449b3c5b3b",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+      "line": 33,
+      "title": "GET /products/{id} returns 404 for an unknown id",
+      "project": "api",
+      "tcIds": [
+        "TC-041"
+      ],
+      "tags": [
+        "TC-041",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 368,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=90413921e36fb8395536-3dad04da91449b3c5b3b",
+      "hasScreenshot": false
+    },
+    {
+      "id": "90413921e36fb8395536-3ea6cf2e1b7a330e30f4",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+      "line": 40,
+      "title": "GET /products/{id} returns 404, not 200 or 5xx, for boundary and malformed ids",
+      "project": "api",
+      "tcIds": [
+        "TC-042"
+      ],
+      "tags": [
+        "TC-042",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 1000,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=90413921e36fb8395536-3ea6cf2e1b7a330e30f4",
+      "hasScreenshot": false
+    },
+    {
+      "id": "90413921e36fb8395536-f709ef9aae1a42974be2",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+      "line": 49,
+      "title": "GET /products/{id} 200 body has the documented fields with the right types",
+      "project": "api",
+      "tcIds": [
+        "TC-043"
+      ],
+      "tags": [
+        "TC-043",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 705,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=90413921e36fb8395536-f709ef9aae1a42974be2",
+      "hasScreenshot": false
+    },
+    {
+      "id": "90413921e36fb8395536-428f2b4f7f2654f3c6ee",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+      "line": 55,
+      "title": "GET /products/{id} 404 body is a JSON error object with a message string",
+      "project": "api",
+      "tcIds": [
+        "TC-044"
+      ],
+      "tags": [
+        "TC-044",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 361,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=90413921e36fb8395536-428f2b4f7f2654f3c6ee",
+      "hasScreenshot": false
+    },
+    {
+      "id": "9da0920a7793ba5acacc-2120c32e379ec14a508e",
+      "file": "tests/specs/api/qademo-2/product-detail.batch-06.spec.ts",
+      "line": 5,
+      "title": "product detail id is a string equal to the path id, price is a number, and the boolean flags are booleans",
+      "project": "api",
+      "tcIds": [
+        "TC-045"
+      ],
+      "tags": [
+        "TC-045",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 723,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=9da0920a7793ba5acacc-2120c32e379ec14a508e",
+      "hasScreenshot": false
+    },
+    {
+      "id": "29a904ec83c6c9bd729e-1530e947d4825ac01ee7",
+      "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+      "line": 27,
+      "title": "GET /products list › GET /products returns a paginated list with the documented fields",
+      "project": "api",
+      "tcIds": [
+        "TC-001"
+      ],
+      "tags": [
+        "TC-001",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 505,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=29a904ec83c6c9bd729e-1530e947d4825ac01ee7",
+      "hasScreenshot": false
+    },
+    {
+      "id": "29a904ec83c6c9bd729e-d553e7d2e8cb095902ee",
+      "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+      "line": 40,
+      "title": "GET /products list › GET /products with page=2 returns the second page with the same pagination fields",
+      "project": "api",
+      "tcIds": [
+        "TC-002"
+      ],
+      "tags": [
+        "TC-002",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 1065,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=29a904ec83c6c9bd729e-d553e7d2e8cb095902ee",
+      "hasScreenshot": false
+    },
+    {
+      "id": "29a904ec83c6c9bd729e-55acc6e52ad59d93aed5",
+      "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+      "line": 55,
+      "title": "GET /products list › GET /products with a page beyond the last page returns an empty page, not an error",
+      "project": "api",
+      "tcIds": [
+        "TC-003"
+      ],
+      "tags": [
+        "TC-003",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 702,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=29a904ec83c6c9bd729e-55acc6e52ad59d93aed5",
+      "hasScreenshot": false
+    },
+    {
+      "id": "29a904ec83c6c9bd729e-17c2b093bd10bb9519f1",
+      "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+      "line": 64,
+      "title": "GET /products list › GET /products with a non-numeric or negative page is rejected or handled without a server error",
+      "project": "api",
+      "tcIds": [
+        "TC-004"
+      ],
+      "tags": [
+        "TC-004",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 736,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=29a904ec83c6c9bd729e-17c2b093bd10bb9519f1",
+      "hasScreenshot": false
+    },
+    {
+      "id": "29a904ec83c6c9bd729e-7616a2d86f5364f8d7d8",
+      "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+      "line": 84,
+      "title": "GET /products list › GET /products 200 response has the documented list fields and types",
+      "project": "api",
+      "tcIds": [
+        "TC-005"
+      ],
+      "tags": [
+        "TC-005",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 354,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=29a904ec83c6c9bd729e-7616a2d86f5364f8d7d8",
+      "hasScreenshot": false
+    },
+    {
+      "id": "3b498e4c86b53eeb169a-c2abf5f0774de40a1812",
+      "file": "tests/specs/api/qademo-2/product-list.batch-02.spec.ts",
+      "line": 5,
+      "title": "GET /products?page=2 items and pagination fields match the list schema",
+      "project": "api",
+      "tcIds": [
+        "TC-006"
+      ],
+      "tags": [
+        "TC-006",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 340,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=3b498e4c86b53eeb169a-c2abf5f0774de40a1812",
+      "hasScreenshot": false
+    },
+    {
+      "id": "deb69ee8fad250e0769e-0ac0202d0a03adb5834b",
+      "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+      "line": 5,
+      "title": "search for hammer returns only products whose name contains hammer",
+      "project": "api",
+      "tcIds": [
+        "TC-020"
+      ],
+      "tags": [
+        "TC-020",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 386,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=deb69ee8fad250e0769e-0ac0202d0a03adb5834b",
+      "hasScreenshot": false
+    },
+    {
+      "id": "deb69ee8fad250e0769e-b5044dfcd6e54cd513ad",
+      "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+      "line": 13,
+      "title": "search for a term that matches nothing returns an empty data array",
+      "project": "api",
+      "tcIds": [
+        "TC-021"
+      ],
+      "tags": [
+        "TC-021",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 522,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=deb69ee8fad250e0769e-b5044dfcd6e54cd513ad",
+      "hasScreenshot": false
+    },
+    {
+      "id": "deb69ee8fad250e0769e-c5634f77f8515d5f9d38",
+      "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+      "line": 18,
+      "title": "search term matching is case-insensitive",
+      "project": "api",
+      "tcIds": [
+        "TC-022"
+      ],
+      "tags": [
+        "TC-022",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 683,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=deb69ee8fad250e0769e-c5634f77f8515d5f9d38",
+      "hasScreenshot": false
+    },
+    {
+      "id": "deb69ee8fad250e0769e-be1436d2816d81fbebf2",
+      "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+      "line": 29,
+      "title": "search response body matches the documented search response schema",
+      "project": "api",
+      "tcIds": [
+        "TC-023"
+      ],
+      "tags": [
+        "TC-023",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 390,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=deb69ee8fad250e0769e-be1436d2816d81fbebf2",
+      "hasScreenshot": false
+    },
+    {
+      "id": "deb69ee8fad250e0769e-fd9f2965ddd785df4c90",
+      "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+      "line": 36,
+      "title": "search with special characters returns schema-valid JSON",
+      "project": "api",
+      "tcIds": [
+        "TC-024"
+      ],
+      "tags": [
+        "TC-024",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 381,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=deb69ee8fad250e0769e-fd9f2965ddd785df4c90",
+      "hasScreenshot": false
+    },
+    {
+      "id": "3b1c4cc6b4883b556394-f3ed2136c244455bb6f2",
+      "file": "tests/specs/api/qademo-2/product-search.batch-04.spec.ts",
+      "line": 6,
+      "title": "Product search: empty q value › Search response for an empty q value follows the documented error or result shape",
+      "project": "api",
+      "tcIds": [
+        "TC-025"
+      ],
+      "tags": [
+        "TC-025",
+        "P3"
+      ],
+      "outcome": "passed",
+      "durationMs": 331,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=3b1c4cc6b4883b556394-f3ed2136c244455bb6f2",
+      "hasScreenshot": false
+    }
+  ],
+  "breakdown": {
+    "byArea": {
+      "Product detail": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Product list": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Product search": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byPriority": {
+      "P1": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "P2": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "P3": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byType": {
+      "API": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byProject": {
+      "api": {
+        "total": 18,
+        "passed": 18,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "slowest": [
+    {
+      "title": "GET /products list › GET /products with page=2 returns the second page with the same pagination fields",
+      "project": "api",
+      "durationMs": 1065,
+      "tcIds": [
+        "TC-002"
+      ]
+    },
+    {
+      "title": "GET /products/{id} returns 404, not 200 or 5xx, for boundary and malformed ids",
+      "project": "api",
+      "durationMs": 1000,
+      "tcIds": [
+        "TC-042"
+      ]
+    },
+    {
+      "title": "GET /products list › GET /products with a non-numeric or negative page is rejected or handled without a server error",
+      "project": "api",
+      "durationMs": 736,
+      "tcIds": [
+        "TC-004"
+      ]
+    },
+    {
+      "title": "GET /products/{id} returns 200 with the requested product",
+      "project": "api",
+      "durationMs": 733,
+      "tcIds": [
+        "TC-040"
+      ]
+    },
+    {
+      "title": "product detail id is a string equal to the path id, price is a number, and the boolean flags are booleans",
+      "project": "api",
+      "durationMs": 723,
+      "tcIds": [
+        "TC-045"
+      ]
+    },
+    {
+      "title": "GET /products/{id} 200 body has the documented fields with the right types",
+      "project": "api",
+      "durationMs": 705,
+      "tcIds": [
+        "TC-043"
+      ]
+    },
+    {
+      "title": "GET /products list › GET /products with a page beyond the last page returns an empty page, not an error",
+      "project": "api",
+      "durationMs": 702,
+      "tcIds": [
+        "TC-003"
+      ]
+    },
+    {
+      "title": "search term matching is case-insensitive",
+      "project": "api",
+      "durationMs": 683,
+      "tcIds": [
+        "TC-022"
+      ]
+    },
+    {
+      "title": "search for a term that matches nothing returns an empty data array",
+      "project": "api",
+      "durationMs": 522,
+      "tcIds": [
+        "TC-021"
+      ]
+    },
+    {
+      "title": "GET /products list › GET /products returns a paginated list with the documented fields",
+      "project": "api",
+      "durationMs": 505,
+      "tcIds": [
+        "TC-001"
+      ]
+    }
+  ]
+}

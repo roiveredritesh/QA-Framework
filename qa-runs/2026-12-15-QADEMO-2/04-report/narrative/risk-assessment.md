@@ -1,0 +1,6 @@
+- **Product bugs: none found.** All 18 tests passed (100% pass), with 0 failed. No product defect was raised in this run, so no user-facing impact is recorded.
+- **Failing or untested acceptance criteria: none.** AC1 (`GET /products` paginated list), AC2 (`GET /products/search?q=<term>`), AC3 (`GET /products/{id}` 200 and 404) and AC4 (responses match the Swagger schema) are all marked covered-passing in the data.
+- **Flaky tests: none.** Flaky count is 0, and no test needed a retry.
+- **Skipped tests: none.** Skipped count is 0.
+- **Environment issue (resolved):** the proxy for API requests blocked test traffic during an earlier attempt. It was fixed before the final run, so the 18 passed results reflect the fixed environment. Residual risk is low, but the fix should stay in the setup notes for future runs.
+- **Coverage limit (scope, not a defect):** the run covers the API only (scope `api`). Web UI behavior for these products is not tested here, so the risk of UI-only defects is not assessed.
