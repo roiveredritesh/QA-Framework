@@ -1,0 +1,15 @@
+{
+  "$comment": "Framework settings. Read by the qa CLI and by the agents through `npm run qa -- config`.",
+  "runsDir": "qa-runs",
+  "testsDir": "tests",
+  "orchestration": {
+    "$comment": "auto: nested where the tool allows it, else flat. nested: coordinator -> phase agent -> workers. flat: coordinator runs the phase skill itself and dispatches workers.",
+    "mode": "auto",
+    "perTool": { "claude-code": "auto", "cursor": "nested", "copilot": "flat" }
+  },
+  "plan": { "maxAreasPerDrafter": 1 },
+  "generate": { "batchSize": 5 },
+  "execute": { "maxTestsPerChunk": 10, "parallelChunks": 3 },
+  "review": { "maxReworkRounds": 2 },
+  "healing": { "enabled": false, "maxAttemptsPerTest": 1 }
+}

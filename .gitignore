@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+qa-runs/**/raw/
+qa-runs/**/playwright-report/
+qa-runs/**/merged/
+spike-runs/*/tmp/
+.DS_Store
+qa-runs/setup-check.*

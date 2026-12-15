@@ -1,0 +1,5 @@
+{
+  "$comment": "Model per tier per tool. Claude Code values confirmed in M0. Cursor and Copilot values are best guesses until checked in those tools (docs/spike/M0-results.md). After editing, run npm run sync.",
+  "sonnet": { "claude-code": "sonnet", "cursor": "claude-sonnet-5-5", "copilot": ["Claude Sonnet 5.5 (copilot)", "Claude Sonnet 5 (copilot)"] },
+  "haiku": { "claude-code": "haiku", "cursor": "claude-haiku-5-5", "copilot": ["Claude Haiku 5.5 (copilot)", "Claude Haiku 4.5 (copilot)"] }
+}

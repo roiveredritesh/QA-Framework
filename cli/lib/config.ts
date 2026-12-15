@@ -1,0 +1,65 @@
+import { join } from 'node:path';
+import { existsSync } from 'node:fs';
+import { ROOT, readJson } from './util.ts';
+
+export type Tool = 'claude-code' | 'cursor' | 'copilot';
+export type Mode = 'nested' | 'flat';
+
+export interface FrameworkConfig {
+  runsDir: string;
+  testsDir: string;
+  orchestration: { mode: 'auto' | Mode; perTool: Partial<Record<Tool, 'auto' | Mode>> };
+  generate: { batchSize: number };
+  execute: { maxTestsPerChunk: number; parallelChunks: number };
+  review: { maxReworkRounds: number };
+  healing: { enabled: boolean; maxAttemptsPerTest: number };
+}
+
+const DEFAULTS: FrameworkConfig = {
+  runsDir: 'qa-runs',
+  testsDir: 'tests',
+  orchestration: { mode: 'auto', perTool: { 'claude-code': 'auto', cursor: 'nested', copilot: 'flat' } },
+  generate: { batchSize: 5 },
+  execute: { maxTestsPerChunk: 10, parallelChunks: 3 },
+  review: { maxReworkRounds: 2 },
+  healing: { enabled: false, maxAttemptsPerTest: 1 },
+};
+
+export function loadConfig(root = ROOT): FrameworkConfig {
+  const path = join(root, 'framework.config.json');
+  if (!existsSync(path)) return DEFAULTS;
+  const user = readJson<Partial<FrameworkConfig>>(path);
+  return {
+    ...DEFAULTS,
+    ...user,
+    orchestration: { ...DEFAULTS.orchestration, ...user.orchestration, perTool: { ...DEFAULTS.orchestration.perTool, ...user.orchestration?.perTool } },
+    generate: { ...DEFAULTS.generate, ...user.generate },
+    execute: { ...DEFAULTS.execute, ...user.execute },
+    review: { ...DEFAULTS.review, ...user.review },
+    healing: { ...DEFAULTS.healing, ...user.healing },
+  };
+}
+
+export const TOOLS: Tool[] = ['claude-code', 'cursor', 'copilot'];
+
+export function isTool(v: unknown): v is Tool {
+  return typeof v === 'string' && (TOOLS as string[]).includes(v);
+}
+
+/**
+ * Decide nested vs flat orchestration for a tool.
+ * Claude Code: nesting needs a subagent spawn depth of at least 2 (M0 found cloud sessions set 1).
+ * Cursor: main + direct subagents can spawn, so nested works.
+ * Copilot: nesting under the Copilot harness is undocumented, so flat until proven.
+ */
+export function resolveMode(tool: Tool, config: FrameworkConfig, env: NodeJS.ProcessEnv = process.env): { mode: Mode; reason: string } {
+  const setting = config.orchestration.perTool[tool] ?? config.orchestration.mode;
+  if (setting === 'nested' || setting === 'flat') return { mode: setting, reason: `framework.config.json sets ${tool} to ${setting}` };
+  if (tool === 'claude-code') {
+    const depth = env.CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH;
+    if (depth !== undefined && Number(depth) < 2) return { mode: 'flat', reason: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=${depth} (< 2)` };
+    return { mode: 'nested', reason: 'Claude Code allows 3 levels of subagents by default' };
+  }
+  if (tool === 'cursor') return { mode: 'nested', reason: 'Cursor lets direct subagents start subagents' };
+  return { mode: 'flat', reason: 'Copilot harness nesting is not documented; flat until proven' };
+}

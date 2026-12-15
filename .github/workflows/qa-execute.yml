@@ -1,0 +1,54 @@
+name: QA execute (run chunks headless)
+
+# Runs the deterministic part of the execute phase in CI: `qa chunk` (if needed) and `qa run-chunk`
+# for every chunk of a run, then uploads the run folder. Agents then triage, verify, merge and report
+# from the downloaded folder exactly as after a local run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Run id (folder under qa-runs/)
+        required: true
+      chunks:
+        description: Chunk ids to run, space separated (empty = all)
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      QA_RUN: ${{ inputs.run_id }}
+      BASE_URL: ${{ vars.BASE_URL || 'https://practicesoftwaretesting.com' }}
+      API_URL: ${{ vars.API_URL || 'https://api.practicesoftwaretesting.com' }}
+      BROWSERS: ${{ vars.BROWSERS || 'chromium' }}
+      TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Chunk (if not chunked yet)
+        run: test -f "qa-runs/$QA_RUN/03-execute/chunks.json" || npm run qa -- chunk
+      - name: Run chunks
+        env:
+          CHUNKS: ${{ inputs.chunks }}
+        run: |
+          ids="$CHUNKS"
+          if [ -z "$ids" ]; then ids=$(node -e "console.log(require('./qa-runs/'+process.env.QA_RUN+'/03-execute/chunks.json').map(c=>c.id).join(' '))"); fi
+          for id in $ids; do npm run qa -- run-chunk "$id"; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-run-${{ inputs.run_id }}
+          path: qa-runs/${{ inputs.run_id }}
+          include-hidden-files: true
+          retention-days: 14

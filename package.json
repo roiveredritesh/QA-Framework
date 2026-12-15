@@ -1,0 +1,29 @@
+{
+  "name": "qa-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spec-driven, multi-agent QA workflow: plan, generate Playwright TypeScript tests, execute in chunks, report.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "qa": "node cli/qa.ts",
+    "sync": "node scripts/sync-adapters.ts",
+    "sync:check": "node scripts/sync-adapters.ts --check",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test:unit": "node --test \"cli/test/**/*.test.ts\"",
+    "test": "playwright test",
+    "test:ui": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api",
+    "check": "npm run sync:check && npm run typecheck && npm run lint && npm run test:unit"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.18.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-playwright": "^2.3.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}
