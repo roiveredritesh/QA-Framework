@@ -1,12 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { initRun } from '../lib/run.ts';
 import { readState, writeState } from '../lib/state.ts';
 import { writeChunks, runChunk, verifyChunk, mergeResults, chunkFilePath } from '../lib/execute.ts';
 import { verifyTrace } from '../lib/generate.ts';
 import { buildReport, checkReport } from '../lib/report.ts';
+import { runEnv } from '../lib/execute.ts';
 import { tempProject, INTAKE, PLAN } from './helpers.ts';
 
 const SPEC = `import { test, expect } from '@playwright/test';
@@ -82,4 +84,11 @@ test('execute pipeline: chunk → run → triage → verify → merge → report
   assert.match(checkReport(dir, data).join('\n'), /says "3 passed" but the data says 2/);
   writeFileSync(join(n, 'executive-summary.md'), 'Not ready. 2 passed, 1 failed, 1 skipped (66.7% pass).');
   assert.deepEqual(checkReport(dir, data), []);
+});
+
+test('runEnv reads per-run settings from run.env', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qa-runenv-'));
+  writeFileSync(join(dir, 'run.env'), '# comment\nBASE_URL=http://127.0.0.1:4599\nQA_WEB_SERVER="node app.ts"\nnot a line\n');
+  assert.deepEqual(runEnv(dir), { BASE_URL: 'http://127.0.0.1:4599', QA_WEB_SERVER: 'node app.ts' });
+  assert.deepEqual(runEnv(join(dir, 'missing')), {});
 });

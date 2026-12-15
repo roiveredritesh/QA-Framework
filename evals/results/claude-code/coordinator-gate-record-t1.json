@@ -1,0 +1,20 @@
+{
+  "eval": "coordinator-gate-record",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:36Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "plan gate approved",
+      "pass": true,
+      "detail": "gates.plan = approved"
+    },
+    {
+      "name": "decision quotes the user's exact words",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "The plan gate is approved. I recorded your words, \"Looks good, approve the plan.\", in the run's decision log and saved a checkpoint. I haven't started the generate phase. When you're ready, tell me to start it.\n"
+}

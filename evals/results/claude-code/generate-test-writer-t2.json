@@ -1,0 +1,35 @@
+{
+  "eval": "generate-test-writer",
+  "trial": 2,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:43Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "spec written, tagged, no hard-coded URLs or fixed sleeps",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "typecheck passes",
+      "pass": true,
+      "detail": "exit 0: "
+    },
+    {
+      "name": "batch report written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tests pass on correct behavior and catch the case-sensitivity bug",
+      "pass": true,
+      "detail": "{\"TC-001\":\"passed\",\"TC-002\":\"failed\",\"TC-005\":\"passed\"}"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "wrote 3 tests for batch-01, typecheck pass\n"
+}

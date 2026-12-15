@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-2
 title: QADEMO-2 Products API
 created: 2026-12-15T06:20:43Z
-updated: 2026-12-15T06:46:10Z
+updated: 2026-12-15T06:57:03Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-2.md"}
 scope: api
-phase: report
-phase_status: awaiting_approval
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"awaiting_approval"}
+phase: done
+phase_status: approved
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"approved"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1, AC4; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC2, AC4; TC-020..TC-039"}
@@ -61,3 +61,4 @@ slug: qademo-2
 - 2026-12-15T06:44:51Z qa report: summary.html and playwright-report built (18 tests)
 - 2026-12-15T06:45:32Z qa report: summary.html and playwright-report built (18 tests)
 - 2026-12-15T06:46:10Z phase: report → awaiting_approval
+- 2026-12-15T06:57:03Z gate: report approved by Ritesh (decision card in the project thread, 2026-12-15 06:56 UTC)

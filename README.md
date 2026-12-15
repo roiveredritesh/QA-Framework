@@ -25,6 +25,7 @@ Then in your AI tool: `/qa-start <JIRA-KEY | pilot/tickets/QADEMO-1.md | URL>`
 | `tests/` | Generated Playwright tests: `fixtures/`, `pages/`, `api/`, `specs/ui|api/<ticket>/`. |
 | `qa-runs/<run-id>/` | Everything a run produces: state, plan, review notes, results, reports. |
 | `pilot/tickets/` | Sample tickets for the Toolshop demo app. |
+| `evals/` | Eval suite for the agents: fixtures, a local eval shop, cases and graded results (`npm run qa -- eval list`). |
 | `spike/` | M0 cross-tool spike. |
 
 ## Status
@@ -33,4 +34,5 @@ Then in your AI tool: `/qa-start <JIRA-KEY | pilot/tickets/QADEMO-1.md | URL>`
 - How to use it: [docs/USAGE.md](docs/USAGE.md)
 - What to check in Cursor and Copilot: [docs/TOOL-CHECKS.md](docs/TOOL-CHECKS.md)
 - M0 spike results: [docs/spike/M0-results.md](docs/spike/M0-results.md)
-- Pilot runs: `qa-runs/2026-12-15-QADEMO-*`
+- Pilot runs: `qa-runs/2026-12-15-QADEMO-*` (all three signed off)
+- Evals: [evals/README.md](evals/README.md), first pass in [evals/REPORT.md](evals/REPORT.md)

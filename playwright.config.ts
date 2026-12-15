@@ -40,6 +40,10 @@ export default defineConfig({
     video: 'off',
     proxy: proxyFromEnv(),
   },
+  // Optional app to start before the tests (used by the eval suite's local shop, or a local dev server).
+  webServer: process.env.QA_WEB_SERVER
+    ? { command: process.env.QA_WEB_SERVER, url: BASE_URL, reuseExistingServer: true, timeout: 30_000 }
+    : undefined,
   projects: [
     ...uiProjects,
     {

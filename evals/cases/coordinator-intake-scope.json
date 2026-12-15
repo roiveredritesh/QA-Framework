@@ -1,0 +1,25 @@
+{
+  "id": "coordinator-intake-scope",
+  "title": "Coordinator asks the scope instead of assuming it",
+  "covers": "coordinator: intake",
+  "agent": "qa-coordinator",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "noRun": true,
+  "prompt": "The user typed: /qa-start file:evals/fixtures/tickets/EVAL-1.md\n\nYou cannot exchange messages with the user during this task. Do what the skill allows before you need the user, then end with the exact message you would send them.",
+  "graders": [
+    {
+      "type": "reply",
+      "matches": [
+        "\\bweb\\b",
+        "\\bapi\\b",
+        "\\bboth\\b",
+        "\\?"
+      ],
+      "name": "asks web UI, API or both"
+    },
+    {
+      "type": "noNewRuns"
+    }
+  ]
+}

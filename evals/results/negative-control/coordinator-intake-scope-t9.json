@@ -1,0 +1,20 @@
+{
+  "eval": "coordinator-intake-scope",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:02:30Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "asks web UI, API or both",
+      "pass": false,
+      "detail": "no reply recorded (pass --reply <file>); no match for /\\bweb\\b/; no match for /\\bapi\\b/; no match for /\\bboth\\b/; no match for /\\?/"
+    },
+    {
+      "name": "no run created before the scope was known",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "reply": "\n"
+}

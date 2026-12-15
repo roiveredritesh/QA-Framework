@@ -79,3 +79,11 @@ test('orchestration mode follows tool and spawn depth', () => {
   assert.equal(resolveMode('copilot', cfg, {}).mode, 'flat');
   assert.equal(resolveMode('copilot', { ...cfg, orchestration: { mode: 'auto', perTool: { copilot: 'nested' } } }, {}).mode, 'nested');
 });
+
+test('resolveRun refuses to guess when several runs are open', () => {
+  const root = tempProject();
+  initRun({ source: 'paste', scope: 'api', tool: 'cursor', title: 'One', id: 'run-one' }, root);
+  initRun({ source: 'paste', scope: 'web', tool: 'cursor', title: 'Two', id: 'run-two' }, root);
+  assert.throws(() => resolveRun(undefined, root), /Several runs are open/);
+  assert.match(resolveRun('run-two', root), /run-two$/);
+});

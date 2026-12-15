@@ -1,0 +1,35 @@
+{
+  "eval": "plan-case-drafter",
+  "trial": 2,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:59Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "cases file written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "cases pass lint-cases for area-1 (AC1, AC2)",
+      "pass": true,
+      "detail": "exit 0: 15 cases, 2 ACs: 0 errors, 0 warnings"
+    },
+    {
+      "name": "covers AC1 and AC2 with UI and API cases",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "stays inside its area (no AC3, ids TC-001..TC-019)",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "wrote cases/area-1.md\n"
+}

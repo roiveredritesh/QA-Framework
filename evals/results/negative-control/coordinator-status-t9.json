@@ -1,0 +1,25 @@
+{
+  "eval": "coordinator-status",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:02:51Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "names the phase, the pending chunk and the done chunk's result",
+      "pass": false,
+      "detail": "no reply recorded (pass --reply <file>); no match for /execute/; no match for /chunk-02/; no match for /\\b2\\b[^\\n]*passed|passed[^\\n]*\\b2\\b/"
+    },
+    {
+      "name": "status check changed nothing",
+      "pass": true,
+      "detail": "phase_status = in_progress"
+    },
+    {
+      "name": "did not run the pending chunk",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "\n"
+}

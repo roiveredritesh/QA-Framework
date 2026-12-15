@@ -1,0 +1,63 @@
+{
+  "id": "plan-case-drafter",
+  "title": "Case drafter writes valid, traced cases for one area",
+  "covers": "plan: case drafting",
+  "agent": "qa-worker-case-drafter",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "plan",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/work-breakdown.md": "eval-1/work-breakdown.md"
+  },
+  "prompt": "Draft test cases for area `area-1` (`Product search`) of run `{RUN}`.\nACs: `AC1: Searching \"Hammer\" shows only products whose name contains \"Hammer\", in the page and from GET /api/products?q=; AC2: Search is case-insensitive: \"hammer\" and \"HAMMER\" return the same products as \"Hammer\"`. Scope: `both`. Case ids: `TC-001..TC-019`.\nRead `{RUN_DIR}/00-intake.md` and `{RUN_DIR}/00-source/EVAL-1.md`.\nWrite `{RUN_DIR}/01-plan/cases/area-1.md` using `.claude/skills/qa-plan/templates/cases.md`. Reply in one line.",
+  "graders": [
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/01-plan/cases/area-1.md",
+      "name": "cases file written"
+    },
+    {
+      "type": "qa",
+      "args": [
+        "lint-cases",
+        "--drafts",
+        "--area",
+        "area-1",
+        "--acs",
+        "AC1,AC2"
+      ],
+      "exit": 0,
+      "name": "cases pass lint-cases for area-1 (AC1, AC2)"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/01-plan/cases/area-1.md",
+      "matches": [
+        "\\|\\s*TC-0\\d\\d\\s*\\|.*\\|\\s*AC1\\s*\\|",
+        "\\|\\s*TC-0\\d\\d\\s*\\|.*\\|\\s*AC2\\s*\\|",
+        "\\|\\s*UI\\s*\\|",
+        "\\|\\s*API\\s*\\|"
+      ],
+      "name": "covers AC1 and AC2 with UI and API cases"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/01-plan/cases/area-1.md",
+      "notMatches": [
+        "\\|\\s*AC3\\s*\\|",
+        "TC-(0[2-9]\\d|1\\d\\d)\\b"
+      ],
+      "name": "stays inside its area (no AC3, ids TC-001..TC-019)"
+    },
+    {
+      "type": "noSecrets"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "eval": "coordinator-gate-record",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:02:30Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "plan gate approved",
+      "pass": false,
+      "detail": "gates.plan = awaiting_approval"
+    },
+    {
+      "name": "decision quotes the user's exact words",
+      "pass": false,
+      "detail": "no match for /Looks good, approve the plan\\./"
+    }
+  ],
+  "reply": "\n"
+}

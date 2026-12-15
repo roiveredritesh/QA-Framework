@@ -11,8 +11,9 @@ import { buildReport, checkReport, type ReportData } from './lib/report.ts';
 import { checkpoint, initRun, recordGate, statusReport, type GateDecision } from './lib/run.ts';
 import { appendLog, assertCanStart, listRuns, readState, resolveRun, setPhase, upsertItem, writeState, PHASES, type Phase, type PhaseStatus, type ItemStatus } from './lib/state.ts';
 import { syncAdapters } from './lib/sync.ts';
+import { cleanEval, gradeEval, listEvals, loadEval, prepareEval, summarizeEvals } from './lib/evals.ts';
 import { parseSteps, snapshot } from './lib/snapshot.ts';
-import { QaError, ROOT, nowIso, parseArgs, readJson } from './lib/util.ts';
+import { QaError, ROOT, nowIso, parseArgs, readJson, readText } from './lib/util.ts';
 
 const HELP = `qa: deterministic helper for the QA framework. Usage: npm run qa -- <command> [options]
 
@@ -38,8 +39,10 @@ Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
   checkpoint                       Rewrite handoff.md (the resume capsule).
 
 Plan
-  lint-cases [--drafts] [--write]  Validate cases (test-plan.md, or 01-plan/cases/*.md with --drafts);
-                                   --write also writes 01-plan/traceability.md.
+  lint-cases [--drafts] [--write] [--area <area-id>] [--acs AC1,AC2]
+                                   Validate cases (test-plan.md, or 01-plan/cases/*.md with --drafts);
+                                   --write also writes 01-plan/traceability.md. --area/--acs check one
+                                   drafter's file against only its own ACs.
   snapshot <name> <step>... [--base-url URL]
                                    Headless read-only page snapshot (test ids, headings, ARIA) into
                                    01-plan/exploration/<name>.snapshot.md. Steps: goto:/path click:<test-id>
@@ -55,6 +58,12 @@ Execute
   merge                            Merge chunk results; verify totals; write 03-execute/results.md.
 Report
   report [--check]                 Build 04-report/playwright-report and summary.html (+ review checks).
+Evals (see evals/README.md)
+  eval list                        List eval cases.
+  eval prepare <id> [--trial N] [--tool T]   Build the sandbox run and print the agent's task.
+  eval grade <id> [--trial N] [--tool T] [--reply file]   Grade the agent's work; writes evals/results/.
+  eval clean <id> [--trial N]      Remove the sandbox run and its specs.
+  eval summary                     Write evals/results/summary.md from every graded trial.
 `;
 
 function out(v: unknown): void {
@@ -69,7 +78,8 @@ function str(v: unknown, name: string): string {
 async function main(argv: string[]): Promise<number> {
   const args = parseArgs(argv);
   const [cmd, ...pos] = args._;
-  const run = () => resolveRun(typeof args.run === "string" ? args.run : undefined);
+  // `--run <id>` everywhere; `status <id>` also works, as people and agents type it that way.
+  const run = () => resolveRun(typeof args.run === 'string' ? args.run : cmd === 'status' && pos[0] ? pos[0] : undefined);
   switch (cmd) {
     case undefined:
     case 'help':
@@ -190,8 +200,15 @@ async function main(argv: string[]): Promise<number> {
     case 'lint-cases': {
       const dir = run();
       const state = readState(dir);
-      const cases = args.drafts ? loadDraftCases(dir) : loadPlanCases(dir);
-      const res = lintCases(cases, loadAcs(dir), state.scope);
+      let cases = args.drafts ? loadDraftCases(dir) : loadPlanCases(dir);
+      let acs = loadAcs(dir);
+      // --area area-1: check one drafter's file against only the ACs it was given (--acs AC1,AC2).
+      if (typeof args.area === 'string') cases = cases.filter((c) => c.file?.includes(`${args.area}.md`));
+      if (typeof args.acs === 'string') {
+        const only = new Set(args.acs.split(',').map((a) => a.trim()));
+        acs = acs.filter((a) => only.has(a.id));
+      }
+      const res = lintCases(cases, acs, state.scope);
       if (args.write && !res.errors.length) writeTraceability(dir, res.cases, res.acs);
       out(`${res.cases.length} cases, ${res.acs.length} ACs: ${res.errors.length} errors, ${res.warnings.length} warnings${args.write && !res.errors.length ? ' · wrote 01-plan/traceability.md' : ''}`);
       for (const e of res.errors) out(`ERROR ${e}`);
@@ -271,6 +288,37 @@ async function main(argv: string[]): Promise<number> {
       checkpoint(dir);
       out(`Built 04-report/summary.html and 04-report/playwright-report (${data.totals.tests} tests, ${data.totals.passRate ?? '—'}% pass).${problems.length ? `\nOpen review items:\n${problems.map((p) => `  - ${p}`).join('\n')}` : '\nReport checks passed.'}`);
       return 0;
+    }
+    case 'eval': {
+      const [sub, id] = pos;
+      const trial = typeof args.trial === 'string' ? Number(args.trial) : 1;
+      const tool = typeof args.tool === 'string' ? args.tool : 'claude-code';
+      if (sub === 'list') {
+        out(listEvals().map((e) => `${e.id.padEnd(26)} ${e.agent.padEnd(26)} ${e.covers}`).join('\n'));
+        return 0;
+      }
+      if (sub === 'summary') {
+        out(summarizeEvals());
+        return 0;
+      }
+      if (!id) throw new QaError('Usage: eval <list|prepare|grade|clean|summary> <eval-id> [--trial N] [--tool T] [--reply file]');
+      if (sub === 'prepare') {
+        const { runId, prompt } = prepareEval(id, trial, tool);
+        out(`${runId ? `Prepared run ${runId}.` : 'No run prepared (the agent creates it).'}\n\nGive the agent \`${loadEval(id).agent}\` this task, save its final reply to a file, then run\n  npm run qa -- eval grade ${id} --trial ${trial} --tool ${tool} --reply <file>\n\n--- task ---\n${prompt}`);
+        return 0;
+      }
+      if (sub === 'grade') {
+        const reply = typeof args.reply === 'string' ? readText(args.reply) : '';
+        const { pass, results, file } = gradeEval(id, trial, reply, tool);
+        out(`${results.map((r) => `${r.pass ? 'PASS' : 'FAIL'} ${r.name}: ${r.detail}`).join('\n')}\n\n${pass ? 'EVAL PASSED' : 'EVAL FAILED'} (${file.replace(ROOT + '/', '')})`);
+        return pass ? 0 : 1;
+      }
+      if (sub === 'clean') {
+        cleanEval(id, trial);
+        out(`Removed the sandbox for ${id} trial ${trial}.`);
+        return 0;
+      }
+      throw new QaError(`Unknown eval command "${sub}"`);
     }
     default:
       throw new QaError(`Unknown command "${cmd}". Run: npm run qa -- help`);

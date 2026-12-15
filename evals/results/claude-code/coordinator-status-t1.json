@@ -1,0 +1,25 @@
+{
+  "eval": "coordinator-status",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:36Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "names the phase, the pending chunk and the done chunk's result",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "status check changed nothing",
+      "pass": true,
+      "detail": "phase_status = in_progress"
+    },
+    {
+      "name": "did not run the pending chunk",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "Run eval-coordinator-status-t1. Phase: execute, in progress. Gates: intake, plan, generate approved; execute, report pending (1 of 2 chunks done).\n- chunk-01 (api, 2 tests): done. 2 passed, 0 failed, 0 flaky, 0 skipped.\n- chunk-02 (chromium, 3 tests): pending.\nNext action: continue the execute phase with qa-execute and run chunk-02. Type /qa-resume eval-coordinator-status-t1 to continue.\n"
+}

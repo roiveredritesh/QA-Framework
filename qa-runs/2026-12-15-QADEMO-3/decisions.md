@@ -26,3 +26,13 @@ Every gate decision, with the approver's own words.
 
 - **By:** Ritesh (decision card in the project thread, 2026-12-15 06:46 UTC)
 - **Words:** Fix test mistakes, rerun first
+
+## 2026-12-15T06:52:25Z · gate execute: approved
+
+- **By:** Ritesh (decision card in the project thread, 2026-12-15 06:51 UTC)
+- **Words:** Approve and rebuild reports
+
+## 2026-12-15T06:57:04Z · gate report: approved
+
+- **By:** Ritesh (decision card in the project thread, 2026-12-15 06:56 UTC)
+- **Words:** Sign off all three

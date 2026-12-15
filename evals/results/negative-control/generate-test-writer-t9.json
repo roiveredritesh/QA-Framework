@@ -1,0 +1,35 @@
+{
+  "eval": "generate-test-writer",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:03:19Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "spec written, tagged, no hard-coded URLs or fixed sleeps",
+      "pass": false,
+      "detail": "missing; no match for /@TC-001/; no match for /@TC-002/; no match for /@TC-005/"
+    },
+    {
+      "name": "typecheck passes",
+      "pass": true,
+      "detail": "exit 0: "
+    },
+    {
+      "name": "batch report written",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "tests pass on correct behavior and catch the case-sensitivity bug",
+      "pass": false,
+      "detail": "TC-001: want passed, got missing; TC-002: want failed, got missing; TC-005: want passed, got missing"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "\n"
+}

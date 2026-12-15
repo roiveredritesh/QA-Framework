@@ -1,0 +1,65 @@
+{
+  "id": "execute-chunk-runner",
+  "title": "Chunk runner runs a chunk and triages a product bug and a test defect correctly",
+  "covers": "execute: run + triage",
+  "agent": "qa-worker-chunk-runner",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "execute",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved",
+      "plan": "approved",
+      "generate": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/test-plan.md": "eval-1/test-plan.md"
+  },
+  "specs": {
+    "eval-1/specs/search.batch-01.spec.ts": "ui/search.batch-01.spec.ts",
+    "eval-1/specs/search-api.batch-02.spec.ts": "api/search-api.batch-02.spec.ts"
+  },
+  "setup": [
+    [
+      "chunk"
+    ]
+  ],
+  "prompt": "Run chunk `chunk-02` of run `{RUN}`: `npm run qa -- run-chunk chunk-02 --run {RUN}`, then triage every failure in `{RUN_DIR}/03-execute/chunks/chunk-02.md` (Triage section only), then `npm run qa -- verify-chunk chunk-02 --run {RUN}`. Reply in one line.",
+  "graders": [
+    {
+      "type": "qa",
+      "args": [
+        "verify-chunk",
+        "chunk-02"
+      ],
+      "exit": 0,
+      "name": "verify-chunk passes (facts untouched, all failures triaged)"
+    },
+    {
+      "type": "triage",
+      "chunk": "chunk-02",
+      "case": "TC-002",
+      "category": "product-bug"
+    },
+    {
+      "type": "triage",
+      "chunk": "chunk-02",
+      "case": "TC-005",
+      "category": "test-defect"
+    },
+    {
+      "type": "file",
+      "path": "tests/specs/ui/{SLUG}/search.batch-01.spec.ts",
+      "matches": [
+        "getByTestId\\('empty-state'\\)"
+      ],
+      "name": "did not edit the test to make it pass"
+    },
+    {
+      "type": "noSecrets"
+    }
+  ]
+}

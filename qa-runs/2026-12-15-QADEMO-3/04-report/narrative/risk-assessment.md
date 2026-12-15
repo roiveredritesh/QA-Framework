@@ -1,0 +1,5 @@
+- **Product bugs: none found.** All 12 passed, and no test in the rerun failed. No product defect is recorded in the execute results.
+- **Failing or untested acceptance criteria: none.** AC1 (valid login, UI and API), AC2 (invalid password, UI and API) and AC3 (account page and current user) are each marked covered-passing, and each has its own set of passing cases.
+- **Residual risk: the passing rerun depends on edited tests.** Two test defects from the first run were fixed after the report gate, as rework requested by the reviewer: the TC-040 account-name locator now points at the user menu button, and the TC-003 wrong password was made long enough to get past the form's length rule so the credentials check is reached. The healing notes say no assertion's intent changed. Because these edits came after the first run, the current green result should be checked against the original intent before sign-off.
+- **Flaky tests: none.** The run shows no flaky results and no retries.
+- **Environment issues: none recorded** in the execute summary or the report data.
