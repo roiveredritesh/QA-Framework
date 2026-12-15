@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-1
 title: "QADEMO-1 Search, filter and add to cart"
 created: 2026-12-15T06:20:43Z
-updated: 2026-12-15T06:49:50Z
+updated: 2026-12-15T06:53:15Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-1.md"}
 scope: web
-phase: execute
+phase: report
 phase_status: awaiting_approval
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"awaiting_approval","report":"changes_requested"}
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"awaiting_approval"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC2; TC-020..TC-039"}
@@ -77,3 +77,9 @@ slug: qademo-1
 - 2026-12-15T06:49:36Z qa verify-chunk: chunk-02 verified
 - 2026-12-15T06:49:36Z qa merge: 16 tests: 15 passed, 1 failed, 0 flaky, 0 skipped
 - 2026-12-15T06:49:50Z phase: execute → awaiting_approval
+- 2026-12-15T06:52:23Z gate: execute approved by Ritesh (decision card in the project thread, 2026-12-15 06:51 UTC)
+- 2026-12-15T06:52:23Z phase: report → in_progress
+- 2026-12-15T06:52:24Z qa report: summary.html and playwright-report built (16 tests)
+- 2026-12-15T06:53:03Z qa report: summary.html and playwright-report built (16 tests)
+- 2026-12-15T06:53:14Z qa report: summary.html and playwright-report built (16 tests)
+- 2026-12-15T06:53:15Z phase: report → awaiting_approval

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T06:45:54Z",
+  "generated": "2026-12-15T06:53:16Z",
   "run": {
     "run_id": "2026-12-15-QADEMO-3",
     "title": "QADEMO-3 Login and account",
@@ -11,18 +11,18 @@
     "tool": "claude-code",
     "mode": "flat",
     "created": "2026-12-15T06:20:44Z",
-    "commit": "435f474",
+    "commit": "2e66736",
     "baseUrl": "https://practicesoftwaretesting.com",
     "apiUrl": "https://api.practicesoftwaretesting.com"
   },
   "totals": {
     "tests": 12,
-    "passed": 10,
-    "failed": 2,
+    "passed": 12,
+    "failed": 0,
     "flaky": 0,
     "skipped": 0,
-    "passRate": 83.3,
-    "durationMs": 34332
+    "passRate": 100,
+    "durationMs": 35790
   },
   "acs": [
     {
@@ -45,7 +45,7 @@
         "TC-022",
         "TC-023"
       ],
-      "status": "failing"
+      "status": "covered-passing"
     },
     {
       "id": "AC3",
@@ -56,7 +56,7 @@
         "TC-042",
         "TC-043"
       ],
-      "status": "failing"
+      "status": "covered-passing"
     }
   ],
   "cases": [
@@ -97,7 +97,7 @@
       "acs": [
         "AC2"
       ],
-      "outcome": "failed",
+      "outcome": "passed",
       "projects": [
         "chromium"
       ]
@@ -181,7 +181,7 @@
       "acs": [
         "AC3"
       ],
-      "outcome": "failed",
+      "outcome": "passed",
       "projects": [
         "chromium"
       ]
@@ -375,36 +375,14 @@
         "TC-040",
         "P1"
       ],
-      "outcome": "failed",
-      "durationMs": 11724,
+      "outcome": "passed",
+      "durationMs": 8738,
       "retries": 0,
-      "error": "Error: expect(locator).toBeVisible() failed Locator: getByTestId('account-name') Expected: visible Timeout: 7000ms Error: element(s) not found Call log:",
-      "errorLocation": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts:29",
-      "attachments": [
-        {
-          "name": "screenshot",
-          "contentType": "image/png",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/test-failed-1.png"
-        },
-        {
-          "name": "error-context",
-          "contentType": "text/markdown",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/error-context.md"
-        },
-        {
-          "name": "trace",
-          "contentType": "application/zip",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/trace.zip"
-        }
-      ],
-      "triage": {
-        "key": "TC-040 · chromium",
-        "category": "test-defect",
-        "evidence": "Error: expect(locator).toBeVisible() failed, Locator: getByTestId('account-name'), Expected: visible, Error: element(s) not found. Screenshot: 03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/test-failed-1.png; error-context: 03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/error-context.md",
-        "reasoning": "Reviewer override (was product-bug). The page snapshot shows the logged-in user's first and last name in the navigation menu on the account page, so the name is shown. AccountPage.userName uses the guessed test id \"account-name\", which the page does not have; the locator was never explored. The test should read the name from the user menu."
-      },
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
       "testUrl": "playwright-report/index.html#?testId=3079d173dfc5427f954d-2457c8edc52275c8dad0",
-      "hasScreenshot": true
+      "hasScreenshot": false
     },
     {
       "id": "3079d173dfc5427f954d-ef3b5c40552903ddf459",
@@ -420,7 +398,7 @@
         "P2"
       ],
       "outcome": "passed",
-      "durationMs": 2363,
+      "durationMs": 4533,
       "retries": 0,
       "error": "",
       "errorLocation": "",
@@ -442,7 +420,7 @@
         "P1"
       ],
       "outcome": "passed",
-      "durationMs": 3283,
+      "durationMs": 5627,
       "retries": 0,
       "error": "",
       "errorLocation": "",
@@ -464,7 +442,7 @@
         "P2"
       ],
       "outcome": "passed",
-      "durationMs": 4395,
+      "durationMs": 7169,
       "retries": 0,
       "error": "",
       "errorLocation": "",
@@ -485,41 +463,19 @@
         "TC-003",
         "P1"
       ],
-      "outcome": "failed",
-      "durationMs": 8025,
+      "outcome": "passed",
+      "durationMs": 3799,
       "retries": 0,
-      "error": "Error: expect(locator).toBeVisible() failed Locator: getByTestId('login-error') Expected: visible Timeout: 7000ms Error: element(s) not found Call log:",
-      "errorLocation": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:62",
-      "attachments": [
-        {
-          "name": "screenshot",
-          "contentType": "image/png",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/test-failed-1.png"
-        },
-        {
-          "name": "error-context",
-          "contentType": "text/markdown",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/error-context.md"
-        },
-        {
-          "name": "trace",
-          "contentType": "application/zip",
-          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/trace.zip"
-        }
-      ],
-      "triage": {
-        "key": "TC-003 · chromium",
-        "category": "test-defect",
-        "evidence": "Error: expect(locator).toBeVisible() failed, Locator: getByTestId('login-error'), Expected: visible, Error: element(s) not found. Error-context snapshot shows the password field marked invalid with the message \"Password length is invalid\" and the form was not submitted to the credentials check. Screenshot: 03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/test-failed-1.png; error-context: 03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/error-context.md",
-        "reasoning": "The generated wrong password (a 47-character \"wrong-pass-<uuid>\" value) fails the app's client-side password length rule, so the app blocks submission and never reaches the invalid-credentials path that shows login-error; the test should generate a wrong password within the app's length limits (as TC-022 does with a short fixed value) while keeping it not equal to the real password."
-      },
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
       "testUrl": "playwright-report/index.html#?testId=c973ad340509db57c314-40e69cd81a5cb745f418",
-      "hasScreenshot": true
+      "hasScreenshot": false
     },
     {
       "id": "c973ad340509db57c314-7dd17fdd9958210b627a",
       "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
-      "line": 68,
+      "line": 69,
       "title": "Login (UI) › empty password is rejected on the login form",
       "project": "chromium",
       "tcIds": [
@@ -530,7 +486,7 @@
         "P2"
       ],
       "outcome": "passed",
-      "durationMs": 1170,
+      "durationMs": 2552,
       "retries": 0,
       "error": "",
       "errorLocation": "",
@@ -543,8 +499,8 @@
     "byArea": {
       "Account page and current user": {
         "total": 4,
-        "passed": 3,
-        "failed": 1,
+        "passed": 4,
+        "failed": 0,
         "flaky": 0,
         "skipped": 0
       },
@@ -557,8 +513,8 @@
       },
       "Login, UI": {
         "total": 4,
-        "passed": 3,
-        "failed": 1,
+        "passed": 4,
+        "failed": 0,
         "flaky": 0,
         "skipped": 0
       }
@@ -566,8 +522,8 @@
     "byPriority": {
       "P1": {
         "total": 7,
-        "passed": 5,
-        "failed": 2,
+        "passed": 7,
+        "failed": 0,
         "flaky": 0,
         "skipped": 0
       },
@@ -589,8 +545,8 @@
       },
       "UI": {
         "total": 6,
-        "passed": 4,
-        "failed": 2,
+        "passed": 6,
+        "failed": 0,
         "flaky": 0,
         "skipped": 0
       }
@@ -605,8 +561,8 @@
       },
       "chromium": {
         "total": 6,
-        "passed": 4,
-        "failed": 2,
+        "passed": 6,
+        "failed": 0,
         "flaky": 0,
         "skipped": 0
       }
@@ -616,23 +572,15 @@
     {
       "title": "Account page and current user (batch-03) › logged-in user sees their own name on the account page",
       "project": "chromium",
-      "durationMs": 11724,
+      "durationMs": 8738,
       "tcIds": [
         "TC-040"
       ]
     },
     {
-      "title": "Login (UI) › wrong password shows an error and does not log in",
-      "project": "chromium",
-      "durationMs": 8025,
-      "tcIds": [
-        "TC-003"
-      ]
-    },
-    {
       "title": "Login (UI) › logged-in state survives a page reload",
       "project": "chromium",
-      "durationMs": 4395,
+      "durationMs": 7169,
       "tcIds": [
         "TC-002"
       ]
@@ -640,7 +588,7 @@
     {
       "title": "Login (UI) › valid credentials log the user in",
       "project": "chromium",
-      "durationMs": 3283,
+      "durationMs": 5627,
       "tcIds": [
         "TC-001"
       ]
@@ -648,15 +596,23 @@
     {
       "title": "Account page and current user (batch-03) › account page redirects a logged-out visitor to login",
       "project": "chromium",
-      "durationMs": 2363,
+      "durationMs": 4533,
       "tcIds": [
         "TC-043"
       ]
     },
     {
+      "title": "Login (UI) › wrong password shows an error and does not log in",
+      "project": "chromium",
+      "durationMs": 3799,
+      "tcIds": [
+        "TC-003"
+      ]
+    },
+    {
       "title": "Login (UI) › empty password is rejected on the login form",
       "project": "chromium",
-      "durationMs": 1170,
+      "durationMs": 2552,
       "tcIds": [
         "TC-004"
       ]
