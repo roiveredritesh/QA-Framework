@@ -4,8 +4,30 @@ Spec-driven, multi-agent QA workflow: plan test cases, generate Playwright TypeS
 
 See [docs/PLAN.md](docs/PLAN.md) for the architecture and implementation plan.
 
+## Quick start
+
+```bash
+npm install
+npx playwright install chromium
+cp .env.example .env        # set BASE_URL / API_URL
+npm run qa -- doctor --tool claude-code   # or cursor / copilot
+```
+
+Then in your AI tool: `/qa-start <JIRA-KEY | pilot/tickets/QADEMO-1.md | URL>`
+(in Copilot, first pick the **qa-coordinator** agent). See [docs/USAGE.md](docs/USAGE.md).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `framework/` | The only place to edit agents, skills, rules and models. `npm run sync` generates `.claude/`, `.cursor/`, `.github/agents|skills`, `AGENTS.md`, `CLAUDE.md`. |
+| `cli/` | The `qa` CLI (`npm run qa -- help`): state, gates, chunking, running, merging, reports. No LLM inside. |
+| `tests/` | Generated Playwright tests: `fixtures/`, `pages/`, `api/`, `specs/ui|api/<ticket>/`. |
+| `qa-runs/<run-id>/` | Everything a run produces: state, plan, review notes, results, reports. |
+| `pilot/tickets/` | Sample tickets for the Toolshop demo app. |
+| `spike/` | M0 cross-tool spike. |
+
 ## Status
 
 - Plan: [docs/PLAN.md](docs/PLAN.md)
-- M0 cross-tool spike: [spike/README.md](spike/README.md), results in [docs/spike/M0-results.md](docs/spike/M0-results.md)
-- Pilot tickets: [pilot/tickets/](pilot/tickets/)
+- M0 spike results: [docs/spike/M0-results.md](docs/spike/M0-results.md)
