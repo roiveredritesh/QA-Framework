@@ -26,11 +26,17 @@ test.describe('Product search', () => {
     await home.open();
 
     await home.search('pliers');
+    await expect(home.searchCaption).toContainText('pliers');
+    // Read only after the list has settled on the search results.
+    await expect(home.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0);
     await expect(home.productNames.first()).toBeVisible();
     const lowerNames = (await home.names()).sort();
 
     await home.searchReset.click();
     await home.search('PLIERS');
+    await expect(home.searchCaption).toContainText('PLIERS');
+    // Read only after the list has settled on the search results.
+    await expect(home.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0);
     await expect(home.productNames.first()).toBeVisible();
     const upperNames = (await home.names()).sort();
 

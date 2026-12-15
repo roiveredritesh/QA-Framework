@@ -45,12 +45,14 @@ test.describe('Category filter and price sort', () => {
     await home.filterByCategory(CATEGORY);
     await home.sortBy(PRICE_LOW_HIGH);
     await expect.poll(async () => isNonDecreasing(await home.prices())).toBe(true);
-    const filteredCount = (await home.names()).length;
+    const filteredNames = await home.names();
 
     await home.clearCategory(CATEGORY);
 
     await expect(home.categoryCheckbox(CATEGORY)).not.toBeChecked();
-    await expect.poll(async () => (await home.names()).length).toBeGreaterThan(filteredCount);
+    // The catalogue is paginated (9 per page), so the count can stay the same; the cleared filter
+    // shows up as products from other categories replacing the Hand Tools ones.
+    await expect.poll(async () => (await home.names()).some((n) => !filteredNames.includes(n))).toBe(true);
     await expect(home.sortSelect).toHaveValue(PRICE_LOW_HIGH);
     await expect.poll(async () => isNonDecreasing(await home.prices())).toBe(true);
   });

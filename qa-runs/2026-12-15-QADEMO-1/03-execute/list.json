@@ -12,7 +12,7 @@
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": true,
-    "globalSetup": null,
+    "globalSetup": "/home/user/qa-framework/tests/support/global-setup.ts",
     "globalTeardown": null,
     "globalTimeout": 0,
     "grep": {},
@@ -687,7 +687,7 @@
               ],
               "id": "c973ad340509db57c314-7dd17fdd9958210b627a",
               "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
-              "line": 68,
+              "line": 69,
               "column": 3
             }
           ]
@@ -1340,8 +1340,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-15T06:29:47.588Z",
-    "duration": 52.64000000000004,
+    "startTime": "2026-12-15T06:49:16.107Z",
+    "duration": 51.69300000000004,
     "expected": 0,
     "skipped": 46,
     "unexpected": 0,

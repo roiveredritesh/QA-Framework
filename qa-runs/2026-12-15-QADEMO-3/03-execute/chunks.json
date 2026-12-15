@@ -99,7 +99,7 @@
       },
       {
         "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
-        "line": 68,
+        "line": 69,
         "title": "Login (UI) › empty password is rejected on the login form",
         "tcIds": [
           "TC-004"

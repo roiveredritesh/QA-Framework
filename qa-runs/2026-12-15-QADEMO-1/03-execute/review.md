@@ -6,3 +6,5 @@
 - TC-061 and TC-063: test-defect accepted. `CartPage.lineFor` matches by substring, so "Pliers" also matches "Combination Pliers".
 - TC-065: product-bug accepted. AC5 asks for an empty state on an empty cart; a fresh guest visit to the cart shows only the checkout steps. The empty message appears only after removing a line (TC-064 passed).
 - Healing is disabled in `framework.config.json`, so no test was changed during execute.
+
+- Rerun after the fixes in `healing.md` (requested by Ritesh). All chunks verified again.

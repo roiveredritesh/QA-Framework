@@ -47,8 +47,10 @@ export class CartPage {
   }
 
   /** The table row of one cart line, found by its product title. */
+  /** The cart row whose product title is exactly `title` (so "Pliers" does not match "Combination Pliers"). */
   lineFor(title: string): Locator {
-    return this.lines.filter({ hasText: title }).first();
+    const exact = new RegExp(`^\\s*${title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`);
+    return this.lines.filter({ has: this.page.getByTestId('product-title').filter({ hasText: exact }) });
   }
 
   async unitPriceFor(title: string): Promise<number> {

@@ -53,8 +53,9 @@ test.describe('Login (UI)', () => {
     }
     const login = new LoginPage(page);
     const nav = new NavBar(page);
-    // Generated per run, never the real password and never written to a file.
-    const wrongPassword = `wrong-pass-${randomUUID()}`;
+    // Generated per run, never the real password and never written to a file. Kept short so the
+    // form's client-side length rule lets it through to the credentials check.
+    const wrongPassword = `Wr0ng!${randomUUID().slice(0, 8)}`;
 
     await login.open();
     await login.login(user.email, wrongPassword);

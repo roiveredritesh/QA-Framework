@@ -2,16 +2,12 @@
 
 | Total | Passed | Failed | Flaky | Skipped | Pass rate |
 |---|---|---|---|---|---|
-| 12 | 10 | 2 | 0 | 0 | 83.3% |
+| 12 | 12 | 0 | 0 | 0 | 100% |
 
-(Copied from `results.md`.)
+(Copied from `results.md`. Second run, after the test fixes in `healing.md`.)
 
-## Failures by triage category
+No failures.
 
-- product-bug: 0.
-- test-defect: 2. TC-040 (account-page name locator was a guess; the name is in the user menu); TC-003 (wrong password too long for the form).
-- environment: 0. flaky: 0.
+## History
 
-## Options
-
-- Accept these results, then fix the 2 test defects in a generate rework and rerun.
+- First run: 10 passed, 2 failed (2 test defects: TC-040 locator, TC-003 wrong-password length). Fixed and chunk-02 rerun. See `healing.md`.

@@ -12,7 +12,7 @@ Written by `qa verify-trace` from `playwright test --list`, for specs under `tes
 | TC-001 | UI | tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:9 | chromium |
 | TC-002 | UI | tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:27 | chromium |
 | TC-003 | UI | tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:48 | chromium |
-| TC-004 | UI | tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:68 | chromium |
+| TC-004 | UI | tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:69 | chromium |
 | TC-020 | API | tests/specs/api/qademo-3/login-api.batch-02.spec.ts:15 | api |
 | TC-021 | API | tests/specs/api/qademo-3/login-api.batch-02.spec.ts:30 | api |
 | TC-022 | API | tests/specs/api/qademo-3/login-api.batch-02.spec.ts:45 | api |
