@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-2
 title: QADEMO-2 Products API
 created: 2026-12-15T06:20:43Z
-updated: 2026-12-15T06:29:48Z
+updated: 2026-12-15T06:44:18Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-2.md"}
 scope: api
 phase: execute
-phase_status: in_progress
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"pending","report":"pending"}
+phase_status: awaiting_approval
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"awaiting_approval","report":"pending"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1, AC4; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC2, AC4; TC-020..TC-039"}
@@ -20,9 +20,9 @@ work_items:
   - {"status":"done","id":"batch-04","phase":"generate","cases":"TC-025"}
   - {"status":"done","id":"batch-05","phase":"generate","cases":"TC-040,TC-041,TC-042,TC-043,TC-044"}
   - {"status":"done","id":"batch-06","phase":"generate","cases":"TC-045"}
-  - {"status":"pending","id":"chunk-01","phase":"execute","project":"api","tests":6}
-  - {"status":"pending","id":"chunk-02","phase":"execute","project":"api","tests":6}
-  - {"status":"pending","id":"chunk-03","phase":"execute","project":"api","tests":6}
+  - {"status":"done","id":"chunk-01","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
+  - {"status":"done","id":"chunk-02","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
+  - {"status":"done","id":"chunk-03","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
 slug: qademo-2
 ---
 
@@ -40,3 +40,16 @@ slug: qademo-2
 - 2026-12-15T06:29:37Z gate: generate approved by Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
 - 2026-12-15T06:29:47Z phase: execute → in_progress
 - 2026-12-15T06:29:48Z qa chunk: 3 chunks, 18 test runs
+- 2026-12-15T06:37:44Z qa run-chunk: chunk-01: 0 passed, 6 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:38:04Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:39:56Z qa run-chunk: chunk-03: 6 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:39:56Z qa run-chunk: chunk-02: 6 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:39:56Z qa run-chunk: chunk-01: 6 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:39:58Z qa verify-chunk: chunk-03 verified
+- 2026-12-15T06:39:59Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:40:00Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-03 verified
+- 2026-12-15T06:43:48Z qa merge: 18 tests: 18 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:44:18Z phase: execute → awaiting_approval

@@ -2,6 +2,7 @@ import { test as base, expect, request as pwRequest, type APIRequestContext } fr
 import { ApiClient } from '../api/client.ts';
 import { ProductsApi } from '../api/products.ts';
 import { UsersApi } from '../api/users.ts';
+import { proxyFromEnv } from '../support/proxy.ts';
 
 /**
  * Import `test` and `expect` from here in every spec.
@@ -16,6 +17,7 @@ export const test = base.extend<Fixtures>({
     const ctx = await pwRequest.newContext({
       baseURL: process.env.API_URL || 'https://api.practicesoftwaretesting.com',
       extraHTTPHeaders: { Accept: 'application/json' },
+      proxy: proxyFromEnv(),
     });
     await use(ctx);
     await ctx.dispose();

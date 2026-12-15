@@ -1,15 +1,15 @@
 # Handoff: 2026-12-15-QADEMO-3
 
-Written by `qa checkpoint` at 2026-12-15T06:29:49Z. Read this and `state.md` only; then do the next action.
+Written by `qa checkpoint` at 2026-12-15T06:44:19Z. Read this and `state.md` only; then do the next action.
 
 - **Title:** QADEMO-3 Login and account
 - **Source:** file pilot/tickets/QADEMO-3.md · **Scope:** both
 - **Tool / orchestration:** claude-code / flat
-- **Phase:** execute (in_progress)
+- **Phase:** execute (awaiting_approval)
 
 ## Next action
 
-Continue phase "execute" with skill qa-execute. Work items not done: chunk-01 (pending), chunk-02 (pending). Treat in_progress items as not done and redo them.
+Present gate "execute": read 03-execute/summary.md, post the summary and ask approve / request changes / stop. Then run `npm run qa -- gate execute <approve|changes|stop> --words "<their words>"`.
 
 ## Gates
 
@@ -18,25 +18,25 @@ Continue phase "execute" with skill qa-execute. Work items not done: chunk-01 (p
 | intake | approved | 00-intake.md |
 | plan | approved | 01-plan/summary.md |
 | generate | approved | 02-generate/summary.md |
-| execute | pending | 03-execute/summary.md |
+| execute | awaiting_approval | 03-execute/summary.md |
 | report | pending | 04-report/summary.md |
 
 ## Work items in this phase
 
 | Item | Status | Note |
 |---|---|---|
-| chunk-01 | pending |  |
-| chunk-02 | pending |  |
+| chunk-01 | done | 6 passed, 0 failed, 0 flaky, 0 skipped |
+| chunk-02 | done | 4 passed, 2 failed, 0 flaky, 0 skipped |
 
 ## Last log lines
 
-- 2026-12-15T06:21:22Z gate: intake approved by Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
-- 2026-12-15T06:23:02Z phase: plan → in_progress
-- 2026-12-15T06:25:29Z phase: plan → awaiting_approval
-- 2026-12-15T06:25:29Z gate: plan approved by Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
-- 2026-12-15T06:25:45Z phase: generate → in_progress
-- 2026-12-15T06:25:45Z qa batches: 4 batches for 12 cases
-- 2026-12-15T06:29:38Z phase: generate → awaiting_approval
-- 2026-12-15T06:29:38Z gate: generate approved by Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
-- 2026-12-15T06:29:48Z phase: execute → in_progress
-- 2026-12-15T06:29:49Z qa chunk: 2 chunks, 12 test runs
+- 2026-12-15T06:42:30Z qa run-chunk: chunk-01: 6 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:42:33Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:42:47Z qa run-chunk: chunk-02: 4 passed, 2 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:43:08Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:44Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:43:44Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:49Z qa merge: 12 tests: 10 passed, 2 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:44:19Z phase: execute → awaiting_approval

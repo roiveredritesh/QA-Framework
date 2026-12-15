@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-3
 title: QADEMO-3 Login and account
 created: 2026-12-15T06:20:44Z
-updated: 2026-12-15T06:29:49Z
+updated: 2026-12-15T06:44:19Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-3.md"}
 scope: both
 phase: execute
-phase_status: in_progress
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"pending","report":"pending"}
+phase_status: awaiting_approval
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"awaiting_approval","report":"pending"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1, AC2; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC1, AC2; TC-020..TC-039"}
@@ -18,8 +18,8 @@ work_items:
   - {"status":"done","id":"batch-02","phase":"generate","cases":"TC-020,TC-021,TC-022,TC-023"}
   - {"status":"done","id":"batch-03","phase":"generate","cases":"TC-040,TC-043"}
   - {"status":"done","id":"batch-04","phase":"generate","cases":"TC-041,TC-042"}
-  - {"status":"pending","id":"chunk-01","phase":"execute","project":"api","tests":6}
-  - {"status":"pending","id":"chunk-02","phase":"execute","project":"chromium","tests":6}
+  - {"status":"done","id":"chunk-01","phase":"execute","project":"api","tests":6,"note":"6 passed, 0 failed, 0 flaky, 0 skipped"}
+  - {"status":"done","id":"chunk-02","phase":"execute","project":"chromium","tests":6,"note":"4 passed, 2 failed, 0 flaky, 0 skipped"}
 slug: qademo-3
 ---
 
@@ -37,3 +37,13 @@ slug: qademo-3
 - 2026-12-15T06:29:38Z gate: generate approved by Ritesh (standing instruction, project chat 2026-12-15 05:57 UTC)
 - 2026-12-15T06:29:48Z phase: execute → in_progress
 - 2026-12-15T06:29:49Z qa chunk: 2 chunks, 12 test runs
+- 2026-12-15T06:42:30Z qa run-chunk: chunk-01: 6 passed, 0 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:42:33Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:42:47Z qa run-chunk: chunk-02: 4 passed, 2 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:43:08Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:43:13Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:44Z qa verify-chunk: chunk-01 verified
+- 2026-12-15T06:43:44Z qa verify-chunk: chunk-02 verified
+- 2026-12-15T06:43:49Z qa merge: 12 tests: 10 passed, 2 failed, 0 flaky, 0 skipped
+- 2026-12-15T06:44:19Z phase: execute → awaiting_approval
