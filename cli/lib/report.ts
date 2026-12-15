@@ -263,7 +263,7 @@ export function checkReport(runDir: string, data: ReportData): string[] {
   const t = data.totals;
   const facts: Record<string, number> = { passed: t.passed, failed: t.failed, flaky: t.flaky, skipped: t.skipped, tests: t.tests, failures: t.failed };
   for (const [k, text] of Object.entries(narrative)) {
-    for (const m of text.matchAll(/\b(\d+)\s+(?:of\s+\d+\s+)?(?:tests?\s+)?(passed|failed|flaky|skipped|tests|failures)\b/gi)) {
+    for (const m of text.matchAll(/(?<![\w.-])(\d+)\s+(?:of\s+\d+\s+)?(?:tests?\s+)?(passed|failed|flaky|skipped|tests|failures)\b/gi)) {
       const word = m[2].toLowerCase();
       const n = Number(m[1]);
       if (word in facts && facts[word] !== n && !/of\s+\d+/.test(m[0])) problems.push(`${k}.md says "${m[0]}" but the data says ${facts[word]} ${word}`);

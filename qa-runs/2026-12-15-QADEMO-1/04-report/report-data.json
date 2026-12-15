@@ -1,0 +1,896 @@
+{
+  "generated": "2026-12-15T06:45:53Z",
+  "run": {
+    "run_id": "2026-12-15-QADEMO-1",
+    "title": "QADEMO-1 Search, filter and add to cart",
+    "source": {
+      "type": "file",
+      "ref": "pilot/tickets/QADEMO-1.md"
+    },
+    "scope": "web",
+    "tool": "claude-code",
+    "mode": "flat",
+    "created": "2026-12-15T06:20:43Z",
+    "commit": "435f474",
+    "baseUrl": "https://practicesoftwaretesting.com",
+    "apiUrl": "https://api.practicesoftwaretesting.com"
+  },
+  "totals": {
+    "tests": 16,
+    "passed": 12,
+    "failed": 4,
+    "flaky": 0,
+    "skipped": 0,
+    "passRate": 75,
+    "durationMs": 98998
+  },
+  "acs": [
+    {
+      "id": "AC1",
+      "text": "Searching \"pliers\" shows only products whose name contains \"pliers\".",
+      "cases": [
+        "TC-001",
+        "TC-002",
+        "TC-003"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC2",
+      "text": "Filtering by category \"Hand Tools\" and sorting by price low→high orders results correctly.",
+      "cases": [
+        "TC-020",
+        "TC-021",
+        "TC-022"
+      ],
+      "status": "failing"
+    },
+    {
+      "id": "AC3",
+      "text": "From a product page, the user can set a quantity and add it to the cart; the cart badge shows the quantity.",
+      "cases": [
+        "TC-040",
+        "TC-041",
+        "TC-042",
+        "TC-043"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC4",
+      "text": "The cart page shows each line's unit price, quantity and the correct total.",
+      "cases": [
+        "TC-060",
+        "TC-061",
+        "TC-062"
+      ],
+      "status": "failing"
+    },
+    {
+      "id": "AC5",
+      "text": "Removing a line updates the total; an empty cart shows an empty state.",
+      "cases": [
+        "TC-063",
+        "TC-064",
+        "TC-065"
+      ],
+      "status": "failing"
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Search for \"pliers\" shows only products whose name contains \"pliers\"",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Product search",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Search for a term with no matching product shows no results",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Product search",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "Search term is case-insensitive: \"PLIERS\" returns the same products as \"pliers\"",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Product search",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-020",
+      "title": "Filtering by category \"Hand Tools\" shows only Hand Tools products",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Category filter and price sort",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-021",
+      "title": "Sorting Hand Tools results by price low to high orders them ascending",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Category filter and price sort",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-022",
+      "title": "Price sort order is kept when the Hand Tools filter is cleared",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Category filter and price sort",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-040",
+      "title": "Add a product with quantity 2 to the cart and the badge shows 2",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Add to cart from product page",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-041",
+      "title": "Default quantity is 1 and adding without changing it shows badge 1",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Add to cart from product page",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-042",
+      "title": "Quantity below 1 (0 or negative) cannot be added",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Add to cart from product page",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-043",
+      "title": "Adding the same product again accumulates the badge quantity",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Add to cart from product page",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-060",
+      "title": "Cart page shows unit price, quantity and line total for each line",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-061",
+      "title": "Cart total equals the sum of all line totals",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-062",
+      "title": "Quantity boundary: cart line total updates correctly at quantity 1 and at the maximum allowed quantity",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC4"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-063",
+      "title": "Removing one line removes its amount from the cart total",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC5"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-064",
+      "title": "Removing the last remaining line shows the empty-cart state",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC5"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-065",
+      "title": "Empty cart state is shown when opening the cart page with no items, and no total is left behind after removing lines",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Cart page totals and removal",
+      "acs": [
+        "AC5"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "8fbaec72ee82bc682847-2c99280d8f3252f93130",
+      "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "line": 15,
+      "title": "Add to cart from product page › adding a product with quantity 2 shows a success message and cart badge 2",
+      "project": "chromium",
+      "tcIds": [
+        "TC-040"
+      ],
+      "tags": [
+        "TC-040",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 5562,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=8fbaec72ee82bc682847-2c99280d8f3252f93130",
+      "hasScreenshot": false
+    },
+    {
+      "id": "8fbaec72ee82bc682847-a72c4fa7510f047cce2e",
+      "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "line": 27,
+      "title": "Add to cart from product page › quantity defaults to 1 and adding without changing it shows cart badge 1",
+      "project": "chromium",
+      "tcIds": [
+        "TC-041"
+      ],
+      "tags": [
+        "TC-041",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 5458,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=8fbaec72ee82bc682847-a72c4fa7510f047cce2e",
+      "hasScreenshot": false
+    },
+    {
+      "id": "8fbaec72ee82bc682847-98c47c72aad0fd6fecf0",
+      "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "line": 37,
+      "title": "Add to cart from product page › quantity 0 or -1 cannot be added and the cart badge never shows 0 or a negative number",
+      "project": "chromium",
+      "tcIds": [
+        "TC-042"
+      ],
+      "tags": [
+        "TC-042",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 5166,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=8fbaec72ee82bc682847-98c47c72aad0fd6fecf0",
+      "hasScreenshot": false
+    },
+    {
+      "id": "8fbaec72ee82bc682847-076d551cb63de3efc590",
+      "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "line": 52,
+      "title": "Add to cart from product page › adding the same product again accumulates the cart badge quantity to 5",
+      "project": "chromium",
+      "tcIds": [
+        "TC-043"
+      ],
+      "tags": [
+        "TC-043",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 6852,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=8fbaec72ee82bc682847-076d551cb63de3efc590",
+      "hasScreenshot": false
+    },
+    {
+      "id": "1303a3d94b2b1fcaabc2-e19164a86b0a56793855",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "line": 26,
+      "title": "cart page totals and removal › cart line shows unit price, quantity 3 and line total = unit price x 3",
+      "project": "chromium",
+      "tcIds": [
+        "TC-060"
+      ],
+      "tags": [
+        "TC-060",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 6480,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=1303a3d94b2b1fcaabc2-e19164a86b0a56793855",
+      "hasScreenshot": false
+    },
+    {
+      "id": "1303a3d94b2b1fcaabc2-1ad39e3e218eb6eb84ef",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "line": 39,
+      "title": "cart page totals and removal › cart total equals the sum of the two line totals and is shown once",
+      "project": "chromium",
+      "tcIds": [
+        "TC-061"
+      ],
+      "tags": [
+        "TC-061",
+        "P1"
+      ],
+      "outcome": "failed",
+      "durationMs": 10698,
+      "retries": 0,
+      "error": "Error: expect(received).toBeCloseTo(expected, precision) Expected: 12.01 Received: 28.3 Expected precision:    2 Expected difference: < 0.005 Received difference:   16.29",
+      "errorLocation": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts:52",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--b169a-ne-totals-and-is-shown-once-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--b169a-ne-totals-and-is-shown-once-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--b169a-ne-totals-and-is-shown-once-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-061 · chromium",
+        "category": "test-defect",
+        "evidence": "Error `expect(received).toBeCloseTo` Expected 12.01, Received 28.3 (batch-04.spec.ts:52, `lineTotalB` vs `b.unitPrice * 1`). Snapshot in 03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--b169a-ne-totals-and-is-shown-once-chromium/error-context.md shows rows \"Combination Pliers\" line total $28.30 and \"Pliers\" $12.01, cart total $40.31.",
+        "reasoning": "The product-B lookup `CartPage.lineFor(\"Pliers\")` uses `hasText` substring matching with `.first()`, so it returns the \"Combination Pliers\" row (listed first) and reads $28.30 instead of the \"Pliers\" row's $12.01; the app's cart total $40.31 is correct. The earlier note about a toast timeout did not match the Results table for this test and is withdrawn."
+      },
+      "testUrl": "playwright-report/index.html#?testId=1303a3d94b2b1fcaabc2-1ad39e3e218eb6eb84ef",
+      "hasScreenshot": true
+    },
+    {
+      "id": "1303a3d94b2b1fcaabc2-6e567f813bc847e3298e",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "line": 58,
+      "title": "cart page totals and removal › quantity boundary: line and cart totals follow quantity 1 and the maximum quantity",
+      "project": "chromium",
+      "tcIds": [
+        "TC-062"
+      ],
+      "tags": [
+        "TC-062",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 7831,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=1303a3d94b2b1fcaabc2-6e567f813bc847e3298e",
+      "hasScreenshot": false
+    },
+    {
+      "id": "1303a3d94b2b1fcaabc2-c3ee5f511fc978eb6db5",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "line": 79,
+      "title": "cart page totals and removal › removing one line removes its amount from the cart total and drops the badge",
+      "project": "chromium",
+      "tcIds": [
+        "TC-063"
+      ],
+      "tags": [
+        "TC-063",
+        "P1"
+      ],
+      "outcome": "failed",
+      "durationMs": 10340,
+      "retries": 0,
+      "error": "Error: expect(received).toBeCloseTo(expected, precision) Expected: 56.6 Received: 40.31 Expected precision:    2 Expected difference: < 0.005 Received difference:   16.29",
+      "errorLocation": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts:92",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--5a9c1-t-total-and-drops-the-badge-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--5a9c1-t-total-and-drops-the-badge-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--5a9c1-t-total-and-drops-the-badge-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-063 · chromium",
+        "category": "test-defect",
+        "evidence": "Error `expect(received).toBeCloseTo` Expected 56.6, Received 40.31 (batch-04.spec.ts:92, `totalBefore` vs `lineTotalA + lineTotalB`). Snapshot in 03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--5a9c1-t-total-and-drops-the-badge-chromium/error-context.md shows rows \"Combination Pliers\" line total $28.30 and \"Pliers\" $12.01, cart total $40.31.",
+        "reasoning": "The app total of $40.31 equals 28.30 + 12.01, which is correct; the test's CartPage.lineFor(title) uses hasText substring matching with .first(), so lineFor(\"Pliers\") matches the \"Combination Pliers\" row and reads $28.30 twice (56.6), so the test compares against the wrong row, not a product fault (same root cause as TC-061)."
+      },
+      "testUrl": "playwright-report/index.html#?testId=1303a3d94b2b1fcaabc2-c3ee5f511fc978eb6db5",
+      "hasScreenshot": true
+    },
+    {
+      "id": "1303a3d94b2b1fcaabc2-4cd8e1174b5d859b99e1",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "line": 103,
+      "title": "cart page totals and removal › removing the last line shows the empty-cart state with no lines and no stale total",
+      "project": "chromium",
+      "tcIds": [
+        "TC-064"
+      ],
+      "tags": [
+        "TC-064",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 7074,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=1303a3d94b2b1fcaabc2-4cd8e1174b5d859b99e1",
+      "hasScreenshot": false
+    },
+    {
+      "id": "6ef23b08360fd4a091bf-2bef7497e05e9d50537d",
+      "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+      "line": 5,
+      "title": "Cart page totals and removal (batch-05) › empty cart state is shown on an empty cart, and no stale total remains after removing a line and reloading",
+      "project": "chromium",
+      "tcIds": [
+        "TC-065"
+      ],
+      "tags": [
+        "TC-065",
+        "P2"
+      ],
+      "outcome": "failed",
+      "durationMs": 7738,
+      "retries": 0,
+      "error": "Error: expect(locator).toBeVisible() failed Locator: getByText(/cart is empty/i) Expected: visible Timeout: 7000ms Error: element(s) not found Call log:",
+      "errorLocation": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts:18",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--a8f35-moving-a-line-and-reloading-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--a8f35-moving-a-line-and-reloading-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--a8f35-moving-a-line-and-reloading-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-065 · chromium",
+        "category": "product-bug",
+        "evidence": "Error at spec line 18 `expect(cart.emptyMessage).toBeVisible()` (getByText(/cart is empty/i) not found, 7000ms). Screenshot 03-execute/raw/chunk-01/test-results/qademo-1-cart-page-totals--a8f35-moving-a-line-and-reloading-chromium/test-failed-1.png shows the cart page on a fresh guest session with only the Cart/Sign in/Billing/Payment steps and no empty-cart message or illustration; error-context.md has no such text either.",
+        "reasoning": "The case expects the empty-cart state (message or illustration) on first load of an empty cart, and the app displays neither; the page was blank for the full 7s wait, so it is not a slow load. The app does render \"cart is empty\" after removing the last line (TC-064 passed in this chunk, spec line 103 check), so the gap is limited to first load of an empty guest cart, which is a product defect against TC-065's Expected result."
+      },
+      "testUrl": "playwright-report/index.html#?testId=6ef23b08360fd4a091bf-2bef7497e05e9d50537d",
+      "hasScreenshot": true
+    },
+    {
+      "id": "3d258e7cfe5ee0ec2ae8-ec3bf026de356398e2d7",
+      "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+      "line": 13,
+      "title": "Category filter and price sort › filtering by category \"Hand Tools\" shows only Hand Tools products",
+      "project": "chromium",
+      "tcIds": [
+        "TC-020"
+      ],
+      "tags": [
+        "TC-020",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 3174,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=3d258e7cfe5ee0ec2ae8-ec3bf026de356398e2d7",
+      "hasScreenshot": false
+    },
+    {
+      "id": "3d258e7cfe5ee0ec2ae8-649517b6ba12c1c025fb",
+      "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+      "line": 24,
+      "title": "Category filter and price sort › sorting Hand Tools results by price low to high orders them ascending",
+      "project": "chromium",
+      "tcIds": [
+        "TC-021"
+      ],
+      "tags": [
+        "TC-021",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 3822,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=3d258e7cfe5ee0ec2ae8-649517b6ba12c1c025fb",
+      "hasScreenshot": false
+    },
+    {
+      "id": "3d258e7cfe5ee0ec2ae8-cfb3c86ab60a6e1dc99b",
+      "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+      "line": 42,
+      "title": "Category filter and price sort › price sort order is kept when the Hand Tools filter is cleared",
+      "project": "chromium",
+      "tcIds": [
+        "TC-022"
+      ],
+      "tags": [
+        "TC-022",
+        "P2"
+      ],
+      "outcome": "failed",
+      "durationMs": 9744,
+      "retries": 0,
+      "error": "Error: expect(received).toBeGreaterThan(expected) Expected: > 9 Received:   9 Call Log: - Timeout 7000ms exceeded while waiting on the predicate",
+      "errorLocation": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts:53",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-022 · chromium",
+        "category": "test-defect",
+        "evidence": "Error: expect(received).toBeGreaterThan(expected), Expected: > 9, Received: 9 (Timeout 7000ms exceeded while waiting on the predicate); screenshot: 03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/test-failed-1.png; error-context: 03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/error-context.md; trace: 03-execute/raw/chunk-02/test-results/qademo-1-category-filter-a-edba9-and-Tools-filter-is-cleared-chromium/trace.zip",
+        "reasoning": "Reviewer override (was product-bug). The page snapshot after unticking Hand Tools lists Washers, Flat-Head Wood Screws, M4 Nuts and other Fasteners, so the filter did clear and the full catalogue is shown sorted by price. The catalogue is paginated at 9 cards per page (GET /products returns per_page 9), so the test's \"more cards than before\" check can never pass when the filtered list also fills a page. The assertion needs another signal, such as products from other categories appearing."
+      },
+      "testUrl": "playwright-report/index.html#?testId=3d258e7cfe5ee0ec2ae8-cfb3c86ab60a6e1dc99b",
+      "hasScreenshot": false
+    },
+    {
+      "id": "423950c00019340b0510-658ca970b594b8464e7f",
+      "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+      "line": 5,
+      "title": "Product search › search for \"pliers\" shows only products whose name contains \"pliers\"",
+      "project": "chromium",
+      "tcIds": [
+        "TC-001"
+      ],
+      "tags": [
+        "TC-001",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 2866,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=423950c00019340b0510-658ca970b594b8464e7f",
+      "hasScreenshot": false
+    },
+    {
+      "id": "423950c00019340b0510-9f4dd1c9483ad9489577",
+      "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+      "line": 15,
+      "title": "Product search › search for a term with no matching product shows no results",
+      "project": "chromium",
+      "tcIds": [
+        "TC-002"
+      ],
+      "tags": [
+        "TC-002",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 2993,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=423950c00019340b0510-9f4dd1c9483ad9489577",
+      "hasScreenshot": false
+    },
+    {
+      "id": "423950c00019340b0510-77ce7e4e3c8a26691063",
+      "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+      "line": 24,
+      "title": "Product search › search term is case-insensitive: \"PLIERS\" returns the same products as \"pliers\"",
+      "project": "chromium",
+      "tcIds": [
+        "TC-003"
+      ],
+      "tags": [
+        "TC-003",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 3200,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=423950c00019340b0510-77ce7e4e3c8a26691063",
+      "hasScreenshot": false
+    }
+  ],
+  "breakdown": {
+    "byArea": {
+      "Add to cart from product page": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Cart page totals and removal": {
+        "total": 6,
+        "passed": 3,
+        "failed": 3,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Category filter and price sort": {
+        "total": 3,
+        "passed": 2,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Product search": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byPriority": {
+      "P1": {
+        "total": 9,
+        "passed": 7,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "P2": {
+        "total": 7,
+        "passed": 5,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byType": {
+      "UI": {
+        "total": 16,
+        "passed": 12,
+        "failed": 4,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byProject": {
+      "chromium": {
+        "total": 16,
+        "passed": 12,
+        "failed": 4,
+        "flaky": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "slowest": [
+    {
+      "title": "cart page totals and removal › cart total equals the sum of the two line totals and is shown once",
+      "project": "chromium",
+      "durationMs": 10698,
+      "tcIds": [
+        "TC-061"
+      ]
+    },
+    {
+      "title": "cart page totals and removal › removing one line removes its amount from the cart total and drops the badge",
+      "project": "chromium",
+      "durationMs": 10340,
+      "tcIds": [
+        "TC-063"
+      ]
+    },
+    {
+      "title": "Category filter and price sort › price sort order is kept when the Hand Tools filter is cleared",
+      "project": "chromium",
+      "durationMs": 9744,
+      "tcIds": [
+        "TC-022"
+      ]
+    },
+    {
+      "title": "cart page totals and removal › quantity boundary: line and cart totals follow quantity 1 and the maximum quantity",
+      "project": "chromium",
+      "durationMs": 7831,
+      "tcIds": [
+        "TC-062"
+      ]
+    },
+    {
+      "title": "Cart page totals and removal (batch-05) › empty cart state is shown on an empty cart, and no stale total remains after removing a line and reloading",
+      "project": "chromium",
+      "durationMs": 7738,
+      "tcIds": [
+        "TC-065"
+      ]
+    },
+    {
+      "title": "cart page totals and removal › removing the last line shows the empty-cart state with no lines and no stale total",
+      "project": "chromium",
+      "durationMs": 7074,
+      "tcIds": [
+        "TC-064"
+      ]
+    },
+    {
+      "title": "Add to cart from product page › adding the same product again accumulates the cart badge quantity to 5",
+      "project": "chromium",
+      "durationMs": 6852,
+      "tcIds": [
+        "TC-043"
+      ]
+    },
+    {
+      "title": "cart page totals and removal › cart line shows unit price, quantity 3 and line total = unit price x 3",
+      "project": "chromium",
+      "durationMs": 6480,
+      "tcIds": [
+        "TC-060"
+      ]
+    },
+    {
+      "title": "Add to cart from product page › adding a product with quantity 2 shows a success message and cart badge 2",
+      "project": "chromium",
+      "durationMs": 5562,
+      "tcIds": [
+        "TC-040"
+      ]
+    },
+    {
+      "title": "Add to cart from product page › quantity defaults to 1 and adding without changing it shows cart badge 1",
+      "project": "chromium",
+      "durationMs": 5458,
+      "tcIds": [
+        "TC-041"
+      ]
+    }
+  ]
+}

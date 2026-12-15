@@ -1,0 +1,110 @@
+[
+  {
+    "id": "chunk-01",
+    "project": "api",
+    "tests": [
+      {
+        "file": "tests/specs/api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+        "line": 6,
+        "title": "Account page and current user (API) › GET /users/me with a valid token returns the logged-in user",
+        "tcIds": [
+          "TC-041"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+        "line": 28,
+        "title": "Account page and current user (API) › GET /users/me without a token is rejected",
+        "tcIds": [
+          "TC-042"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+        "line": 15,
+        "title": "login with valid credentials returns a bearer token",
+        "tcIds": [
+          "TC-020"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+        "line": 30,
+        "title": "repeated valid login returns a non-empty token each time",
+        "tcIds": [
+          "TC-021"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+        "line": 45,
+        "title": "login with a wrong password returns 401 without a token",
+        "tcIds": [
+          "TC-022"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+        "line": 57,
+        "title": "login with the password altered by one character returns 401",
+        "tcIds": [
+          "TC-023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chunk-02",
+    "project": "chromium",
+    "tests": [
+      {
+        "file": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+        "line": 6,
+        "title": "Account page and current user (batch-03) › logged-in user sees their own name on the account page",
+        "tcIds": [
+          "TC-040"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+        "line": 35,
+        "title": "Account page and current user (batch-03) › account page redirects a logged-out visitor to login",
+        "tcIds": [
+          "TC-043"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+        "line": 9,
+        "title": "Login (UI) › valid credentials log the user in",
+        "tcIds": [
+          "TC-001"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+        "line": 27,
+        "title": "Login (UI) › logged-in state survives a page reload",
+        "tcIds": [
+          "TC-002"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+        "line": 48,
+        "title": "Login (UI) › wrong password shows an error and does not log in",
+        "tcIds": [
+          "TC-003"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+        "line": 69,
+        "title": "Login (UI) › empty password is rejected on the login form",
+        "tcIds": [
+          "TC-004"
+        ]
+      }
+    ]
+  }
+]

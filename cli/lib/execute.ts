@@ -4,7 +4,7 @@ import { loadPlanCases } from './cases.ts';
 import { loadConfig } from './config.ts';
 import { flattenResults, listTests, runPlaywright, type FlatResult, type FlatTest, type PwReport } from './playwright.ts';
 import { parseFrontMatter, withFrontMatter } from './frontmatter.ts';
-import { appendLog, readState, upsertItem } from './state.ts';
+import { appendLog, readState, upsertItem, ownTests } from './state.ts';
 import { QaError, ROOT, mdTable, readJson, readText, sha256, writeJson, writeText } from './util.ts';
 
 export interface Chunk { id: string; project: string; tests: { file: string; line: number; title: string; tcIds: string[] }[] }
@@ -48,7 +48,7 @@ export function writeChunks(runDir: string, opts: { force?: boolean; max?: numbe
   if (existsSync(jsonPath) && !opts.force) throw new QaError('Chunks already exist. Use --force to rebuild them (this resets execute work items).');
   const planned = new Set(loadPlanCases(runDir).map((c) => c.id));
   const { tests } = listTests(join(runDir, '03-execute', 'list.json'), [], root);
-  const mine = tests.filter((t) => t.tcIds.some((tc) => planned.has(tc)));
+  const mine = ownTests(readState(runDir), tests).filter((t) => t.tcIds.some((tc) => planned.has(tc)));
   if (!mine.length) throw new QaError('No tests are tagged with this run\'s case ids. Run the generate phase first.');
   const chunks = makeChunks(mine, opts.max ?? loadConfig(root).execute.maxTestsPerChunk);
   writeJson(jsonPath, chunks);

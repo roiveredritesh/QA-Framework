@@ -1,0 +1,62 @@
+[
+  {
+    "id": "batch-01",
+    "area": "Product list",
+    "type": "API",
+    "cases": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004",
+      "TC-005"
+    ]
+  },
+  {
+    "id": "batch-02",
+    "area": "Product list",
+    "type": "API",
+    "cases": [
+      "TC-006"
+    ]
+  },
+  {
+    "id": "batch-03",
+    "area": "Product search",
+    "type": "API",
+    "cases": [
+      "TC-020",
+      "TC-021",
+      "TC-022",
+      "TC-023",
+      "TC-024"
+    ]
+  },
+  {
+    "id": "batch-04",
+    "area": "Product search",
+    "type": "API",
+    "cases": [
+      "TC-025"
+    ]
+  },
+  {
+    "id": "batch-05",
+    "area": "Product detail",
+    "type": "API",
+    "cases": [
+      "TC-040",
+      "TC-041",
+      "TC-042",
+      "TC-043",
+      "TC-044"
+    ]
+  },
+  {
+    "id": "batch-06",
+    "area": "Product detail",
+    "type": "API",
+    "cases": [
+      "TC-045"
+    ]
+  }
+]

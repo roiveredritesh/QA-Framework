@@ -1,0 +1,1350 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/user/qa-framework/node_modules/.bin/playwright",
+      "test",
+      "--list",
+      "--reporter=json"
+    ],
+    "configFile": "/home/user/qa-framework/playwright.config.ts",
+    "rootDir": "/home/user/qa-framework/tests/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/home/user/qa-framework/tests/support/global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/user/qa-framework/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/user/qa-framework/tests/specs/ui",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/user/qa-framework/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "api",
+        "name": "api",
+        "testDir": "/home/user/qa-framework/tests/specs/api",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Add to cart from product page",
+          "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+          "line": 14,
+          "column": 6,
+          "specs": [
+            {
+              "title": "adding a product with quantity 2 shows a success message and cart badge 2",
+              "ok": true,
+              "tags": [
+                "TC-040",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8fbaec72ee82bc682847-2c99280d8f3252f93130",
+              "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "quantity defaults to 1 and adding without changing it shows cart badge 1",
+              "ok": true,
+              "tags": [
+                "TC-041",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8fbaec72ee82bc682847-a72c4fa7510f047cce2e",
+              "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "quantity 0 or -1 cannot be added and the cart badge never shows 0 or a negative number",
+              "ok": true,
+              "tags": [
+                "TC-042",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8fbaec72ee82bc682847-98c47c72aad0fd6fecf0",
+              "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+              "line": 37,
+              "column": 3
+            },
+            {
+              "title": "adding the same product again accumulates the cart badge quantity to 5",
+              "ok": true,
+              "tags": [
+                "TC-043",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "8fbaec72ee82bc682847-076d551cb63de3efc590",
+              "file": "ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+              "line": 52,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "cart page totals and removal",
+          "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "cart line shows unit price, quantity 3 and line total = unit price x 3",
+              "ok": true,
+              "tags": [
+                "TC-060",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1303a3d94b2b1fcaabc2-e19164a86b0a56793855",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "cart total equals the sum of the two line totals and is shown once",
+              "ok": true,
+              "tags": [
+                "TC-061",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1303a3d94b2b1fcaabc2-1ad39e3e218eb6eb84ef",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "quantity boundary: line and cart totals follow quantity 1 and the maximum quantity",
+              "ok": true,
+              "tags": [
+                "TC-062",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1303a3d94b2b1fcaabc2-6e567f813bc847e3298e",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+              "line": 58,
+              "column": 3
+            },
+            {
+              "title": "removing one line removes its amount from the cart total and drops the badge",
+              "ok": true,
+              "tags": [
+                "TC-063",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1303a3d94b2b1fcaabc2-c3ee5f511fc978eb6db5",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+              "line": 79,
+              "column": 3
+            },
+            {
+              "title": "removing the last line shows the empty-cart state with no lines and no stale total",
+              "ok": true,
+              "tags": [
+                "TC-064",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "1303a3d94b2b1fcaabc2-4cd8e1174b5d859b99e1",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+              "line": 103,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+      "file": "ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Cart page totals and removal (batch-05)",
+          "file": "ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "empty cart state is shown on an empty cart, and no stale total remains after removing a line and reloading",
+              "ok": true,
+              "tags": [
+                "TC-065",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "6ef23b08360fd4a091bf-2bef7497e05e9d50537d",
+              "file": "ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+              "line": 5,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+      "file": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Category filter and price sort",
+          "file": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filtering by category \"Hand Tools\" shows only Hand Tools products",
+              "ok": true,
+              "tags": [
+                "TC-020",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3d258e7cfe5ee0ec2ae8-ec3bf026de356398e2d7",
+              "file": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "sorting Hand Tools results by price low to high orders them ascending",
+              "ok": true,
+              "tags": [
+                "TC-021",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3d258e7cfe5ee0ec2ae8-649517b6ba12c1c025fb",
+              "file": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "price sort order is kept when the Hand Tools filter is cleared",
+              "ok": true,
+              "tags": [
+                "TC-022",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3d258e7cfe5ee0ec2ae8-cfb3c86ab60a6e1dc99b",
+              "file": "ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+              "line": 42,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-1/product-search.batch-01.spec.ts",
+      "file": "ui/qademo-1/product-search.batch-01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Product search",
+          "file": "ui/qademo-1/product-search.batch-01.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "search for \"pliers\" shows only products whose name contains \"pliers\"",
+              "ok": true,
+              "tags": [
+                "TC-001",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "423950c00019340b0510-658ca970b594b8464e7f",
+              "file": "ui/qademo-1/product-search.batch-01.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "search for a term with no matching product shows no results",
+              "ok": true,
+              "tags": [
+                "TC-002",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "423950c00019340b0510-9f4dd1c9483ad9489577",
+              "file": "ui/qademo-1/product-search.batch-01.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "search term is case-insensitive: \"PLIERS\" returns the same products as \"pliers\"",
+              "ok": true,
+              "tags": [
+                "TC-003",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "423950c00019340b0510-77ce7e4e3c8a26691063",
+              "file": "ui/qademo-1/product-search.batch-01.spec.ts",
+              "line": 24,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+      "file": "ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Account page and current user (batch-03)",
+          "file": "ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "logged-in user sees their own name on the account page",
+              "ok": true,
+              "tags": [
+                "TC-040",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3079d173dfc5427f954d-2457c8edc52275c8dad0",
+              "file": "ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "account page redirects a logged-out visitor to login",
+              "ok": true,
+              "tags": [
+                "TC-043",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3079d173dfc5427f954d-ef3b5c40552903ddf459",
+              "file": "ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+              "line": 35,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ui/qademo-3/login-ui.batch-01.spec.ts",
+      "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Login (UI)",
+          "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+          "line": 8,
+          "column": 6,
+          "specs": [
+            {
+              "title": "valid credentials log the user in",
+              "ok": true,
+              "tags": [
+                "TC-001",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c973ad340509db57c314-c99a1ad93479e97b83f9",
+              "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "logged-in state survives a page reload",
+              "ok": true,
+              "tags": [
+                "TC-002",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c973ad340509db57c314-f186afdac43cdf996fae",
+              "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "wrong password shows an error and does not log in",
+              "ok": true,
+              "tags": [
+                "TC-003",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c973ad340509db57c314-40e69cd81a5cb745f418",
+              "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+              "line": 48,
+              "column": 3
+            },
+            {
+              "title": "empty password is rejected on the login form",
+              "ok": true,
+              "tags": [
+                "TC-004",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "c973ad340509db57c314-7dd17fdd9958210b627a",
+              "file": "ui/qademo-3/login-ui.batch-01.spec.ts",
+              "line": 69,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-detail.batch-05.spec.ts",
+      "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "GET /products/{id} returns 200 with the requested product",
+          "ok": true,
+          "tags": [
+            "TC-040",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90413921e36fb8395536-f2968658f180d5140591",
+          "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "GET /products/{id} returns 404 for an unknown id",
+          "ok": true,
+          "tags": [
+            "TC-041",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90413921e36fb8395536-3dad04da91449b3c5b3b",
+          "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "GET /products/{id} returns 404, not 200 or 5xx, for boundary and malformed ids",
+          "ok": true,
+          "tags": [
+            "TC-042",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90413921e36fb8395536-3ea6cf2e1b7a330e30f4",
+          "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "GET /products/{id} 200 body has the documented fields with the right types",
+          "ok": true,
+          "tags": [
+            "TC-043",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90413921e36fb8395536-f709ef9aae1a42974be2",
+          "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "GET /products/{id} 404 body is a JSON error object with a message string",
+          "ok": true,
+          "tags": [
+            "TC-044",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "90413921e36fb8395536-428f2b4f7f2654f3c6ee",
+          "file": "api/qademo-2/product-detail.batch-05.spec.ts",
+          "line": 55,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-detail.batch-06.spec.ts",
+      "file": "api/qademo-2/product-detail.batch-06.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "product detail id is a string equal to the path id, price is a number, and the boolean flags are booleans",
+          "ok": true,
+          "tags": [
+            "TC-045",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "9da0920a7793ba5acacc-2120c32e379ec14a508e",
+          "file": "api/qademo-2/product-detail.batch-06.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-list.batch-01.spec.ts",
+      "file": "api/qademo-2/product-list.batch-01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "GET /products list",
+          "file": "api/qademo-2/product-list.batch-01.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET /products returns a paginated list with the documented fields",
+              "ok": true,
+              "tags": [
+                "TC-001",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "29a904ec83c6c9bd729e-1530e947d4825ac01ee7",
+              "file": "api/qademo-2/product-list.batch-01.spec.ts",
+              "line": 27,
+              "column": 3
+            },
+            {
+              "title": "GET /products with page=2 returns the second page with the same pagination fields",
+              "ok": true,
+              "tags": [
+                "TC-002",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "29a904ec83c6c9bd729e-d553e7d2e8cb095902ee",
+              "file": "api/qademo-2/product-list.batch-01.spec.ts",
+              "line": 40,
+              "column": 3
+            },
+            {
+              "title": "GET /products with a page beyond the last page returns an empty page, not an error",
+              "ok": true,
+              "tags": [
+                "TC-003",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "29a904ec83c6c9bd729e-55acc6e52ad59d93aed5",
+              "file": "api/qademo-2/product-list.batch-01.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "GET /products with a non-numeric or negative page is rejected or handled without a server error",
+              "ok": true,
+              "tags": [
+                "TC-004",
+                "P2"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "29a904ec83c6c9bd729e-17c2b093bd10bb9519f1",
+              "file": "api/qademo-2/product-list.batch-01.spec.ts",
+              "line": 64,
+              "column": 3
+            },
+            {
+              "title": "GET /products 200 response has the documented list fields and types",
+              "ok": true,
+              "tags": [
+                "TC-005",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "29a904ec83c6c9bd729e-7616a2d86f5364f8d7d8",
+              "file": "api/qademo-2/product-list.batch-01.spec.ts",
+              "line": 84,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-list.batch-02.spec.ts",
+      "file": "api/qademo-2/product-list.batch-02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "GET /products?page=2 items and pagination fields match the list schema",
+          "ok": true,
+          "tags": [
+            "TC-006",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "3b498e4c86b53eeb169a-c2abf5f0774de40a1812",
+          "file": "api/qademo-2/product-list.batch-02.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-search.batch-03.spec.ts",
+      "file": "api/qademo-2/product-search.batch-03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "search for hammer returns only products whose name contains hammer",
+          "ok": true,
+          "tags": [
+            "TC-020",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "deb69ee8fad250e0769e-0ac0202d0a03adb5834b",
+          "file": "api/qademo-2/product-search.batch-03.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "search for a term that matches nothing returns an empty data array",
+          "ok": true,
+          "tags": [
+            "TC-021",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "deb69ee8fad250e0769e-b5044dfcd6e54cd513ad",
+          "file": "api/qademo-2/product-search.batch-03.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "search term matching is case-insensitive",
+          "ok": true,
+          "tags": [
+            "TC-022",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "deb69ee8fad250e0769e-c5634f77f8515d5f9d38",
+          "file": "api/qademo-2/product-search.batch-03.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "search response body matches the documented search response schema",
+          "ok": true,
+          "tags": [
+            "TC-023",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "deb69ee8fad250e0769e-be1436d2816d81fbebf2",
+          "file": "api/qademo-2/product-search.batch-03.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "search with special characters returns schema-valid JSON",
+          "ok": true,
+          "tags": [
+            "TC-024",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "deb69ee8fad250e0769e-fd9f2965ddd785df4c90",
+          "file": "api/qademo-2/product-search.batch-03.spec.ts",
+          "line": 36,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-2/product-search.batch-04.spec.ts",
+      "file": "api/qademo-2/product-search.batch-04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Product search: empty q value",
+          "file": "api/qademo-2/product-search.batch-04.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Search response for an empty q value follows the documented error or result shape",
+              "ok": true,
+              "tags": [
+                "TC-025",
+                "P3"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3b1c4cc6b4883b556394-f3ed2136c244455bb6f2",
+              "file": "api/qademo-2/product-search.batch-04.spec.ts",
+              "line": 6,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+      "file": "api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Account page and current user (API)",
+          "file": "api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+          "line": 5,
+          "column": 6,
+          "specs": [
+            {
+              "title": "GET /users/me with a valid token returns the logged-in user",
+              "ok": true,
+              "tags": [
+                "TC-041",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e65740c98a0c3308266d-57832823a65821544595",
+              "file": "api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+              "line": 6,
+              "column": 3
+            },
+            {
+              "title": "GET /users/me without a token is rejected",
+              "ok": true,
+              "tags": [
+                "TC-042",
+                "P1"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "api",
+                  "projectName": "api",
+                  "results": [],
+                  "status": "skipped"
+                }
+              ],
+              "id": "e65740c98a0c3308266d-baa8810f9201221e4654",
+              "file": "api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+              "line": 28,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "api/qademo-3/login-api.batch-02.spec.ts",
+      "file": "api/qademo-3/login-api.batch-02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "login with valid credentials returns a bearer token",
+          "ok": true,
+          "tags": [
+            "TC-020",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "76a878f13f5b2f5f1775-1ba2acde6a465d004ccb",
+          "file": "api/qademo-3/login-api.batch-02.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "repeated valid login returns a non-empty token each time",
+          "ok": true,
+          "tags": [
+            "TC-021",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "76a878f13f5b2f5f1775-9a6b24b9ac784afb2cfd",
+          "file": "api/qademo-3/login-api.batch-02.spec.ts",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "login with a wrong password returns 401 without a token",
+          "ok": true,
+          "tags": [
+            "TC-022",
+            "P1"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "76a878f13f5b2f5f1775-3f0797486ade9025c8c0",
+          "file": "api/qademo-3/login-api.batch-02.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "login with the password altered by one character returns 401",
+          "ok": true,
+          "tags": [
+            "TC-023",
+            "P2"
+          ],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "api",
+              "projectName": "api",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "76a878f13f5b2f5f1775-002b73a5730e53fd1a2b",
+          "file": "api/qademo-3/login-api.batch-02.spec.ts",
+          "line": 57,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T06:49:16.107Z",
+    "duration": 51.69300000000004,
+    "expected": 0,
+    "skipped": 46,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

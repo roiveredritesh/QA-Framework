@@ -1,5 +1,6 @@
 import { defineConfig, devices, type Project } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
+import { proxyFromEnv } from './tests/support/proxy.ts';
 
 // Load .env without a dependency. Values already in the environment win.
 if (existsSync('.env')) {
@@ -25,6 +26,7 @@ const uiProjects: Project[] = browsers
 
 export default defineConfig({
   testDir: './tests/specs',
+  globalSetup: './tests/support/global-setup.ts',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -36,6 +38,7 @@ export default defineConfig({
     testIdAttribute: process.env.TEST_ID_ATTRIBUTE || 'data-test',
     screenshot: 'only-on-failure',
     video: 'off',
+    proxy: proxyFromEnv(),
   },
   projects: [
     ...uiProjects,

@@ -1,0 +1,697 @@
+{
+  "generated": "2026-12-15T06:45:54Z",
+  "run": {
+    "run_id": "2026-12-15-QADEMO-3",
+    "title": "QADEMO-3 Login and account",
+    "source": {
+      "type": "file",
+      "ref": "pilot/tickets/QADEMO-3.md"
+    },
+    "scope": "both",
+    "tool": "claude-code",
+    "mode": "flat",
+    "created": "2026-12-15T06:20:44Z",
+    "commit": "435f474",
+    "baseUrl": "https://practicesoftwaretesting.com",
+    "apiUrl": "https://api.practicesoftwaretesting.com"
+  },
+  "totals": {
+    "tests": 12,
+    "passed": 10,
+    "failed": 2,
+    "flaky": 0,
+    "skipped": 0,
+    "passRate": 83.3,
+    "durationMs": 34332
+  },
+  "acs": [
+    {
+      "id": "AC1",
+      "text": "Valid credentials log the user in (UI) and `POST /users/login` returns a token (API).",
+      "cases": [
+        "TC-001",
+        "TC-002",
+        "TC-020",
+        "TC-021"
+      ],
+      "status": "covered-passing"
+    },
+    {
+      "id": "AC2",
+      "text": "Invalid password shows an error (UI) and returns 401 (API).",
+      "cases": [
+        "TC-003",
+        "TC-004",
+        "TC-022",
+        "TC-023"
+      ],
+      "status": "failing"
+    },
+    {
+      "id": "AC3",
+      "text": "A logged-in user sees their name on the account page; `GET /users/me` with the token returns the same user.",
+      "cases": [
+        "TC-040",
+        "TC-041",
+        "TC-042",
+        "TC-043"
+      ],
+      "status": "failing"
+    }
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Valid credentials log the user in",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Login, UI",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Logged-in state survives a page reload",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Login, UI",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "Wrong password shows an error and does not log in",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Login, UI",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "Empty password is rejected on the login form",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Login, UI",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-020",
+      "title": "POST /users/login with valid credentials returns a token",
+      "type": "API",
+      "priority": "P1",
+      "area": "Login, API",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-021",
+      "title": "Repeated valid login returns a non-empty token each time (edge)",
+      "type": "API",
+      "priority": "P2",
+      "area": "Login, API",
+      "acs": [
+        "AC1"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-022",
+      "title": "POST /users/login with a wrong password returns 401 without a token",
+      "type": "API",
+      "priority": "P1",
+      "area": "Login, API",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-023",
+      "title": "Login with the valid password altered by one character returns 401 (boundary)",
+      "type": "API",
+      "priority": "P2",
+      "area": "Login, API",
+      "acs": [
+        "AC2"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-040",
+      "title": "Logged-in user sees their own name on the account page",
+      "type": "UI",
+      "priority": "P1",
+      "area": "Account page and current user",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "failed",
+      "projects": [
+        "chromium"
+      ]
+    },
+    {
+      "id": "TC-041",
+      "title": "GET /users/me with a valid token returns the logged-in user",
+      "type": "API",
+      "priority": "P1",
+      "area": "Account page and current user",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-042",
+      "title": "GET /users/me without a token is rejected",
+      "type": "API",
+      "priority": "P1",
+      "area": "Account page and current user",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "api"
+      ]
+    },
+    {
+      "id": "TC-043",
+      "title": "Account page is not shown to a logged-out visitor",
+      "type": "UI",
+      "priority": "P2",
+      "area": "Account page and current user",
+      "acs": [
+        "AC3"
+      ],
+      "outcome": "passed",
+      "projects": [
+        "chromium"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "e65740c98a0c3308266d-57832823a65821544595",
+      "file": "tests/specs/api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+      "line": 6,
+      "title": "Account page and current user (API) › GET /users/me with a valid token returns the logged-in user",
+      "project": "api",
+      "tcIds": [
+        "TC-041"
+      ],
+      "tags": [
+        "TC-041",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 758,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=e65740c98a0c3308266d-57832823a65821544595",
+      "hasScreenshot": false
+    },
+    {
+      "id": "e65740c98a0c3308266d-baa8810f9201221e4654",
+      "file": "tests/specs/api/qademo-3/account-page-and-current-user.batch-04.spec.ts",
+      "line": 28,
+      "title": "Account page and current user (API) › GET /users/me without a token is rejected",
+      "project": "api",
+      "tcIds": [
+        "TC-042"
+      ],
+      "tags": [
+        "TC-042",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 521,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=e65740c98a0c3308266d-baa8810f9201221e4654",
+      "hasScreenshot": false
+    },
+    {
+      "id": "76a878f13f5b2f5f1775-1ba2acde6a465d004ccb",
+      "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+      "line": 15,
+      "title": "login with valid credentials returns a bearer token",
+      "project": "api",
+      "tcIds": [
+        "TC-020"
+      ],
+      "tags": [
+        "TC-020",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 425,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=76a878f13f5b2f5f1775-1ba2acde6a465d004ccb",
+      "hasScreenshot": false
+    },
+    {
+      "id": "76a878f13f5b2f5f1775-9a6b24b9ac784afb2cfd",
+      "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+      "line": 30,
+      "title": "repeated valid login returns a non-empty token each time",
+      "project": "api",
+      "tcIds": [
+        "TC-021"
+      ],
+      "tags": [
+        "TC-021",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 820,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=76a878f13f5b2f5f1775-9a6b24b9ac784afb2cfd",
+      "hasScreenshot": false
+    },
+    {
+      "id": "76a878f13f5b2f5f1775-3f0797486ade9025c8c0",
+      "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+      "line": 45,
+      "title": "login with a wrong password returns 401 without a token",
+      "project": "api",
+      "tcIds": [
+        "TC-022"
+      ],
+      "tags": [
+        "TC-022",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 419,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=76a878f13f5b2f5f1775-3f0797486ade9025c8c0",
+      "hasScreenshot": false
+    },
+    {
+      "id": "76a878f13f5b2f5f1775-002b73a5730e53fd1a2b",
+      "file": "tests/specs/api/qademo-3/login-api.batch-02.spec.ts",
+      "line": 57,
+      "title": "login with the password altered by one character returns 401",
+      "project": "api",
+      "tcIds": [
+        "TC-023"
+      ],
+      "tags": [
+        "TC-023",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 429,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=76a878f13f5b2f5f1775-002b73a5730e53fd1a2b",
+      "hasScreenshot": false
+    },
+    {
+      "id": "3079d173dfc5427f954d-2457c8edc52275c8dad0",
+      "file": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+      "line": 6,
+      "title": "Account page and current user (batch-03) › logged-in user sees their own name on the account page",
+      "project": "chromium",
+      "tcIds": [
+        "TC-040"
+      ],
+      "tags": [
+        "TC-040",
+        "P1"
+      ],
+      "outcome": "failed",
+      "durationMs": 11724,
+      "retries": 0,
+      "error": "Error: expect(locator).toBeVisible() failed Locator: getByTestId('account-name') Expected: visible Timeout: 7000ms Error: element(s) not found Call log:",
+      "errorLocation": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts:29",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-040 · chromium",
+        "category": "test-defect",
+        "evidence": "Error: expect(locator).toBeVisible() failed, Locator: getByTestId('account-name'), Expected: visible, Error: element(s) not found. Screenshot: 03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/test-failed-1.png; error-context: 03-execute/raw/chunk-02/test-results/qademo-3-account-page-and--85ed2-wn-name-on-the-account-page-chromium/error-context.md",
+        "reasoning": "Reviewer override (was product-bug). The page snapshot shows the logged-in user's first and last name in the navigation menu on the account page, so the name is shown. AccountPage.userName uses the guessed test id \"account-name\", which the page does not have; the locator was never explored. The test should read the name from the user menu."
+      },
+      "testUrl": "playwright-report/index.html#?testId=3079d173dfc5427f954d-2457c8edc52275c8dad0",
+      "hasScreenshot": true
+    },
+    {
+      "id": "3079d173dfc5427f954d-ef3b5c40552903ddf459",
+      "file": "tests/specs/ui/qademo-3/account-page-and-current-user.batch-03.spec.ts",
+      "line": 35,
+      "title": "Account page and current user (batch-03) › account page redirects a logged-out visitor to login",
+      "project": "chromium",
+      "tcIds": [
+        "TC-043"
+      ],
+      "tags": [
+        "TC-043",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 2363,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=3079d173dfc5427f954d-ef3b5c40552903ddf459",
+      "hasScreenshot": false
+    },
+    {
+      "id": "c973ad340509db57c314-c99a1ad93479e97b83f9",
+      "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+      "line": 9,
+      "title": "Login (UI) › valid credentials log the user in",
+      "project": "chromium",
+      "tcIds": [
+        "TC-001"
+      ],
+      "tags": [
+        "TC-001",
+        "P1"
+      ],
+      "outcome": "passed",
+      "durationMs": 3283,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=c973ad340509db57c314-c99a1ad93479e97b83f9",
+      "hasScreenshot": false
+    },
+    {
+      "id": "c973ad340509db57c314-f186afdac43cdf996fae",
+      "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+      "line": 27,
+      "title": "Login (UI) › logged-in state survives a page reload",
+      "project": "chromium",
+      "tcIds": [
+        "TC-002"
+      ],
+      "tags": [
+        "TC-002",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 4395,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=c973ad340509db57c314-f186afdac43cdf996fae",
+      "hasScreenshot": false
+    },
+    {
+      "id": "c973ad340509db57c314-40e69cd81a5cb745f418",
+      "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+      "line": 48,
+      "title": "Login (UI) › wrong password shows an error and does not log in",
+      "project": "chromium",
+      "tcIds": [
+        "TC-003"
+      ],
+      "tags": [
+        "TC-003",
+        "P1"
+      ],
+      "outcome": "failed",
+      "durationMs": 8025,
+      "retries": 0,
+      "error": "Error: expect(locator).toBeVisible() failed Locator: getByTestId('login-error') Expected: visible Timeout: 7000ms Error: element(s) not found Call log:",
+      "errorLocation": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts:62",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "contentType": "image/png",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/test-failed-1.png"
+        },
+        {
+          "name": "error-context",
+          "contentType": "text/markdown",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/error-context.md"
+        },
+        {
+          "name": "trace",
+          "contentType": "application/zip",
+          "path": "../03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/trace.zip"
+        }
+      ],
+      "triage": {
+        "key": "TC-003 · chromium",
+        "category": "test-defect",
+        "evidence": "Error: expect(locator).toBeVisible() failed, Locator: getByTestId('login-error'), Expected: visible, Error: element(s) not found. Error-context snapshot shows the password field marked invalid with the message \"Password length is invalid\" and the form was not submitted to the credentials check. Screenshot: 03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/test-failed-1.png; error-context: 03-execute/raw/chunk-02/test-results/qademo-3-login-ui.batch-01-fae9d-n-error-and-does-not-log-in-chromium/error-context.md",
+        "reasoning": "The generated wrong password (a 47-character \"wrong-pass-<uuid>\" value) fails the app's client-side password length rule, so the app blocks submission and never reaches the invalid-credentials path that shows login-error; the test should generate a wrong password within the app's length limits (as TC-022 does with a short fixed value) while keeping it not equal to the real password."
+      },
+      "testUrl": "playwright-report/index.html#?testId=c973ad340509db57c314-40e69cd81a5cb745f418",
+      "hasScreenshot": true
+    },
+    {
+      "id": "c973ad340509db57c314-7dd17fdd9958210b627a",
+      "file": "tests/specs/ui/qademo-3/login-ui.batch-01.spec.ts",
+      "line": 68,
+      "title": "Login (UI) › empty password is rejected on the login form",
+      "project": "chromium",
+      "tcIds": [
+        "TC-004"
+      ],
+      "tags": [
+        "TC-004",
+        "P2"
+      ],
+      "outcome": "passed",
+      "durationMs": 1170,
+      "retries": 0,
+      "error": "",
+      "errorLocation": "",
+      "attachments": [],
+      "testUrl": "playwright-report/index.html#?testId=c973ad340509db57c314-7dd17fdd9958210b627a",
+      "hasScreenshot": false
+    }
+  ],
+  "breakdown": {
+    "byArea": {
+      "Account page and current user": {
+        "total": 4,
+        "passed": 3,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Login, API": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "Login, UI": {
+        "total": 4,
+        "passed": 3,
+        "failed": 1,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byPriority": {
+      "P1": {
+        "total": 7,
+        "passed": 5,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "P2": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byType": {
+      "API": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "UI": {
+        "total": 6,
+        "passed": 4,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    "byProject": {
+      "api": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0
+      },
+      "chromium": {
+        "total": 6,
+        "passed": 4,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "slowest": [
+    {
+      "title": "Account page and current user (batch-03) › logged-in user sees their own name on the account page",
+      "project": "chromium",
+      "durationMs": 11724,
+      "tcIds": [
+        "TC-040"
+      ]
+    },
+    {
+      "title": "Login (UI) › wrong password shows an error and does not log in",
+      "project": "chromium",
+      "durationMs": 8025,
+      "tcIds": [
+        "TC-003"
+      ]
+    },
+    {
+      "title": "Login (UI) › logged-in state survives a page reload",
+      "project": "chromium",
+      "durationMs": 4395,
+      "tcIds": [
+        "TC-002"
+      ]
+    },
+    {
+      "title": "Login (UI) › valid credentials log the user in",
+      "project": "chromium",
+      "durationMs": 3283,
+      "tcIds": [
+        "TC-001"
+      ]
+    },
+    {
+      "title": "Account page and current user (batch-03) › account page redirects a logged-out visitor to login",
+      "project": "chromium",
+      "durationMs": 2363,
+      "tcIds": [
+        "TC-043"
+      ]
+    },
+    {
+      "title": "Login (UI) › empty password is rejected on the login form",
+      "project": "chromium",
+      "durationMs": 1170,
+      "tcIds": [
+        "TC-004"
+      ]
+    },
+    {
+      "title": "repeated valid login returns a non-empty token each time",
+      "project": "api",
+      "durationMs": 820,
+      "tcIds": [
+        "TC-021"
+      ]
+    },
+    {
+      "title": "Account page and current user (API) › GET /users/me with a valid token returns the logged-in user",
+      "project": "api",
+      "durationMs": 758,
+      "tcIds": [
+        "TC-041"
+      ]
+    },
+    {
+      "title": "Account page and current user (API) › GET /users/me without a token is rejected",
+      "project": "api",
+      "durationMs": 521,
+      "tcIds": [
+        "TC-042"
+      ]
+    },
+    {
+      "title": "login with the password altered by one character returns 401",
+      "project": "api",
+      "durationMs": 429,
+      "tcIds": [
+        "TC-023"
+      ]
+    }
+  ]
+}

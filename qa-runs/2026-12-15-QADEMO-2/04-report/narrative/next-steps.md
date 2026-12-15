@@ -1,0 +1,5 @@
+- **Product owner:** Review the sign-off decision for QADEMO-2 at the report gate. The run shows 18 passed, 0 failed, and 100% pass rate across 4 ACs, all covered and passing. Accept or reject the results on that basis.
+- **Product owner:** Confirm whether the web UI needs its own test pass. This run used scope "api" only, so no UI behavior was tested.
+- **QA:** Keep the 18 API test cases (TC-001 to TC-045 as listed in the report) in the regression suite and run them on each change to the Products API.
+- **Dev:** Record the fix for the API proxy problem (see `review.md`) in the environment setup notes, so the next run on this machine does not hit the same problem.
+- **QA:** Re-run the full API suite after the next Products API deployment and compare the result with the 18 passed baseline from this run.

@@ -30,4 +30,7 @@ Then in your AI tool: `/qa-start <JIRA-KEY | pilot/tickets/QADEMO-1.md | URL>`
 ## Status
 
 - Plan: [docs/PLAN.md](docs/PLAN.md)
+- How to use it: [docs/USAGE.md](docs/USAGE.md)
+- What to check in Cursor and Copilot: [docs/TOOL-CHECKS.md](docs/TOOL-CHECKS.md)
 - M0 spike results: [docs/spike/M0-results.md](docs/spike/M0-results.md)
+- Pilot runs: `qa-runs/2026-12-15-QADEMO-*`

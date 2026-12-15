@@ -1,0 +1,42 @@
+[
+  {
+    "id": "batch-01",
+    "area": "Login, UI",
+    "type": "UI",
+    "cases": [
+      "TC-001",
+      "TC-002",
+      "TC-003",
+      "TC-004"
+    ]
+  },
+  {
+    "id": "batch-02",
+    "area": "Login, API",
+    "type": "API",
+    "cases": [
+      "TC-020",
+      "TC-021",
+      "TC-022",
+      "TC-023"
+    ]
+  },
+  {
+    "id": "batch-03",
+    "area": "Account page and current user",
+    "type": "UI",
+    "cases": [
+      "TC-040",
+      "TC-043"
+    ]
+  },
+  {
+    "id": "batch-04",
+    "area": "Account page and current user",
+    "type": "API",
+    "cases": [
+      "TC-041",
+      "TC-042"
+    ]
+  }
+]

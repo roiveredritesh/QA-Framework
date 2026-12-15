@@ -1,0 +1,142 @@
+[
+  {
+    "id": "chunk-01",
+    "project": "chromium",
+    "tests": [
+      {
+        "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+        "line": 15,
+        "title": "Add to cart from product page › adding a product with quantity 2 shows a success message and cart badge 2",
+        "tcIds": [
+          "TC-040"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+        "line": 27,
+        "title": "Add to cart from product page › quantity defaults to 1 and adding without changing it shows cart badge 1",
+        "tcIds": [
+          "TC-041"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+        "line": 37,
+        "title": "Add to cart from product page › quantity 0 or -1 cannot be added and the cart badge never shows 0 or a negative number",
+        "tcIds": [
+          "TC-042"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/add-to-cart-from-product-page.batch-03.spec.ts",
+        "line": 52,
+        "title": "Add to cart from product page › adding the same product again accumulates the cart badge quantity to 5",
+        "tcIds": [
+          "TC-043"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+        "line": 26,
+        "title": "cart page totals and removal › cart line shows unit price, quantity 3 and line total = unit price x 3",
+        "tcIds": [
+          "TC-060"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+        "line": 39,
+        "title": "cart page totals and removal › cart total equals the sum of the two line totals and is shown once",
+        "tcIds": [
+          "TC-061"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+        "line": 58,
+        "title": "cart page totals and removal › quantity boundary: line and cart totals follow quantity 1 and the maximum quantity",
+        "tcIds": [
+          "TC-062"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+        "line": 79,
+        "title": "cart page totals and removal › removing one line removes its amount from the cart total and drops the badge",
+        "tcIds": [
+          "TC-063"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-04.spec.ts",
+        "line": 103,
+        "title": "cart page totals and removal › removing the last line shows the empty-cart state with no lines and no stale total",
+        "tcIds": [
+          "TC-064"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/cart-page-totals-and-removal.batch-05.spec.ts",
+        "line": 5,
+        "title": "Cart page totals and removal (batch-05) › empty cart state is shown on an empty cart, and no stale total remains after removing a line and reloading",
+        "tcIds": [
+          "TC-065"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chunk-02",
+    "project": "chromium",
+    "tests": [
+      {
+        "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+        "line": 13,
+        "title": "Category filter and price sort › filtering by category \"Hand Tools\" shows only Hand Tools products",
+        "tcIds": [
+          "TC-020"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+        "line": 24,
+        "title": "Category filter and price sort › sorting Hand Tools results by price low to high orders them ascending",
+        "tcIds": [
+          "TC-021"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/category-filter-and-price-sort.batch-02.spec.ts",
+        "line": 42,
+        "title": "Category filter and price sort › price sort order is kept when the Hand Tools filter is cleared",
+        "tcIds": [
+          "TC-022"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+        "line": 5,
+        "title": "Product search › search for \"pliers\" shows only products whose name contains \"pliers\"",
+        "tcIds": [
+          "TC-001"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+        "line": 15,
+        "title": "Product search › search for a term with no matching product shows no results",
+        "tcIds": [
+          "TC-002"
+        ]
+      },
+      {
+        "file": "tests/specs/ui/qademo-1/product-search.batch-01.spec.ts",
+        "line": 24,
+        "title": "Product search › search term is case-insensitive: \"PLIERS\" returns the same products as \"pliers\"",
+        "tcIds": [
+          "TC-003"
+        ]
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { initRun } from '../lib/run.ts';
 import { readState, writeState } from '../lib/state.ts';
@@ -23,7 +23,11 @@ test('execute pipeline: chunk → run → triage → verify → merge → report
   const dir = initRun({ source: 'paste', scope: 'api', tool: 'cursor', title: 'Pipeline' }, root);
   writeFileSync(join(dir, '00-intake.md'), INTAKE);
   writeFileSync(join(dir, '01-plan', 'test-plan.md'), PLAN);
-  writeFileSync(join(root, 'tests', 'specs', 'api', 'products.spec.ts'), SPEC);
+  mkdirSync(join(root, 'tests', 'specs', 'api', 'pasted'), { recursive: true });
+  writeFileSync(join(root, 'tests', 'specs', 'api', 'pasted', 'products.spec.ts'), SPEC);
+  // Another ticket's spec reusing the same case ids must not count for this run.
+  mkdirSync(join(root, 'tests', 'specs', 'api', 'other'), { recursive: true });
+  writeFileSync(join(root, 'tests', 'specs', 'api', 'other', 'other.spec.ts'), SPEC);
   const state = readState(dir);
   state.gates = { intake: 'approved', plan: 'approved', generate: 'approved', execute: 'pending', report: 'pending' };
   state.phase = 'execute';
@@ -73,7 +77,7 @@ test('execute pipeline: chunk → run → triage → verify → merge → report
 
   const n = join(dir, '04-report', 'narrative');
   writeFileSync(join(n, 'executive-summary.md'), 'Not ready. 3 passed and 1 failed.');
-  writeFileSync(join(n, 'risk-assessment.md'), '- Search returns stale items.');
+  writeFileSync(join(n, 'risk-assessment.md'), '- Search returns stale items; TC-064 passed, so removal works.');
   writeFileSync(join(n, 'next-steps.md'), '- Dev: fix search.');
   assert.match(checkReport(dir, data).join('\n'), /says "3 passed" but the data says 2/);
   writeFileSync(join(n, 'executive-summary.md'), 'Not ready. 2 passed, 1 failed, 1 skipped (66.7% pass).');
