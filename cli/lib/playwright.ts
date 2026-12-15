@@ -9,7 +9,7 @@ export interface PwResult { status: string; duration: number; retry?: number; er
 export interface PwTest { projectName: string; status: string; expectedStatus: string; results: PwResult[]; annotations?: { type: string; description?: string }[] }
 export interface PwSpec { id: string; title: string; file: string; line: number; tags: string[]; tests: PwTest[] }
 export interface PwSuite { title: string; file: string; specs?: PwSpec[]; suites?: PwSuite[] }
-export interface PwReport { config: { rootDir: string }; suites: PwSuite[]; errors?: { message?: string }[]; stats: { expected: number; unexpected: number; flaky: number; skipped: number; duration: number } }
+export interface PwReport { config: { rootDir: string; configFile?: string }; suites: PwSuite[]; errors?: { message?: string }[]; stats: { expected: number; unexpected: number; flaky: number; skipped: number; duration: number } }
 
 export type Outcome = 'passed' | 'failed' | 'flaky' | 'skipped';
 
@@ -39,11 +39,26 @@ function walk(suite: PwSuite, prefix: string[], out: { spec: PwSpec; path: strin
   for (const child of suite.suites ?? []) walk(child, [...prefix, child.title], out);
 }
 
-function toRepoPath(rootDir: string, file: string, root: string): string {
-  return relative(root, join(rootDir, file)).split('\\').join('/');
+/**
+ * The repo root the report was produced in: the folder of playwright.config.ts. Using it (instead of
+ * this machine's root) lets results produced elsewhere, e.g. in CI, be read here.
+ */
+export function reportRoot(report: PwReport, root: string): string {
+  return report.config.configFile ? dirname(report.config.configFile) : root;
+}
+
+function toRepoPath(rootDir: string, file: string, base: string): string {
+  return relative(base, join(rootDir, file)).split('\\').join('/');
+}
+
+/** Map an absolute path from the report's machine to this machine. */
+export function localPath(path: string, base: string, root: string): string {
+  const rel = relative(base, path);
+  return rel.startsWith('..') ? path : join(root, rel);
 }
 
 export function flatten(report: PwReport, root = ROOT): FlatTest[] {
+  const base = reportRoot(report, root);
   const specs: { spec: PwSpec; path: string[] }[] = [];
   for (const s of report.suites) walk(s, [], specs);
   const out: FlatTest[] = [];
@@ -52,7 +67,7 @@ export function flatten(report: PwReport, root = ROOT): FlatTest[] {
     for (const t of spec.tests) {
       out.push({
         id: spec.id,
-        file: toRepoPath(report.config.rootDir, spec.file, root),
+        file: toRepoPath(report.config.rootDir, spec.file, base),
         line: spec.line,
         title: [...path, spec.title].join(' › '),
         project: t.projectName,
@@ -72,6 +87,7 @@ export function outcomeOf(t: PwTest): Outcome {
 }
 
 export function flattenResults(report: PwReport, root = ROOT): FlatResult[] {
+  const base = reportRoot(report, root);
   const specs: { spec: PwSpec; path: string[] }[] = [];
   for (const s of report.suites) walk(s, [], specs);
   const out: FlatResult[] = [];
@@ -83,7 +99,7 @@ export function flattenResults(report: PwReport, root = ROOT): FlatResult[] {
       const err = failing?.error?.message ?? failing?.errors?.[0]?.message ?? '';
       out.push({
         id: spec.id,
-        file: toRepoPath(report.config.rootDir, spec.file, root),
+        file: toRepoPath(report.config.rootDir, spec.file, base),
         line: spec.line,
         title: [...path, spec.title].join(' › '),
         project: t.projectName,
@@ -93,8 +109,8 @@ export function flattenResults(report: PwReport, root = ROOT): FlatResult[] {
         durationMs: Math.round(t.results.reduce((a, r) => a + (r.duration || 0), 0)),
         retries: Math.max(0, t.results.length - 1),
         error: stripAnsi(err).split('\n').filter(Boolean).slice(0, 6).join(' ').slice(0, 400),
-        errorLocation: failing?.error?.location ? `${relative(root, failing.error.location.file).split('\\').join('/')}:${failing.error.location.line}` : '',
-        attachments: (failing ?? last)?.attachments?.filter((a) => a.path) ?? [],
+        errorLocation: failing?.error?.location ? `${relative(base, failing.error.location.file).split('\\').join('/')}:${failing.error.location.line}` : '',
+        attachments: ((failing ?? last)?.attachments ?? []).filter((a) => a.path).map((a) => ({ ...a, path: localPath(a.path!, base, root) })),
       });
     }
   }
