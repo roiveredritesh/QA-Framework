@@ -1,0 +1,164 @@
+[
+  {
+    "id": "chunk-01",
+    "project": "api",
+    "tests": [
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+        "line": 27,
+        "title": "GET /products/{id} returns 200 with the requested product",
+        "tcIds": [
+          "TC-040"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+        "line": 33,
+        "title": "GET /products/{id} returns 404 for an unknown id",
+        "tcIds": [
+          "TC-041"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+        "line": 40,
+        "title": "GET /products/{id} returns 404, not 200 or 5xx, for boundary and malformed ids",
+        "tcIds": [
+          "TC-042"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+        "line": 49,
+        "title": "GET /products/{id} 200 body has the documented fields with the right types",
+        "tcIds": [
+          "TC-043"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-05.spec.ts",
+        "line": 55,
+        "title": "GET /products/{id} 404 body is a JSON error object with a message string",
+        "tcIds": [
+          "TC-044"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-detail.batch-06.spec.ts",
+        "line": 5,
+        "title": "product detail id is a string equal to the path id, price is a number, and the boolean flags are booleans",
+        "tcIds": [
+          "TC-045"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chunk-02",
+    "project": "api",
+    "tests": [
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+        "line": 27,
+        "title": "GET /products list › GET /products returns a paginated list with the documented fields",
+        "tcIds": [
+          "TC-001"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+        "line": 40,
+        "title": "GET /products list › GET /products with page=2 returns the second page with the same pagination fields",
+        "tcIds": [
+          "TC-002"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+        "line": 55,
+        "title": "GET /products list › GET /products with a page beyond the last page returns an empty page, not an error",
+        "tcIds": [
+          "TC-003"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+        "line": 64,
+        "title": "GET /products list › GET /products with a non-numeric or negative page is rejected or handled without a server error",
+        "tcIds": [
+          "TC-004"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-01.spec.ts",
+        "line": 84,
+        "title": "GET /products list › GET /products 200 response has the documented list fields and types",
+        "tcIds": [
+          "TC-005"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-list.batch-02.spec.ts",
+        "line": 5,
+        "title": "GET /products?page=2 items and pagination fields match the list schema",
+        "tcIds": [
+          "TC-006"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chunk-03",
+    "project": "api",
+    "tests": [
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+        "line": 5,
+        "title": "search for hammer returns only products whose name contains hammer",
+        "tcIds": [
+          "TC-020"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+        "line": 13,
+        "title": "search for a term that matches nothing returns an empty data array",
+        "tcIds": [
+          "TC-021"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+        "line": 18,
+        "title": "search term matching is case-insensitive",
+        "tcIds": [
+          "TC-022"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+        "line": 29,
+        "title": "search response body matches the documented search response schema",
+        "tcIds": [
+          "TC-023"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-03.spec.ts",
+        "line": 36,
+        "title": "search with special characters returns schema-valid JSON",
+        "tcIds": [
+          "TC-024"
+        ]
+      },
+      {
+        "file": "tests/specs/api/qademo-2/product-search.batch-04.spec.ts",
+        "line": 6,
+        "title": "Product search: empty q value › Search response for an empty q value follows the documented error or result shape",
+        "tcIds": [
+          "TC-025"
+        ]
+      }
+    ]
+  }
+]
