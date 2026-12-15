@@ -1,7 +1,7 @@
 # QA Framework: Architecture and Implementation Plan
 
 Status: **Draft for review** (no implementation yet)
-Date: 2026-12-15
+Date: 2026-12-15 (rev 2: Jira via Atlassian MCP, setup check, Copilot in VS Code, demo pilot)
 
 ## 1. Goal
 
@@ -29,6 +29,8 @@ It must behave the same way in **Claude Code, Cursor and GitHub Copilot**.
 | R9 | Report: Playwright HTML + custom detailed summary | §5.4 |
 | R10 | Same behavior in Claude Code, Cursor, Copilot | §8 |
 | R11 | Execution split into chunks handed to subagents to reduce hallucination | §5.3 |
+| R12 | Jira through the Atlassian MCP server, with a setup step that validates the token and other prerequisites | §5.S, §5.0 |
+| R13 | Copilot is used in VS Code with usage-based billing | §8, §12 |
 
 ## 2. Design principles
 
@@ -93,10 +95,29 @@ Every Haiku output is reviewed by its Sonnet phase agent against a written check
 
 ## 5. Phases in detail
 
+### 5.S Setup check (`/qa-setup`, also run automatically at the start of every run)
+
+Before any run, the coordinator runs a prerequisite check and refuses to start Intake until the blocking items pass. Deterministic checks run in the `qa doctor` CLI; checks that need an MCP connection are done by the agent through the tool's own MCP client and written into the same report.
+
+| Check | How | Blocking? |
+|---|---|---|
+| Node.js and npm versions | `qa doctor` | Yes |
+| Project dependencies installed, Playwright version | `qa doctor` | Yes |
+| Playwright browsers installed for configured projects | `qa doctor` (`npx playwright install --dry-run` / launch probe) | Yes (UI runs) |
+| Atlassian MCP server configured in this tool | `qa doctor` reads the tool's MCP config file (`.mcp.json` for Claude Code, `.cursor/mcp.json` for Cursor, `.vscode/mcp.json` for VS Code) | Yes (Jira input) |
+| Atlassian MCP token/session valid and the Jira site reachable | Agent calls a cheap read-only Atlassian MCP tool (e.g. list accessible resources / current user) | Yes (Jira input) |
+| Read access to the target Jira project | Agent fetches the given ticket key (or a known one) | Yes (Jira input) |
+| Playwright MCP available (for URL exploration) | Config check + a no-op tool call | Only if exploration is chosen |
+| `.env` has required variables (base URLs, test credentials) | `qa doctor` checks names only, never prints values | Yes |
+| Target app and API base URL reachable | `qa doctor` HTTP probe | Yes |
+| `framework/` adapters in sync | `npm run sync:check` | Warning |
+
+Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint per failure). The repo ships MCP config templates for all three tools, so the Atlassian and Playwright MCP servers are set up the same way everywhere; credentials stay in each tool's own secret storage or `.env`, never in the repo.
+
 ### 5.0 Intake (coordinator)
 
 1. Identify the input: Jira key/URL, pasted story/PRD, or app URL.
-   - **Jira:** fetch through the Atlassian MCP server if configured; otherwise ask the user to paste the ticket (summary, description, acceptance criteria, linked issues). Open question Q1.
+   - **Jira:** fetch through the Atlassian MCP server (validated in the setup check): summary, description, acceptance criteria, linked issues, attachments list and comments. The raw ticket is saved to `00-source/jira-<KEY>.md` so later phases never call Jira again. If the MCP server is down, the user can paste the ticket instead and the run notes it.
    - **URL:** ask the user to confirm exploration is OK, plus credentials/test account and any off-limits areas (e.g. payments, deletes).
 2. **Ask scope: Web UI, API, or both** (always asked, never assumed).
 3. Collect environment: base URL(s), API base URL, auth method, browsers, test data constraints.
@@ -153,6 +174,7 @@ Every Haiku output is reviewed by its Sonnet phase agent against a written check
 qa-runs/<run-id>/                    # e.g. 2026-12-15-PROJ-123
   state.md                           # machine-readable front matter + human log
   handoff.md                         # ≤150 lines "resume capsule": where we are, next action
+  00-source/                         # raw Jira ticket / pasted input, saved once
   00-intake.md
   01-plan/  work-breakdown.md  exploration/  cases/  test-plan.md  traceability.md  review.md  summary.md
   02-generate/  batches.md  batches/  review.md  summary.md
@@ -253,7 +275,7 @@ A CI check (`npm run sync:check`) fails if generated files are out of date.
 
 ### 8.3 Same behavior, different plumbing
 
-What the user sees is identical in all tools: the same commands (`/qa-start`, `/qa-status`, `/qa-resume`, plus per-phase `/qa-plan`, `/qa-generate`, `/qa-execute`, `/qa-report`), the same questions, the same files, the same gates, the same reports.
+What the user sees is identical in all tools: the same commands (`/qa-setup`, `/qa-start`, `/qa-status`, `/qa-resume`, plus per-phase `/qa-plan`, `/qa-generate`, `/qa-execute`, `/qa-report`), the same questions, the same files, the same gates, the same reports.
 
 What differs is internal, and the plan compensates:
 
@@ -261,7 +283,7 @@ What differs is internal, and the plan compensates:
 |---|---|
 | Nesting depth differs (coordinator → phase agent → worker needs 2 levels) | Claude Code and Cursor support it. For Copilot, if the spike (M0) shows nesting doesn't work in its harness, the generator emits a **flat mode**: the coordinator loads the phase skill itself and dispatches Haiku workers directly, then reviews them. Files, gates and outputs stay the same. |
 | Cursor may ignore the subagent `model` field (open bug) | Pin explicit model ids (not `inherit`); each worker records the model it ran on in its output file's front matter where the tool exposes it; documented as a known limitation. Correctness does not depend on the model because facts come from the CLI and every output is reviewed. |
-| Copilot model availability depends on plan/org policy | `model:` as a preference list (Haiku first, fallback second); M0 confirms what the user's plan offers. |
+| Copilot model choice and cost (Ritesh uses Copilot in VS Code with usage-based billing) | `model:` as a preference list (Haiku first, fallback second) in each `.agent.md`. Because billing is per usage, Haiku workers keep cost down, and M0 measures cost per phase with VS Code's `chat.subagents.showCreditUsage` setting. Target the Copilot harness, not the deprecated Local harness. |
 | Different tool names in agent front matter (Read/Bash vs terminal/editFiles) | Canonical `tools:` uses abstract names (`read`, `write`, `shell`, `browser`, `spawn`) mapped per tool by the sync script. |
 | Main-thread model picked by the user in Cursor/Copilot | Coordinator agent file pins Sonnet; `/qa-start` reminds the user to pick the `qa-coordinator` agent. |
 
@@ -271,6 +293,7 @@ TypeScript, run via `npx qa …` (package scripts), no LLM inside.
 
 | Command | Purpose |
 |---|---|
+| `qa doctor` | Prerequisite checks for `/qa-setup` (§5.S) |
 | `qa init <run-id>` | Create run folder from templates |
 | `qa state get/set` | Read/write `state.md` front matter safely |
 | `qa checkpoint` | Update `handoff.md` from state + latest summaries |
@@ -297,30 +320,66 @@ docs/PLAN.md, docs/USAGE.md
 
 | # | Milestone | Done when |
 |---|---|---|
-| M0 | **Cross-tool spike**: a toy coordinator → Sonnet subagent → Haiku subagent chain in each tool | Confirmed nesting + model pinning behavior per tool; §8.1 table updated with facts; flat-mode decision for Copilot |
-| M1 | Repo scaffold: Playwright + TS config, ESLint, `framework/` skeleton, `sync-adapters`, constitution, `AGENTS.md` | `npm run sync` generates all three adapters; CI check green |
+| M0 | **Cross-tool spike**: a toy coordinator → Sonnet subagent → Haiku subagent chain in Claude Code, Cursor and Copilot (VS Code); Atlassian MCP connected in each | Confirmed nesting + model pinning behavior per tool; §8.1 table updated with facts; flat-mode decision for Copilot; Copilot usage cost per phase measured |
+| M1 | Repo scaffold: Playwright + TS config, ESLint, `framework/` skeleton, `sync-adapters`, constitution, `AGENTS.md`, MCP config templates, `qa doctor` + `/qa-setup` | `npm run sync` generates all three adapters; setup check passes in all three tools; CI check green |
 | M2 | `qa` CLI: init, state, checkpoint, chunk, run-chunk, merge | Unit tests; run on a sample suite |
 | M3 | Coordinator + intake + gate protocol + resume | Start in one tool, resume in another on a dummy run |
 | M4 | Planner phase (Jira + paste + URL exploration) | Plan for a sample ticket with traceability |
 | M5 | Generator phase (UI + API conventions, static gates) | Generated suite compiles, all TCs traced |
 | M6 | Executor phase (chunking, triage, verification, merge) | Correct merged results; mismatch detection proven |
 | M7 | Reporter phase (Playwright HTML + custom summary) | Summary page reviewed by Ritesh |
-| M8 | End-to-end pilot on a real ticket in all three tools + `docs/USAGE.md` | Same artifacts produced in each tool |
+| M8 | End-to-end pilot on the demo app (§11.1) in all three tools + `docs/USAGE.md` | Same artifacts produced in each tool; seeded bugs found and triaged as product bugs |
+
+### 11.1 Pilot: public demo app and sample tickets
+
+There is no real app or ticket yet, so the pilot uses **Toolshop** ([practicesoftwaretesting.com](https://practicesoftwaretesting.com)), a public practice e-commerce app built for testers. It fits well because:
+
+- It has both a **web UI** and a documented **REST API** ([Swagger](https://api.practicesoftwaretesting.com/api/documentation)), so all three scopes (web, API, both) can be tested.
+- It has a **"with bugs" copy** ([with-bugs.practicesoftwaretesting.com](https://with-bugs.practicesoftwaretesting.com)), so we can check that the framework really finds and triages failures, not just reports green runs.
+- It has public test accounts and its source is on GitHub ([testsmith-io/practice-software-testing](https://github.com/testsmith-io/practice-software-testing)), so we can run it locally if the shared instance is slow.
+- Facts from [API Challenges' Toolshop page](https://apichallenges.com/practice-sites/apps/toolshop). The database is shared, so tests must create their own data and use no real personal data.
+
+Sample tickets, created as real issues in a Jira project for the pilot (e.g. key `QADEMO`) so the Atlassian MCP path is exercised end to end:
+
+**QADEMO-1 · Customer can search, filter and add a product to the cart** (scope: web)
+- AC1: Searching "pliers" shows only products whose name contains "pliers".
+- AC2: Filtering by category "Hand Tools" and sorting by price low→high orders results correctly.
+- AC3: From a product page, the user can set a quantity and add it to the cart; the cart badge shows the quantity.
+- AC4: The cart page shows each line's unit price, quantity and the correct total.
+- AC5: Removing a line updates the total; an empty cart shows an empty state.
+
+**QADEMO-2 · Products API supports listing, search and detail** (scope: API)
+- AC1: `GET /products` returns a paginated list with the documented fields.
+- AC2: `GET /products/search?q=<term>` returns only matching products.
+- AC3: `GET /products/{id}` returns 200 for a valid id and 404 for an unknown id.
+- AC4: Responses match the schema in the Swagger docs.
+
+**QADEMO-3 · Registered customer can log in and see their account** (scope: both)
+- AC1: Valid credentials log the user in (UI) and `POST /users/login` returns a token (API).
+- AC2: Invalid password shows an error (UI) and returns 401 (API).
+- AC3: A logged-in user sees their name on the account page; `GET /users/me` with the token returns the same user.
+
+Pilot sequence: run each ticket against the normal site in Claude Code, then repeat in Cursor and Copilot and compare artifacts; finally run QADEMO-1 against the buggy site and confirm the seeded defects show up as *product bug* in the summary page.
 
 ## 12. Risks
 
 - **Tool feature drift**: these agent features change monthly. Mitigation: generator isolates tool specifics; M0 spike; versions pinned in `docs/USAGE.md`.
 - **Haiku quality on complex tests**: mitigated by small batches, templates, Sonnet review, and capped rework.
 - **Flaky environments** inflate failures: triage category + rerun-failed option at Gate 3.
+- **Copilot usage cost**: billing is per usage, so many Sonnet reviews could get expensive. Mitigation: Haiku does the bulk work, rework capped at 2 rounds, cost per phase measured in M0 and shown in the run summary when the tool exposes it.
+- **Shared demo app**: Toolshop's public database is shared and may be reset or slow. Mitigation: tests create their own data; fall back to running it locally.
 - **Secrets**: credentials only via `.env` (git-ignored) and Playwright `storageState`; never written into run `.md` files.
 
 ## 13. Open questions for Ritesh
 
-1. **Jira access**: is the Atlassian MCP server (or a Jira API token) available in all three tools, or should we support "paste the ticket" as the baseline?
-2. **Copilot setup**: VS Code Copilot Chat (which plan: Pro/Business/Enterprise?) or Copilot CLI? This decides which models and nesting we get.
-3. **Pilot target**: which application/ticket should we use for M8 (and is there a test environment with test accounts)?
-4. **CI**: should runs also be executable headless in CI (GitHub Actions) without an AI tool, using only the `qa` CLI on already-approved tests?
-5. **Browsers/devices**: Chromium only, or Chromium + Firefox + WebKit (+ mobile viewports)?
-6. **Auto-healing** in Execute: allowed (1 attempt, test defects only, shown at Gate 3), or report-only?
-7. **Run artifacts in git**: commit `qa-runs/**/*.md` for history, or keep all run output git-ignored?
-8. **Chunk and batch sizes**: OK with defaults (≤ 10 tests per chunk, ≤ 5 cases per writer, 3 parallel workers)?
+Answered 2026-12-15: Jira comes through the **Atlassian MCP server** with a setup step that validates the token and other prerequisites (§5.S); Copilot is used **in VS Code with usage-based billing** (§8.3, §12); there is **no pilot app or ticket yet**, so the pilot uses the Toolshop demo app and sample tickets (§11.1).
+
+Still open:
+
+1. **Pilot Jira project**: can we create a small Jira project (e.g. `QADEMO`) on your Atlassian site for the three sample tickets, or should the pilot use pasted tickets?
+2. **Pilot app**: OK to use Toolshop (§11.1) for the pilot?
+3. **CI**: should runs also be executable headless in CI (GitHub Actions) without an AI tool, using only the `qa` CLI on already-approved tests?
+4. **Browsers/devices**: Chromium only, or Chromium + Firefox + WebKit (+ mobile viewports)?
+5. **Auto-healing** in Execute: allowed (1 attempt, test defects only, shown at Gate 3), or report-only?
+6. **Run artifacts in git**: commit `qa-runs/**/*.md` for history, or keep all run output git-ignored?
+7. **Chunk and batch sizes**: OK with defaults (≤ 10 tests per chunk, ≤ 5 cases per writer, 3 parallel workers)?
