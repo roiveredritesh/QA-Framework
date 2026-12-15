@@ -1,7 +1,8 @@
 ---
 name: qa-worker-chunk-runner
 description: "Haiku worker that runs exactly one chunk of a QA run's tests with the qa CLI and triages each failure. Use only when the qa-executor (or the coordinator in flat mode) asks for it."
-model: ["Claude Haiku 5.5 (copilot)","Claude Haiku 4.5 (copilot)"]
+model: ["Claude Haiku 5.5 (copilot)","claude-haiku-5.5"]
+model-policy: required
 user-invocable: false
 ---
 
@@ -20,7 +21,7 @@ user-invocable: false
    To decide, read the failing test and its case in `RUN/01-plan/test-plan.md`. If the app contradicts the
    case's Expected result, it is a product bug. Do not change any test.
 3. Run `npm run qa -- verify-chunk <chunk-id> --run <run-id>` and fix what it reports in the Triage section.
-4. Reply with one line only: `<chunk-id>: <passed> passed, <failed> failed, triaged, verify ok`.
+4. Reply with one line only: `<chunk-id>: <passed> passed, <failed> failed, triaged, verify ok, model <your model id>`.
 
 ## Skills to load
 

@@ -1,0 +1,114 @@
+name: Evals (Cursor, Copilot, Claude Code)
+
+# Runs the eval suite (evals/cases) headless through each tool's own CLI, grades it with the
+# deterministic graders, and uploads evals/results. Manual only: each run spends model usage.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   CURSOR_API_KEY        Cursor dashboard > Integrations > API keys        (tool: cursor)
+#   COPILOT_GITHUB_TOKEN  fine-grained PAT with the "Copilot Requests" permission (tool: copilot)
+#   ANTHROPIC_API_KEY     Claude Console API key                             (tool: claude-code)
+# A tool whose secret is missing is skipped with a note, not failed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tool:
+        description: Which tool to evaluate
+        type: choice
+        options: [all, cursor, copilot, claude-code]
+        default: all
+      evals:
+        description: '"all" or eval ids separated by commas (npm run qa -- eval list)'
+        default: all
+      trials:
+        description: Trials per eval
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    strategy:
+      fail-fast: false
+      matrix:
+        tool: [cursor, copilot, claude-code]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      TOOL: ${{ matrix.tool }}
+      SELECTED: ${{ inputs.tool }}
+      HAS_CURSOR: ${{ secrets.CURSOR_API_KEY != '' }}
+      HAS_COPILOT: ${{ secrets.COPILOT_GITHUB_TOKEN != '' }}
+      HAS_CLAUDE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Decide whether this tool runs
+        id: gate
+        run: |
+          run=true
+          if [ "$SELECTED" != all ] && [ "$SELECTED" != "$TOOL" ]; then run=false; fi
+          case "$TOOL" in
+            cursor) secret=$HAS_CURSOR; name=CURSOR_API_KEY ;;
+            copilot) secret=$HAS_COPILOT; name=COPILOT_GITHUB_TOKEN ;;
+            claude-code) secret=$HAS_CLAUDE; name=ANTHROPIC_API_KEY ;;
+          esac
+          if [ "$run" = true ] && [ "$secret" != true ]; then
+            echo "Skipping $TOOL: secret $name is not set." >> "$GITHUB_STEP_SUMMARY"
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: 22
+      - name: Install dependencies and Chromium
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install chromium --with-deps
+
+      - name: Install Cursor CLI
+        if: steps.gate.outputs.run == 'true' && matrix.tool == 'cursor'
+        run: |
+          curl https://cursor.com/install -fsS | bash
+          echo "$HOME/.cursor/bin" >> "$GITHUB_PATH"
+      - name: Install Copilot CLI and CLI-flavoured agents
+        if: steps.gate.outputs.run == 'true' && matrix.tool == 'copilot'
+        run: |
+          npm install -g @github/copilot
+          npm run qa -- sync --copilot-cli "$HOME/.copilot/agents"
+      - name: Install Claude Code
+        if: steps.gate.outputs.run == 'true' && matrix.tool == 'claude-code'
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run evals
+        if: steps.gate.outputs.run == 'true'
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Headless CLIs give no nested-subagent guarantee, so evals test each agent directly (flat).
+          QA_ORCHESTRATION: flat
+          EVALS: ${{ inputs.evals }}
+          TRIALS: ${{ inputs.trials }}
+        run: |
+          set +e
+          npm run qa -- eval run "$EVALS" --tool "$TOOL" --trials "$TRIALS" | tee eval-output.txt
+          status=${PIPESTATUS[0]}
+          npm run qa -- eval summary > /dev/null
+          {
+            echo "## Evals: $TOOL"
+            echo '```'
+            grep -E '^(PASS|FAIL)|trials passed' eval-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.gate.outputs.run == 'true'
+        with:
+          name: eval-results-${{ matrix.tool }}
+          path: evals/results/

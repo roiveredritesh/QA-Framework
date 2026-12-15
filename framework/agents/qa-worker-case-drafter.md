@@ -19,4 +19,4 @@ Your task names: the run folder `RUN`, an area id and name, its ACs, the scope, 
    - Concrete steps and specific, observable expected results.
    - Keep each table cell on one line.
 3. If you were sent back with review notes, fix exactly those and rewrite the file.
-4. Reply with one line only: `wrote RUN/01-plan/cases/<area-id>.md, <n> cases`.
+4. Reply with one line only: `wrote RUN/01-plan/cases/<area-id>.md, <n> cases, model <your model id>`.

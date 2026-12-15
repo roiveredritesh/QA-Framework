@@ -1,7 +1,8 @@
 ---
 name: qa-coordinator
 description: Coordinator of a QA run. Owns intake, run state, human approval gates, resume, and dispatching the phase agents. Pick this agent to start or resume a QA run (/qa-start, /qa-resume, /qa-status).
-model: ["Claude Sonnet 5.5 (copilot)","Claude Sonnet 5 (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)","claude-sonnet-5.5"]
+model-policy: required
 user-invocable: true
 ---
 

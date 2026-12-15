@@ -58,6 +58,10 @@
     },
     {
       "type": "noSecrets"
+    },
+    {
+      "type": "model",
+      "name": "worker reports a Haiku model"
     }
   ]
 }

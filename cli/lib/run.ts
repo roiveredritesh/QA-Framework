@@ -1,7 +1,7 @@
 import { existsSync, copyFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { loadConfig, resolveMode, isTool, type Tool } from './config.ts';
-import { newState, readState, writeState, runDir, appendLog, PHASES, nextPhase, readStateBody, type Phase, type RunState } from './state.ts';
+import { newState, readState, writeState, runDir, appendLog, PHASES, nextPhase, readStateBody, type Phase, type RunState, type WorkItem } from './state.ts';
 import { QaError, ROOT, ensureDir, mdTable, nowIso, readText, slug, writeText } from './util.ts';
 import { parseFrontMatter } from './frontmatter.ts';
 
@@ -34,7 +34,7 @@ export function initRun(opts: InitOptions, root = ROOT): string {
   } else if (existsSync(runDir(runId, root))) throw new QaError(`Run ${runId} already exists`);
 
   const tool = opts.tool as Tool;
-  const { mode, reason } = resolveMode(tool, loadConfig(root));
+  const { mode, reason } = resolveMode(tool, loadConfig(root), process.env, root);
   const dir = runDir(runId, root);
   for (const sub of ['00-source', '01-plan/cases', '01-plan/exploration', '02-generate/batches', '03-execute/chunks', '03-execute/raw', '04-report/narrative']) ensureDir(join(dir, sub));
 
@@ -156,14 +156,26 @@ ${mdTable(['Phase', 'Gate', 'Summary file'], PHASES.map((p) => [p, state.gates[p
 
 ## Work items in this phase
 
-${done ? 'None.' : items.length ? mdTable(['Item', 'Status', 'Note'], items.map((w) => [w.id, w.status, w.note ?? ''])) : 'None registered yet.'}
-
+${done ? 'None.' : items.length ? mdTable(['Item', 'Status', 'Model', 'Note'], items.map((w) => [w.id, w.status, modelCell(w), w.note ?? ''])) : 'None registered yet.'}
+${modelWarnings(state).length ? `\n## Model warnings\n\n${modelWarnings(state).map((m) => `- ${m}`).join('\n')}\n` : ''}
 ## Last log lines
 
 ${log.join('\n') || '(none)'}
 `;
   writeText(join(dir, 'handoff.md'), content);
   return content;
+}
+
+function modelCell(w: WorkItem): string {
+  if (typeof w.model !== 'string') return '';
+  return w.model_check === 'ok' ? w.model : `${w.model} (${String(w.model_check)})`;
+}
+
+/** Work items whose worker reported a model outside its tier, or no model at all. */
+export function modelWarnings(state: RunState): string[] {
+  return state.work_items
+    .filter((w) => w.model_check === 'mismatch' || w.model_check === 'unverified')
+    .map((w) => `${w.phase}/${w.id}: worker reported "${String(w.model)}" (${String(w.model_check)}). See docs/TOOL-CHECKS.md, "Worker model".`);
 }
 
 export type GateDecision = 'approve' | 'changes' | 'stop';
@@ -199,7 +211,7 @@ Phase: ${state.phase} (${state.phase_status})
 
 ${mdTable(['Phase', 'Gate', 'Progress'], PHASES.map((p) => [p, state.gates[p], counts(p)]))}
 
-Next: ${nextAction(state)}`;
+Next: ${nextAction(state)}${modelWarnings(state).length ? `\n\nModel warnings:\n${modelWarnings(state).map((m) => `  - ${m}`).join('\n')}` : ''}`;
 }
 
 export function readFrontMatterFile(path: string): Record<string, unknown> {

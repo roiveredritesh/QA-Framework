@@ -19,4 +19,4 @@ skills: [qa-execute]
    To decide, read the failing test and its case in `RUN/01-plan/test-plan.md`. If the app contradicts the
    case's Expected result, it is a product bug. Do not change any test.
 3. Run `npm run qa -- verify-chunk <chunk-id> --run <run-id>` and fix what it reports in the Triage section.
-4. Reply with one line only: `<chunk-id>: <passed> passed, <failed> failed, triaged, verify ok`.
+4. Reply with one line only: `<chunk-id>: <passed> passed, <failed> failed, triaged, verify ok, model <your model id>`.

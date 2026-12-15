@@ -46,7 +46,7 @@ Start one `qa-worker-explorer` per flow (in parallel if your tool allows), with 
 > Explore flow `<flow>` of `<base URL>` for run `RUN`. Starting page: `<url>`. Goal: `<what to look at>`.
 > Off-limits: `<list>`. Write `RUN/01-plan/exploration/<flow>.md` from the template in skill `qa-explore`.
 
-Mark each item `done` when its file exists (`npm run qa -- item explore-<flow> done`).
+Mark each item `done` when its file exists (`npm run qa -- item explore-<flow> done --model <id from the reply>`).
 
 ### 3. Draft cases
 

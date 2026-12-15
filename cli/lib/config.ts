@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { ROOT, readJson } from './util.ts';
 
 export type Tool = 'claude-code' | 'cursor' | 'copilot';
@@ -13,12 +13,14 @@ export interface FrameworkConfig {
   execute: { maxTestsPerChunk: number; parallelChunks: number };
   review: { maxReworkRounds: number };
   healing: { enabled: boolean; maxAttemptsPerTest: number };
+  /** Headless runners for `qa eval run`, per tool. */
+  evals?: { runners: Record<string, { cmd: string[]; delegate?: boolean; tool?: Tool }>; timeoutMinutes?: number };
 }
 
 const DEFAULTS: FrameworkConfig = {
   runsDir: 'qa-runs',
   testsDir: 'tests',
-  orchestration: { mode: 'auto', perTool: { 'claude-code': 'auto', cursor: 'nested', copilot: 'flat' } },
+  orchestration: { mode: 'auto', perTool: { 'claude-code': 'auto', cursor: 'nested', copilot: 'auto' } },
   generate: { batchSize: 5 },
   execute: { maxTestsPerChunk: 10, parallelChunks: 3 },
   review: { maxReworkRounds: 2 },
@@ -52,7 +54,9 @@ export function isTool(v: unknown): v is Tool {
  * Cursor: main + direct subagents can spawn, so nested works.
  * Copilot: nesting under the Copilot harness is undocumented, so flat until proven.
  */
-export function resolveMode(tool: Tool, config: FrameworkConfig, env: NodeJS.ProcessEnv = process.env): { mode: Mode; reason: string } {
+export function resolveMode(tool: Tool, config: FrameworkConfig, env: NodeJS.ProcessEnv = process.env, root = ROOT): { mode: Mode; reason: string } {
+  // QA_ORCHESTRATION=flat|nested overrides everything (e.g. a headless CLI run that cannot nest).
+  if (env.QA_ORCHESTRATION === 'flat' || env.QA_ORCHESTRATION === 'nested') return { mode: env.QA_ORCHESTRATION, reason: `QA_ORCHESTRATION=${env.QA_ORCHESTRATION}` };
   const setting = config.orchestration.perTool[tool] ?? config.orchestration.mode;
   if (setting === 'nested' || setting === 'flat') return { mode: setting, reason: `framework.config.json sets ${tool} to ${setting}` };
   if (tool === 'claude-code') {
@@ -60,6 +64,16 @@ export function resolveMode(tool: Tool, config: FrameworkConfig, env: NodeJS.Pro
     if (depth !== undefined && Number(depth) < 2) return { mode: 'flat', reason: `CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=${depth} (< 2)` };
     return { mode: 'nested', reason: 'Claude Code allows 3 levels of subagents by default' };
   }
-  if (tool === 'cursor') return { mode: 'nested', reason: 'Cursor lets direct subagents start subagents' };
-  return { mode: 'flat', reason: 'Copilot harness nesting is not documented; flat until proven' };
+  if (tool === 'cursor') return { mode: 'nested', reason: 'Cursor lets a subagent start one more level of subagents' };
+  // VS Code (Copilot local harness) nests up to 5 levels when this setting is on; the repo ships it in .vscode/settings.json.
+  const settings = join(root, '.vscode', 'settings.json');
+  if (existsSync(settings)) {
+    try {
+      const v = JSON.parse(readFileSync(settings, 'utf8').replace(/^\s*\/\/.*$/gm, '')) as Record<string, unknown>;
+      if (v['chat.subagents.allowInvocationsFromSubagents'] === true) return { mode: 'nested', reason: 'VS Code setting chat.subagents.allowInvocationsFromSubagents is on (.vscode/settings.json)' };
+    } catch {
+      /* unreadable settings: fall through to flat */
+    }
+  }
+  return { mode: 'flat', reason: 'chat.subagents.allowInvocationsFromSubagents is off, so Copilot runs flat' };
 }

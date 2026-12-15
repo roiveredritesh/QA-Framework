@@ -3,13 +3,62 @@
   "runsDir": "qa-runs",
   "testsDir": "tests",
   "orchestration": {
-    "$comment": "auto: nested where the tool allows it, else flat. nested: coordinator -> phase agent -> workers. flat: coordinator runs the phase skill itself and dispatches workers.",
+    "$comment": "auto: nested where the tool allows it, else flat. Claude Code: depth from CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH. Copilot: nested when VS Code's chat.subagents.allowInvocationsFromSubagents is on. QA_ORCHESTRATION=flat|nested overrides.",
     "mode": "auto",
-    "perTool": { "claude-code": "auto", "cursor": "nested", "copilot": "flat" }
+    "perTool": {
+      "claude-code": "auto",
+      "cursor": "nested",
+      "copilot": "auto"
+    }
   },
-  "plan": { "maxAreasPerDrafter": 1 },
-  "generate": { "batchSize": 5 },
-  "execute": { "maxTestsPerChunk": 10, "parallelChunks": 3 },
-  "review": { "maxReworkRounds": 2 },
-  "healing": { "enabled": false, "maxAttemptsPerTest": 1 }
+  "plan": {
+    "maxAreasPerDrafter": 1
+  },
+  "generate": {
+    "batchSize": 5
+  },
+  "execute": {
+    "maxTestsPerChunk": 10,
+    "parallelChunks": 3
+  },
+  "review": {
+    "maxReworkRounds": 2
+  },
+  "healing": {
+    "enabled": false,
+    "maxAttemptsPerTest": 1
+  },
+  "evals": {
+    "$comment": "Headless commands for `qa eval run <id|all> --tool <t>`. {AGENT} and {PROMPT_FILE} are replaced and the task is also on stdin; stdout must be the agent's final reply. delegate: the task goes to the tool's main agent, which starts {AGENT} as a subagent (so the subagent's own model setting is tested). Copilot CLI: run `npm run qa -- sync --copilot-cli ~/.copilot/agents` first so agents carry CLI model ids. Set QA_EVAL_PARENT_MODEL to change Cursor's parent model.",
+    "runners": {
+      "cursor": {
+        "cmd": [
+          "sh",
+          "-c",
+          "agent -p --force --trust --approve-mcps --output-format text --model \"${QA_EVAL_PARENT_MODEL:-claude-sonnet-5-5}\" \"$(cat '{PROMPT_FILE}')\""
+        ],
+        "delegate": true,
+        "tool": "cursor"
+      },
+      "copilot": {
+        "cmd": [
+          "sh",
+          "-c",
+          "copilot -p \"$(cat '{PROMPT_FILE}')\" --agent {AGENT} --allow-all-tools --no-ask-user -s"
+        ],
+        "delegate": false,
+        "tool": "copilot"
+      },
+      "claude-code": {
+        "cmd": [
+          "sh",
+          "-c",
+          "claude -p \"$(cat '{PROMPT_FILE}')\" --agent {AGENT} --permission-mode acceptEdits --allowedTools 'Bash(npm run qa:*)' 'Bash(npx playwright:*)' 'Bash(npx tsc:*)'"
+        ],
+        "delegate": false,
+        "tool": "claude-code"
+      }
+    },
+    "timeoutMinutes": 15
+  }
 }

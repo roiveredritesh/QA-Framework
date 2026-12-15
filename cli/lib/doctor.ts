@@ -122,7 +122,7 @@ export async function runDoctor(opts: DoctorOptions, root = ROOT): Promise<Check
   add({ name: 'Agent adapters in sync', status: stale.length ? 'warn' : 'pass', blocking: false, detail: stale.length ? `${stale.length} stale files` : 'up to date', fix: 'Run `npm run sync`.' });
 
   // Orchestration
-  const mode = resolveMode(opts.tool, loadConfig(root));
+  const mode = resolveMode(opts.tool, loadConfig(root), process.env, root);
   add({ name: 'Orchestration mode', status: 'pass', blocking: false, detail: `${mode.mode}: ${mode.reason}` });
   return checks;
 }

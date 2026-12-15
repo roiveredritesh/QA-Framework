@@ -20,4 +20,4 @@ headings needed, no HTML).
 
 Use only numbers that appear in the data file, written exactly (e.g. "12 passed", "2 failed",
 "85.7% pass"). Do not invent causes; say "suspected" when the triage says so.
-Reply with one line only: `wrote RUN/04-report/narrative/<block>.md`.
+Reply with one line only: `wrote RUN/04-report/narrative/<block>.md, model <your model id>`.

@@ -37,7 +37,7 @@ npm run qa -- report          # injects the narrative
 npm run qa -- report --check  # numbers in the narrative match the data; failures categorized; links resolve
 ```
 
-Review with `review-checklist.md`. Rework max 2 rounds, then edit the narrative yourself. Mark items done.
+Review with `review-checklist.md`. Rework max 2 rounds, then edit the narrative yourself. Mark items done with `--model <id from the reply>`.
 
 ### 3. Summary and handoff
 

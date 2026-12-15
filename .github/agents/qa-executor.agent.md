@@ -1,7 +1,8 @@
 ---
 name: qa-executor
 description: Execute phase agent. Chunks the suite with the qa CLI, dispatches Haiku chunk runners, verifies every chunk against Playwright JSON and merges results. Use only when the QA coordinator starts the execute phase.
-model: ["Claude Sonnet 5.5 (copilot)","Claude Sonnet 5 (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)","claude-sonnet-5.5"]
+model-policy: required
 user-invocable: false
 ---
 

@@ -50,6 +50,12 @@ store tokens, emails, names or site URLs: record only pass/fail and a short reas
 3. **Playwright MCP** (only when exploration is planned): call a harmless tool such as listing tabs or
    taking a snapshot of `about:blank`. Record `"Playwright MCP works"` pass/fail.
 
+4. **Worker model probe.** Start `qa-worker-report-writer` by name, with no model argument, and the task:
+   "Do not read or write any file. Reply with one line only: `model <the model id you are running on>`."
+   Then `npm run qa -- model-check "<id>" --agent qa-worker-report-writer --record`. It records
+   `"Workers run on Haiku"` as pass, or warn for another model or `unknown`. On warn, tell the user the fix
+   from `docs/TOOL-CHECKS.md` ("Worker model"). Not blocking: runs still work, on a different model.
+
 Not configured and not needed: record `skip` with the reason.
 
 ## 4. Report

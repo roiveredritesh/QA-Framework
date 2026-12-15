@@ -9,4 +9,4 @@ skills: [qa-explore]
 # Explorer (one flow)
 
 Follow skill `qa-explore`. Read-only, only the flow in your task, nothing off-limits, about 25 actions max.
-Write `RUN/01-plan/exploration/<flow>.md` and reply with one line.
+Write `RUN/01-plan/exploration/<flow>.md` and reply with one line: `wrote RUN/01-plan/exploration/<flow>.md, model <your model id>`.

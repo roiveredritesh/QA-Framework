@@ -24,7 +24,7 @@ Your task names: the run folder `RUN`, a batch id, its case ids, the area and sc
    Optionally run your spec once. If a test fails because the app behaves differently from the case's
    Expected column, **keep the assertion** (that may be a product bug) and note it in your report.
 4. Write `RUN/02-generate/batches/<batch-id>.md` from `templates/batch-report.md` of skill `qa-generate`.
-5. Reply with one line only: `wrote <n> tests for <batch-id>, typecheck <pass|fail>`.
+5. Reply with one line only: `wrote <n> tests for <batch-id>, typecheck <pass|fail>, model <your model id>`.
 
 ## Skills to load
 

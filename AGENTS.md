@@ -21,14 +21,19 @@ GitHub Copilot. Full design: `docs/PLAN.md`. How to use it: `docs/USAGE.md`.
    and never in areas they marked off-limits (payments, deletes, account changes, ...).
 6. **Small contexts.** The coordinator reads only `state.md`, `handoff.md` and phase `summary.md` files.
    Phase agents read summaries and their workers' files, never raw JSON. Workers get one work item.
-7. **Workers write files, then reply in one line.** The file is the deliverable: `wrote <path>, <status>`.
-8. **Checkpoint after every work item** (`npm run qa -- item ...` and `npm run qa -- checkpoint`), so a crash
-   or a context reset loses at most one item.
+7. **Workers write files, then reply in one line.** The file is the deliverable: `wrote <path>, <status>,
+   model <id>`, where `<id>` is the model the worker is actually running on as its tool reports it (or
+   `unknown`). Never guess or copy it from the agent file.
+8. **Checkpoint after every work item** (`npm run qa -- item <id> done --model <id-from-reply>` and
+   `npm run qa -- checkpoint`), so a crash or a context reset loses at most one item. `--model` makes the CLI
+   flag a worker that ran on the wrong tier; mention any model warning at the next gate.
 9. **Review everything a worker writes** against the phase's `review-checklist.md`. At most 2 rework rounds
    per item; then fix it yourself and say so in `review.md`.
 10. **Secrets stay out of files.** Credentials live in `.env` (git-ignored) or the tool's secret store.
     Refer to them by variable name only; never write a value into a run file, test, log or chat.
 11. **Test data is your own.** Tests create the data they need and never use real personal data.
+12. **Never pick a worker's model at launch.** Start a worker by agent name only, with no model argument, so
+    the model in its agent file applies (in Cursor a model named at launch overrides it).
 
 ## Commands
 
