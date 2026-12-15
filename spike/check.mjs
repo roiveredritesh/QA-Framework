@@ -52,8 +52,10 @@ ok('review.md written', !!read(join(run, 'review.md')));
 ok('summary.md written', !!read(join(run, 'summary.md')));
 ok('gate recorded in decisions.md', !!read(join(run, 'decisions.md')).trim(), state.phase_status || '');
 
-const isHaiku = (m) => /haiku/i.test(m || '');
-const isSonnet = (m) => /sonnet/i.test(m || '');
+// Only the first token counts, so a note such as "(Sonnet not selectable)" does not match.
+const first = (m) => (m || '').trim().split(/[\s(,]/)[0];
+const isHaiku = (m) => /haiku/i.test(first(m));
+const isSonnet = (m) => /sonnet/i.test(first(m));
 
 console.log(`# Spike check: ${basename(run)}\n`);
 console.log('| Check | Result | Detail |\n|---|---|---|');
