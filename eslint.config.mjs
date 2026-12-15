@@ -18,7 +18,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['cli/**/*.ts', 'scripts/**/*.ts', 'spike/**/*.mjs'],
+    files: ['cli/**/*.ts', 'scripts/**/*.ts', 'evals/**/*.ts', 'spike/**/*.mjs'],
     languageOptions: { globals: { process: 'readonly', console: 'readonly', URL: 'readonly', fetch: 'readonly', AbortSignal: 'readonly' } },
   },
 );

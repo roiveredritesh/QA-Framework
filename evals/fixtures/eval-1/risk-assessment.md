@@ -1,0 +1,2 @@
+- **Product bug, AC2 (TC-002, P1): search is case-sensitive.** Shoppers who type "hammer" find nothing. High impact on findability.
+- **Test defect (TC-005):** the empty-message check uses the wrong test id; AC3's UI result is not yet trustworthy.

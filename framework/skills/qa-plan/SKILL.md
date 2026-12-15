@@ -65,7 +65,8 @@ Set each item to `in_progress` before you start it.
 For each `cases/<area-id>.md`, check it against `review-checklist.md` (in this skill's folder). Record a
 row per area in `RUN/01-plan/review.md` (accept / rework + reasons). For rework, start the same worker
 again with the reasons (max 2 rounds), then fix it yourself and say so. Mark accepted areas `done`.
-`npm run qa -- lint-cases --drafts` must show 0 errors.
+Check each area on its own with `npm run qa -- lint-cases --drafts --area <area-id> --acs <its AC ids>`;
+once all areas are in, `npm run qa -- lint-cases --drafts` must show 0 errors.
 
 ### 5. Merge into the test plan
 

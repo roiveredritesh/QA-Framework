@@ -104,6 +104,21 @@ function counts(results: FlatResult[]) {
   };
 }
 
+/**
+ * Optional per-run settings in `RUN/run.env` (KEY=value lines), e.g. BASE_URL for a staging run.
+ * Never put secrets here: run files are committed. Secrets stay in .env or the tool's secret store.
+ */
+export function runEnv(runDir: string): Record<string, string> {
+  const path = join(runDir, 'run.env');
+  if (!existsSync(path)) return {};
+  const env: Record<string, string> = {};
+  for (const line of readText(path).split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/);
+    if (m) env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+  }
+  return env;
+}
+
 const FACTS_START = '<!-- facts: written by qa run-chunk; do not edit -->';
 const FACTS_END = '<!-- /facts -->';
 
@@ -122,6 +137,7 @@ export function runChunk(runDir: string, id: string, root = ROOT): { counts: Ret
   upsertItem(runDir, { id, status: 'in_progress' });
   const targets = [...new Set(chunk.tests.map((t) => `${t.file}:${t.line}`))];
   const res = runPlaywright(['test', ...targets, `--project=${chunk.project}`, '--reporter=json,blob', `--output=${rel(root, join(raw, 'test-results'))}`], {
+    ...runEnv(runDir),
     PLAYWRIGHT_JSON_OUTPUT_FILE: join(raw, 'results.json'),
     PLAYWRIGHT_BLOB_OUTPUT_FILE: blob,
   }, root);

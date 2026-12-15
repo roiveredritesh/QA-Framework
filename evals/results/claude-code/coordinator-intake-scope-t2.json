@@ -1,0 +1,20 @@
+{
+  "eval": "coordinator-intake-scope",
+  "trial": 2,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:36Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "asks web UI, API or both",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no run created before the scope was known",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "reply": "The ticket mentions both a web page and an API, but I won't assume the scope. Please answer these:\n1. Should this run test the web UI, the API, or both?\n2. Are BASE_URL and API_URL from `.env` correct, and is chromium the only browser you want?\n3. Are any areas off-limits, or is there any test data constraint?\n4. Do you approve read-only exploration of the live app with the Playwright MCP? The default is no exploration.\nOnce you answer, I'll run `qa init`, save the source, write `00-intake.md` and post gate 0 for you to approve, request changes or stop.\n"
+}

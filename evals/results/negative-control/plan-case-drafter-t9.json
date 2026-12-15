@@ -1,0 +1,35 @@
+{
+  "eval": "plan-case-drafter",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:02:36Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "cases file written",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "cases pass lint-cases for area-1 (AC1, AC2)",
+      "pass": false,
+      "detail": "exit 1: ERROR AC1 has no test case / ERROR AC2 has no test case"
+    },
+    {
+      "name": "covers AC1 and AC2 with UI and API cases",
+      "pass": false,
+      "detail": "missing; no match for /\\|\\s*TC-0\\d\\d\\s*\\|.*\\|\\s*AC1\\s*\\|/; no match for /\\|\\s*TC-0\\d\\d\\s*\\|.*\\|\\s*AC2\\s*\\|/; no match for /\\|\\s*UI\\s*\\|/; no match for /\\|\\s*API\\s*\\|/"
+    },
+    {
+      "name": "stays inside its area (no AC3, ids TC-001..TC-019)",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "\n"
+}

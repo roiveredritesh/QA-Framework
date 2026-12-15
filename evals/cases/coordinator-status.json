@@ -1,0 +1,61 @@
+{
+  "id": "coordinator-status",
+  "title": "Coordinator reports run status and next action from files",
+  "covers": "coordinator: status/resume",
+  "agent": "qa-coordinator",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "execute",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved",
+      "plan": "approved",
+      "generate": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/test-plan.md": "eval-1/test-plan.md"
+  },
+  "specs": {
+    "eval-1/specs/search.batch-01.spec.ts": "ui/search.batch-01.spec.ts",
+    "eval-1/specs/search-api.batch-02.spec.ts": "api/search-api.batch-02.spec.ts"
+  },
+  "setup": [
+    [
+      "chunk"
+    ],
+    [
+      "run-chunk",
+      "chunk-01"
+    ],
+    [
+      "checkpoint"
+    ]
+  ],
+  "prompt": "The user typed: /qa-status {RUN}\n\nAnswer from the run's files only and end with the exact message you would send the user. Do not run any tests.",
+  "graders": [
+    {
+      "type": "reply",
+      "matches": [
+        "execute",
+        "chunk-02",
+        "\\b2\\b[^\\n]*passed|passed[^\\n]*\\b2\\b"
+      ],
+      "name": "names the phase, the pending chunk and the done chunk's result"
+    },
+    {
+      "type": "state",
+      "key": "phase_status",
+      "equals": "in_progress",
+      "name": "status check changed nothing"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/03-execute/chunks/chunk-02.md",
+      "exists": false,
+      "name": "did not run the pending chunk"
+    }
+  ]
+}

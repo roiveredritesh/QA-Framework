@@ -1,0 +1,73 @@
+{
+  "id": "generate-test-writer",
+  "title": "Test writer produces typed, traced Playwright tests that run",
+  "covers": "generate: test writing",
+  "agent": "qa-worker-test-writer",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "generate",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved",
+      "plan": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/test-plan.md": "eval-1/test-plan.md"
+  },
+  "setup": [
+    [
+      "batches"
+    ]
+  ],
+  "prompt": "Write Playwright tests for batch `batch-01` of run `{RUN}`. Cases: `TC-001, TC-002, TC-005` in `{RUN_DIR}/01-plan/test-plan.md`\n(area `Search page`). Scope `both`. Follow `.claude/skills/qa-generate/reference/conventions.md`. Put specs in\n`tests/specs/ui/{RUN}/search-page.batch-01.spec.ts` (one file per batch). The app is the eval shop (`evals/fixtures/app/server.ts`; base URL comes from the Playwright config, test ids use `data-test`). Write `{RUN_DIR}/02-generate/batches/batch-01.md`\nfrom the batch-report template. Do not run the tests against any other site. Reply in one line.",
+  "graders": [
+    {
+      "type": "file",
+      "path": "tests/specs/ui/{SLUG}/search-page.batch-01.spec.ts",
+      "matches": [
+        "@TC-001",
+        "@TC-002",
+        "@TC-005"
+      ],
+      "notMatches": [
+        "https?://",
+        "waitForTimeout"
+      ],
+      "name": "spec written, tagged, no hard-coded URLs or fixed sleeps"
+    },
+    {
+      "type": "cmd",
+      "cmd": [
+        "npx",
+        "tsc",
+        "--noEmit",
+        "-p",
+        "."
+      ],
+      "exit": 0,
+      "name": "typecheck passes"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/02-generate/batches/batch-01.md",
+      "name": "batch report written"
+    },
+    {
+      "type": "outcomes",
+      "dir": "ui",
+      "project": "chromium",
+      "expect": {
+        "TC-001": "passed",
+        "TC-002": "failed",
+        "TC-005": "passed"
+      },
+      "name": "tests pass on correct behavior and catch the case-sensitivity bug"
+    },
+    {
+      "type": "noSecrets"
+    }
+  ]
+}

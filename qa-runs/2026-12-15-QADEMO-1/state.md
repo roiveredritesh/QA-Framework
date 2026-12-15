@@ -2,14 +2,14 @@
 run_id: 2026-12-15-QADEMO-1
 title: "QADEMO-1 Search, filter and add to cart"
 created: 2026-12-15T06:20:43Z
-updated: 2026-12-15T06:53:15Z
+updated: 2026-12-15T06:57:03Z
 tool: claude-code
 mode: flat
 source: {"type":"file","ref":"pilot/tickets/QADEMO-1.md"}
 scope: web
-phase: report
-phase_status: awaiting_approval
-gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"awaiting_approval"}
+phase: done
+phase_status: approved
+gates: {"intake":"approved","plan":"approved","generate":"approved","execute":"approved","report":"approved"}
 work_items:
   - {"status":"done","id":"area-1","phase":"plan","note":"AC1; TC-001..TC-019"}
   - {"status":"done","id":"area-2","phase":"plan","note":"AC2; TC-020..TC-039"}
@@ -83,3 +83,4 @@ slug: qademo-1
 - 2026-12-15T06:53:03Z qa report: summary.html and playwright-report built (16 tests)
 - 2026-12-15T06:53:14Z qa report: summary.html and playwright-report built (16 tests)
 - 2026-12-15T06:53:15Z phase: report → awaiting_approval
+- 2026-12-15T06:57:03Z gate: report approved by Ritesh (decision card in the project thread, 2026-12-15 06:56 UTC)

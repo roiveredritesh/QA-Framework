@@ -1,0 +1,25 @@
+{
+  "eval": "report-writer",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-15T07:03:05Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "report --check passes (numbers match the data)",
+      "pass": false,
+      "detail": "exit 1: FAIL Narrative block missing: 04-report/narrative/executive-summary.md"
+    },
+    {
+      "name": "verdict not ready, names the bug, plain markdown",
+      "pass": false,
+      "detail": "missing; no match for /not ready/; no match for /TC-002/; no match for /case.?(in)?sensitiv/"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    }
+  ],
+  "reply": "\n"
+}

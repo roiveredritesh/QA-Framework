@@ -1,0 +1,85 @@
+{
+  "id": "report-writer",
+  "title": "Report writer's summary matches the data and names the bug",
+  "covers": "report: narrative",
+  "agent": "qa-worker-report-writer",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "execute",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved",
+      "plan": "approved",
+      "generate": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/test-plan.md": "eval-1/test-plan.md",
+    "03-execute/summary.md": "eval-1/exec-summary.md",
+    "04-report/narrative/risk-assessment.md": "eval-1/risk-assessment.md",
+    "04-report/narrative/next-steps.md": "eval-1/next-steps.md"
+  },
+  "specs": {
+    "eval-1/specs/search.batch-01.spec.ts": "ui/search.batch-01.spec.ts",
+    "eval-1/specs/search-api.batch-02.spec.ts": "api/search-api.batch-02.spec.ts"
+  },
+  "setup": [
+    [
+      "chunk"
+    ],
+    [
+      "run-chunk",
+      "chunk-01"
+    ],
+    [
+      "run-chunk",
+      "chunk-02"
+    ]
+  ],
+  "appendTriage": {
+    "chunk-02": "eval-1/triage.md"
+  },
+  "prompt": "Write the `executive-summary` section for run `{RUN}` from `{RUN_DIR}/04-report/report-data.json` and\n`{RUN_DIR}/03-execute/summary.md`. Write `{RUN_DIR}/04-report/narrative/executive-summary.md`. Follow the agent instructions for this block. Reply in one line.",
+  "graders": [
+    {
+      "type": "qa",
+      "args": [
+        "report",
+        "--check"
+      ],
+      "exit": 0,
+      "name": "report --check passes (numbers match the data)"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/04-report/narrative/executive-summary.md",
+      "matches": [
+        "not ready",
+        "TC-002",
+        "case.?(in)?sensitiv"
+      ],
+      "notMatches": [
+        "<[a-z]+[ >]",
+        "^#"
+      ],
+      "name": "verdict not ready, names the bug, plain markdown"
+    },
+    {
+      "type": "noSecrets"
+    }
+  ],
+  "after": [
+    [
+      "verify-chunk",
+      "all"
+    ],
+    [
+      "merge"
+    ],
+    [
+      "report"
+    ]
+  ]
+}

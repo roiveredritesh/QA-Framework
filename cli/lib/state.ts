@@ -53,7 +53,7 @@ export function listRuns(root = ROOT): { id: string; state: RunState }[] {
     .sort((a, b) => String(b.state.created).localeCompare(String(a.state.created)) || b.id.localeCompare(a.id));
 }
 
-/** Resolve the run folder from --run, QA_RUN, or the latest run that is not done. */
+/** Resolve the run folder from --run, QA_RUN, or the only run that is not done. */
 export function resolveRun(explicit?: string | boolean, root = ROOT): string {
   const id = typeof explicit === 'string' ? explicit : process.env.QA_RUN;
   if (id) {
@@ -61,9 +61,11 @@ export function resolveRun(explicit?: string | boolean, root = ROOT): string {
     if (!existsSync(join(dir, 'state.md'))) throw new QaError(`Run not found: ${id}`);
     return dir;
   }
-  const open = listRuns(root).find((r) => r.state.phase !== 'done' && r.state.phase_status !== 'stopped');
-  if (!open) throw new QaError('No open run. Start one with `npm run qa -- init`, or pass --run <id>.');
-  return runDir(open.id, root);
+  const open = listRuns(root).filter((r) => r.state.phase !== 'done' && r.state.phase_status !== 'stopped');
+  if (!open.length) throw new QaError('No open run. Start one with `npm run qa -- init`, or pass --run <id>.');
+  // Guessing between several open runs once sent a gate decision to the wrong run, so never guess.
+  if (open.length > 1) throw new QaError(`Several runs are open (${open.map((r) => r.id).join(', ')}). Pass --run <id> or set QA_RUN.`);
+  return runDir(open[0].id, root);
 }
 
 /** Folder name under tests/specs/<ui|api>/ that holds this run's specs. */

@@ -12,3 +12,7 @@ qa-runs/**/merged/
 spike-runs/*/tmp/
 .DS_Store
 qa-runs/setup-check.*
+evals/.work/
+qa-runs/eval-*/
+tests/specs/ui/eval-*/
+tests/specs/api/eval-*/

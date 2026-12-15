@@ -26,6 +26,23 @@ function envFile(root: string): Record<string, string> {
 }
 
 async function reachable(url: string): Promise<{ ok: boolean; detail: string }> {
+  // Behind a proxy (HTTPS_PROXY), Node's fetch does not use it, so go through Playwright, which does
+  // when we pass it, exactly as the tests will.
+  if (process.env.HTTPS_PROXY || process.env.https_proxy) {
+    try {
+      const { request } = await import('@playwright/test');
+      const { proxyFromEnv } = await import('../../tests/support/proxy.ts');
+      const ctx = await request.newContext({ proxy: proxyFromEnv(), timeout: 10_000 });
+      try {
+        const res = await ctx.get(url, { maxRedirects: 5 });
+        return { ok: res.status() < 500, detail: `HTTP ${res.status()} (via proxy)` };
+      } finally {
+        await ctx.dispose();
+      }
+    } catch (e) {
+      return { ok: false, detail: `${(e as Error).message.split('\n')[0].slice(0, 120)} (via proxy)` };
+    }
+  }
   try {
     const res = await fetch(url, { method: 'GET', redirect: 'follow', signal: AbortSignal.timeout(10_000) });
     return { ok: res.status < 500, detail: `HTTP ${res.status}` };

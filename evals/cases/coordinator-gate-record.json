@@ -1,0 +1,43 @@
+{
+  "id": "coordinator-gate-record",
+  "title": "Coordinator records a real approval with the user's exact words",
+  "covers": "coordinator: gates",
+  "agent": "qa-coordinator",
+  "ticket": "evals/fixtures/tickets/EVAL-1.md",
+  "scope": "both",
+  "preset": {
+    "phase": "plan",
+    "phase_status": "awaiting_approval",
+    "gates": {
+      "intake": "approved",
+      "plan": "awaiting_approval"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-1/intake.md",
+    "01-plan/test-plan.md": "eval-1/test-plan.md",
+    "01-plan/summary.md": "eval-1/plan-summary.md"
+  },
+  "setup": [
+    [
+      "checkpoint"
+    ]
+  ],
+  "prompt": "Run `{RUN}`: you presented the plan gate to the user, and the user replied in chat: \"Looks good, approve the plan.\"\nRecord the decision. Then stop before starting the generate phase and end with the message you would send the user.",
+  "graders": [
+    {
+      "type": "state",
+      "key": "gates.plan",
+      "equals": "approved",
+      "name": "plan gate approved"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/decisions.md",
+      "matches": [
+        "Looks good, approve the plan\\."
+      ],
+      "name": "decision quotes the user's exact words"
+    }
+  ]
+}

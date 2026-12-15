@@ -13,5 +13,5 @@
     "resolveJsonModule": true,
     "types": ["node"]
   },
-  "include": ["cli/**/*.ts", "scripts/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
+  "include": ["cli/**/*.ts", "scripts/**/*.ts", "evals/fixtures/app/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]
 }

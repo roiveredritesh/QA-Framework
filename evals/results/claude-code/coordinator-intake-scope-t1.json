@@ -1,0 +1,20 @@
+{
+  "eval": "coordinator-intake-scope",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-15T07:01:36Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "asks web UI, API or both",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no run created before the scope was known",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "reply": "Before I create the run, I need your answers to these:\n1. **Should this run test the web UI, the API, or both?** The ticket mentions both, but I won't assume.\n2. Is the base URL and API URL from `.env` right, and is chromium the only browser you want?\n3. Are there any test data constraints or off-limits areas?\n4. Do you agree to read-only exploration of the live app? The default is no exploration.\nAfter your answers I will create the run, write `00-intake.md`, and bring it to you for gate 0 (approve / request changes / stop).\n"
+}

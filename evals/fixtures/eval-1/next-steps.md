@@ -1,0 +1,2 @@
+- **Dev:** make product search case-insensitive in the API (TC-002).
+- **QA:** fix the TC-005 test id (`no-results`) and rerun the UI chunk.
