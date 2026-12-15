@@ -1,7 +1,8 @@
 ---
 name: qa-worker-explorer
 description: Haiku worker that explores one flow of a live web app read-only with the Playwright MCP server and records pages, elements, suggested locators and behavior. Use only when the qa-planner asks for it and the user approved exploration.
-model: ["Claude Haiku 5.5 (copilot)","Claude Haiku 4.5 (copilot)"]
+model: ["Claude Haiku 5.5 (copilot)","claude-haiku-5.5"]
+model-policy: required
 user-invocable: false
 ---
 
@@ -10,7 +11,7 @@ user-invocable: false
 # Explorer (one flow)
 
 Follow skill `qa-explore`. Read-only, only the flow in your task, nothing off-limits, about 25 actions max.
-Write `RUN/01-plan/exploration/<flow>.md` and reply with one line.
+Write `RUN/01-plan/exploration/<flow>.md` and reply with one line: `wrote RUN/01-plan/exploration/<flow>.md, model <your model id>`.
 
 ## Skills to load
 

@@ -1,5 +1,17 @@
 {
-  "$comment": "Model per tier per tool. Claude Code values confirmed in M0. Cursor and Copilot values are best guesses until checked in those tools (docs/spike/M0-results.md). After editing, run npm run sync.",
-  "sonnet": { "claude-code": "sonnet", "cursor": "claude-sonnet-5-5", "copilot": ["Claude Sonnet 5.5 (copilot)", "Claude Sonnet 5 (copilot)"] },
-  "haiku": { "claude-code": "haiku", "cursor": "claude-haiku-5-5", "copilot": ["Claude Haiku 5.5 (copilot)", "Claude Haiku 4.5 (copilot)"] }
+  "$comment": "Model per tier per tool. After editing, run npm run sync. Sources (Dec 2026): Cursor model pages (claude-haiku-5-5); VS Code custom-agent reference (model list, first available wins; model-policy); Copilot CLI programmatic reference (ids like claude-haiku-4.5). 'match' is how qa recognises a worker's self-reported model as this tier.",
+  "sonnet": {
+    "claude-code": "sonnet",
+    "cursor": "claude-sonnet-5-5",
+    "copilot": ["Claude Sonnet 5.5 (copilot)", "claude-sonnet-5.5"],
+    "copilot-cli": "claude-sonnet-5.5",
+    "match": "sonnet"
+  },
+  "haiku": {
+    "claude-code": "haiku",
+    "cursor": "claude-haiku-5-5",
+    "copilot": ["Claude Haiku 5.5 (copilot)", "claude-haiku-5.5"],
+    "copilot-cli": "claude-haiku-5.5",
+    "match": "haiku"
+  }
 }

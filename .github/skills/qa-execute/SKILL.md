@@ -39,6 +39,9 @@ One `qa-worker-chunk-runner` per chunk, at most `execute.parallelChunks` (defaul
 npm run qa -- verify-chunk all
 ```
 
+Record each chunk with the model its runner reported:
+`npm run qa -- item <chunk-id> done --phase execute --model <id from the reply>`.
+
 Each problem means: the runner edited facts (rerun the chunk), counts do not match (rerun), or triage is
 missing or invalid (send back to the runner, max 2 rounds, then triage it yourself). Review triage quality
 with `review-checklist.md`: a "test-defect" or "flaky" verdict needs evidence, and a product bug must not be

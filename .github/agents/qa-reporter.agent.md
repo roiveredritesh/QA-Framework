@@ -1,7 +1,8 @@
 ---
 name: qa-reporter
 description: Report phase agent. Builds the Playwright HTML report and the summary page with the qa CLI, dispatches Haiku narrative writers and reviews them against the data. Use only when the QA coordinator starts the report phase.
-model: ["Claude Sonnet 5.5 (copilot)","Claude Sonnet 5 (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)","claude-sonnet-5.5"]
+model-policy: required
 user-invocable: false
 ---
 

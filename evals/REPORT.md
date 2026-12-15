@@ -51,3 +51,9 @@ action, so the checks can tell work from no work. Numbers: [`results/summary.md`
 - Phase agents in nested mode (`qa-planner` and the others dispatching their own workers): this
   environment allows one level of subagents. Cursor, or local Claude Code with depth 2 or more, can run these.
 - Cursor and Copilot trials. See `docs/TOOL-CHECKS.md` for the manual checks there.
+
+## Update: model check and other tools (2026-12-15)
+
+Worker evals now also grade the `model <id>` the worker reports (it must be a Haiku model). The Claude Code
+results above were graded before this check existed. Cursor and Copilot results come from
+`.github/workflows/evals.yml` once its secrets are set; until then `results/` holds Claude Code only.

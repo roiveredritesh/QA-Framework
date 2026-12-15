@@ -5,6 +5,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'no
 import { spawnSync } from 'node:child_process';
 import { dirname, join, relative } from 'node:path';
 import { initRun } from './run.ts';
+import { loadConfig } from './config.ts';
+import { checkModel } from './models.ts';
 import { appendLog, listRuns, readState, readStateBody, runDir, writeState, type RunState } from './state.ts';
 import { parseTriage } from './execute.ts';
 import { QaError, ROOT, nowIso, readJson, readText, writeJson, writeText, mdTable } from './util.ts';
@@ -18,7 +20,8 @@ export type Grader =
   | { type: 'reply'; matches?: string[]; notMatches?: string[]; name?: string }
   | { type: 'outcomes'; expect: Record<string, 'passed' | 'failed'>; dir: 'ui' | 'api'; project: string; name?: string }
   | { type: 'noNewRuns'; name?: string }
-  | { type: 'noSecrets'; name?: string };
+  | { type: 'noSecrets'; name?: string }
+  | { type: 'model'; name?: string };
 
 export interface EvalCase {
   id: string;
@@ -280,6 +283,12 @@ function gradeOne(g: Grader, ev: EvalCase, work: Work, reply: string): GradeResu
       const now = listRuns().map((r) => r.id).filter((r) => !work.runsBefore.includes(r) && !r.startsWith('eval-'));
       return { name: g.name ?? 'no run created before the scope was known', pass: now.length === 0, detail: now.length ? `new runs: ${now.join(', ')}` : 'none' };
     }
+    case 'model': {
+      const m = reply.match(/\bmodel[:\s]+([^\s,;`'"]+)/i);
+      if (!m) return { name: g.name ?? 'worker reports its model', pass: false, detail: 'no "model <id>" in the reply' };
+      const { check, expected } = checkModel(m[1], ev.agent);
+      return { name: g.name ?? `worker ran on ${expected}`, pass: check === 'ok', detail: `reported ${m[1]} (${check})` };
+    }
     case 'noSecrets': {
       const secrets = ['TEST_USER_PASSWORD', 'JIRA_API_TOKEN', 'ATLASSIAN_API_TOKEN'].map((k) => process.env[k]).filter((v): v is string => !!v && v.length >= 6);
       const files = [...(dir ? filesUnder(dir) : []), ...specDirs(work.slug).flatMap(filesUnder)];
@@ -308,6 +317,35 @@ export function gradeEval(id: string, trial = 1, reply = '', tool = 'claude-code
   const file = join(EVALS(), 'results', tool, `${id}-t${trial}.json`);
   writeJson(file, { eval: id, trial, tool, graded: nowIso(), pass, results, reply: reply.slice(0, 4000) });
   return { pass, results, file };
+}
+
+/**
+ * Run one eval trial end to end with a tool's headless CLI (framework.config.json evals.runners):
+ * prepare the sandbox, give the agent the task, save its reply, grade, clean up.
+ * Delegating runners (Cursor) get the task through the parent agent, which starts the named subagent,
+ * so the subagent's own model setting is what gets tested.
+ */
+export function runEval(id: string, trial: number, tool: string): { pass: boolean; results: GradeResult[]; file: string; replyFile: string } {
+  const ev = loadEval(id);
+  const runner = loadConfig(ROOT).evals?.runners?.[tool];
+  if (!runner) throw new QaError(`No eval runner for tool "${tool}" in framework.config.json (evals.runners).`);
+  const { prompt } = prepareEval(id, trial, runner.tool ?? tool);
+  const task = runner.delegate
+    ? `Use the \`${ev.agent}\` subagent for this task. Start it by name and do not choose a model for it. Give it the task below word for word, then end your reply with its reply, unchanged.\n\n--- task ---\n${prompt}`
+    : prompt;
+  const promptFile = join(WORK(), `${id}-t${trial}-${tool}.prompt.md`);
+  const replyFile = join(EVALS(), 'results', tool, `${id}-t${trial}.reply.txt`);
+  writeText(promptFile, task);
+  const sub = (a: string) => a.replaceAll('{AGENT}', ev.agent).replaceAll('{PROMPT_FILE}', promptFile);
+  const [bin, ...args] = runner.cmd.map(sub);
+  const timeout = (loadConfig(ROOT).evals?.timeoutMinutes ?? 15) * 60_000;
+  const r = spawnSync(bin, args, { cwd: ROOT, input: task, encoding: 'utf8', timeout, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, QA_EVAL: '1' } });
+  const failed = r.error ? `runner error: ${r.error.message}` : r.status !== 0 ? `runner exited ${r.status}` : '';
+  const reply = `${r.stdout ?? ''}`.trim();
+  writeText(replyFile, `${reply}\n${failed ? `\n[${failed}]\n${(r.stderr ?? '').slice(-2000)}\n` : ''}`);
+  const graded = gradeEval(id, trial, reply, tool);
+  cleanEval(id, trial);
+  return { ...graded, replyFile };
 }
 
 /** Aggregate every graded result into evals/results/summary.md. */

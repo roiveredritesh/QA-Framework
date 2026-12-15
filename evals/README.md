@@ -48,6 +48,23 @@ npm run qa -- eval summary                     # rewrites results/summary.md
 - With several sandboxes open at once, every `qa` command needs `--run <id>` (or `QA_RUN`). The CLI refuses to
   guess between open runs.
 
+## Running evals headless (CI or your machine)
+
+```bash
+npm run qa -- eval run all --tool cursor --trials 2      # or copilot, claude-code; or ids: a,b
+npm run qa -- eval summary
+```
+
+`eval run` prepares each trial, starts the tool's CLI from `framework.config.json` → `evals.runners`,
+saves the reply to `results/<tool>/<eval>-t<n>.reply.txt`, grades it and cleans up. For Cursor the task
+goes to the main agent, which starts the worker as a subagent, so the worker's own model setting is what
+gets tested. For the Copilot CLI, first run `npm run qa -- sync --copilot-cli ~/.copilot/agents` (the CLI
+wants one model id per agent). Worker evals also grade the `model <id>` the worker reports: a worker that
+ran on something other than Haiku fails that check.
+
+In GitHub: Actions → **Evals** → Run workflow (`.github/workflows/evals.yml`). It needs `CURSOR_API_KEY`,
+`COPILOT_GITHUB_TOKEN` and/or `ANTHROPIC_API_KEY` as repository secrets and skips any tool without one.
+
 ## Negative control
 
 `results/negative-control/` holds each eval graded with no agent action and an empty reply. Every eval

@@ -49,7 +49,7 @@ Mark the item `in_progress` before starting it.
 
 Read the batch report and the files it lists; check them against `review-checklist.md`. Record a row per
 batch in `RUN/02-generate/review.md`. Rework max 2 rounds, then fix it yourself. Mark accepted batches
-`done` (`npm run qa -- item <batch-id> done`).
+`done` (`npm run qa -- item <batch-id> done --model <id from the reply>`).
 
 ### 4. Static gates (all must pass)
 

@@ -10,8 +10,9 @@ import { verifyTrace, writeBatches } from './lib/generate.ts';
 import { buildReport, checkReport, type ReportData } from './lib/report.ts';
 import { checkpoint, initRun, recordGate, statusReport, type GateDecision } from './lib/run.ts';
 import { appendLog, assertCanStart, listRuns, readState, resolveRun, setPhase, upsertItem, writeState, PHASES, type Phase, type PhaseStatus, type ItemStatus } from './lib/state.ts';
-import { syncAdapters } from './lib/sync.ts';
-import { cleanEval, gradeEval, listEvals, loadEval, prepareEval, summarizeEvals } from './lib/evals.ts';
+import { syncAdapters, writeCopilotCliAgents } from './lib/sync.ts';
+import { checkModel } from './lib/models.ts';
+import { cleanEval, gradeEval, listEvals, loadEval, prepareEval, runEval, summarizeEvals } from './lib/evals.ts';
 import { parseSteps, snapshot } from './lib/snapshot.ts';
 import { QaError, ROOT, nowIso, parseArgs, readJson, readText } from './lib/util.ts';
 
@@ -23,6 +24,9 @@ Setup
   setup-record "<check>" <pass|fail|warn|skip> "<detail>" [--blocking]
                                    Add a check the agent did itself (e.g. Atlassian MCP token).
   sync [--check]                   Generate tool adapters from framework/ (same as npm run sync).
+  model-check <id> [--agent a] [--record]
+                                     Does a self-reported model id match the agent's tier? --record adds it to setup-check.
+  sync --copilot-cli <dir>         Write CLI-flavoured Copilot agents (single model id) to <dir>, e.g. ~/.copilot/agents.
   config                           Print the effective framework config and orchestration mode.
 
 Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
@@ -33,7 +37,9 @@ Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
   state set <key>=<json-or-text> ...
   phase <phase> <status>           Set phase status (in_progress is refused while the previous gate is closed).
   gate-check <phase>               Exit 3 unless the previous gate is approved.
-  item <id> <status> [--phase p] [--note "..."]   Upsert a work item (pending|in_progress|done|failed|rework).
+  item <id> <status> [--phase p] [--note "..."] [--model <id> [--agent name]]
+                                     Upsert a work item (pending|in_progress|done|failed|rework). --model records the
+                                     model the worker reported and flags a tier mismatch (default tier: haiku).
   log "<who>" "<message>"          Append to the state log.
   gate <phase> <approve|changes|stop> --words "<user's exact words>" [--by "<name>"]
   checkpoint                       Rewrite handoff.md (the resume capsule).
@@ -63,6 +69,7 @@ Evals (see evals/README.md)
   eval prepare <id> [--trial N] [--tool T]   Build the sandbox run and print the agent's task.
   eval grade <id> [--trial N] [--tool T] [--reply file]   Grade the agent's work; writes evals/results/.
   eval clean <id> [--trial N]      Remove the sandbox run and its specs.
+  eval run <id|all|a,b> --tool T [--trials N]   Prepare, run the tool's headless CLI (evals.runners), grade, clean.
   eval summary                     Write evals/results/summary.md from every graded trial.
 `;
 
@@ -105,7 +112,21 @@ async function main(argv: string[]): Promise<number> {
       out(`Recorded. Setup is ${isBlocked(sc) ? 'BLOCKED' : 'READY'}.`);
       return isBlocked(sc) ? 3 : 0;
     }
+    case 'model-check': {
+      const reported = str(pos[0], 'model id');
+      const agent = typeof args.agent === 'string' ? args.agent : undefined;
+      const { check, expected } = checkModel(reported, agent);
+      const detail = `${agent ?? 'worker'} reported "${reported}", expects ${expected}: ${check}`;
+      if (args.record) recordAgentCheck(`Workers run on ${expected === 'haiku' ? 'Haiku' : expected}`, check === 'ok' ? 'pass' : 'warn', detail, false);
+      out(detail);
+      return check === 'ok' ? 0 : 1;
+    }
     case 'sync': {
+      if (typeof args['copilot-cli'] === 'string') {
+        const files = writeCopilotCliAgents(args['copilot-cli']);
+        out(`Wrote ${files.length} Copilot CLI agents to ${args['copilot-cli']}`);
+        return 0;
+      }
       const res = syncAdapters({ check: !!args.check });
       if (args.check) {
         out(res.stale.length ? `Out of date (run npm run sync):\n  ${res.stale.join('\n  ')}` : 'Adapters up to date.');
@@ -177,7 +198,14 @@ async function main(argv: string[]): Promise<number> {
     }
     case 'item': {
       const dir = run();
-      const item = upsertItem(dir, { id: str(pos[0], 'item id'), status: str(pos[1], 'status') as ItemStatus, ...(typeof args.phase === 'string' ? { phase: args.phase as Phase } : {}), ...(typeof args.note === 'string' ? { note: args.note } : {}) });
+      const extra: Record<string, unknown> = {};
+      if (typeof args.model === 'string') {
+        const agent = typeof args.agent === 'string' ? args.agent : undefined;
+        const { check, expected } = checkModel(args.model, agent);
+        Object.assign(extra, { model: args.model, model_check: check, ...(agent ? { agent } : {}) });
+        if (check !== 'ok') appendLog(dir, 'qa', `model ${check}: item ${str(pos[0], 'item id')} reported "${args.model}", expected ${expected}`);
+      }
+      const item = upsertItem(dir, { id: str(pos[0], 'item id'), status: str(pos[1], 'status') as ItemStatus, ...(typeof args.phase === 'string' ? { phase: args.phase as Phase } : {}), ...(typeof args.note === 'string' ? { note: args.note } : {}), ...extra });
       checkpoint(dir);
       out(item);
       return 0;
@@ -301,7 +329,21 @@ async function main(argv: string[]): Promise<number> {
         out(summarizeEvals());
         return 0;
       }
-      if (!id) throw new QaError('Usage: eval <list|prepare|grade|clean|summary> <eval-id> [--trial N] [--tool T] [--reply file]');
+      if (!id) throw new QaError('Usage: eval <list|prepare|grade|clean|summary|run> <eval-id|all> [--trial N] [--trials N] [--tool T] [--reply file]');
+      if (sub === 'run') {
+        const ids = id === 'all' ? listEvals().map((e) => e.id) : id.split(',');
+        const trials = typeof args.trials === 'string' ? Number(args.trials) : 1;
+        let failed = 0;
+        for (const evId of ids) {
+          for (let t = 1; t <= trials; t++) {
+            const r = runEval(evId, t, tool);
+            if (!r.pass) failed++;
+            out(`${r.pass ? 'PASS' : 'FAIL'} ${evId} t${t} (${tool})${r.pass ? '' : `: ${r.results.filter((x) => !x.pass).map((x) => `${x.name}: ${x.detail}`).join('; ')}`}`);
+          }
+        }
+        out(`\n${ids.length * trials - failed}/${ids.length * trials} trials passed. Run \`npm run qa -- eval summary\` for the table.`);
+        return failed ? 1 : 0;
+      }
       if (sub === 'prepare') {
         const { runId, prompt } = prepareEval(id, trial, tool);
         out(`${runId ? `Prepared run ${runId}.` : 'No run prepared (the agent creates it).'}\n\nGive the agent \`${loadEval(id).agent}\` this task, save its final reply to a file, then run\n  npm run qa -- eval grade ${id} --trial ${trial} --tool ${tool} --reply <file>\n\n--- task ---\n${prompt}`);

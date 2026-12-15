@@ -1,7 +1,8 @@
 ---
 name: qa-planner
 description: Plan phase agent. Splits the requirement into feature areas, dispatches Haiku case drafters and explorers, reviews their cases and writes the test plan with traceability. Use only when the QA coordinator starts the plan phase.
-model: ["Claude Sonnet 5.5 (copilot)","Claude Sonnet 5 (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)","claude-sonnet-5.5"]
+model-policy: required
 user-invocable: false
 ---
 

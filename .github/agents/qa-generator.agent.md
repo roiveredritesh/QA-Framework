@@ -1,7 +1,8 @@
 ---
 name: qa-generator
 description: Generate phase agent. Batches approved cases, dispatches Haiku test writers, reviews the Playwright TypeScript code and runs the static gates. Use only when the QA coordinator starts the generate phase.
-model: ["Claude Sonnet 5.5 (copilot)","Claude Sonnet 5 (copilot)"]
+model: ["Claude Sonnet 5.5 (copilot)","claude-sonnet-5.5"]
+model-policy: required
 user-invocable: false
 ---
 

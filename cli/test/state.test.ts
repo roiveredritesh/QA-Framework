@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseFrontMatter, withFrontMatter } from '../lib/frontmatter.ts';
 import { initRun, recordGate, checkpoint, nextAction } from '../lib/run.ts';
@@ -76,7 +76,12 @@ test('orchestration mode follows tool and spawn depth', () => {
   assert.equal(resolveMode('claude-code', cfg, {}).mode, 'nested');
   assert.equal(resolveMode('claude-code', cfg, { CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH: '1' }).mode, 'flat');
   assert.equal(resolveMode('cursor', cfg, {}).mode, 'nested');
-  assert.equal(resolveMode('copilot', cfg, {}).mode, 'flat');
+  const bare = tempProject();
+  assert.equal(resolveMode('copilot', cfg, {}, bare).mode, 'flat');
+  mkdirSync(join(bare, '.vscode'), { recursive: true });
+  writeFileSync(join(bare, '.vscode', 'settings.json'), '{ "chat.subagents.allowInvocationsFromSubagents": true }');
+  assert.equal(resolveMode('copilot', cfg, {}, bare).mode, 'nested');
+  assert.equal(resolveMode('copilot', cfg, { QA_ORCHESTRATION: 'flat' }, bare).mode, 'flat');
   assert.equal(resolveMode('copilot', { ...cfg, orchestration: { mode: 'auto', perTool: { copilot: 'nested' } } }, {}).mode, 'nested');
 });
 
@@ -86,4 +91,22 @@ test('resolveRun refuses to guess when several runs are open', () => {
   initRun({ source: 'paste', scope: 'web', tool: 'cursor', title: 'Two', id: 'run-two' }, root);
   assert.throws(() => resolveRun(undefined, root), /Several runs are open/);
   assert.match(resolveRun('run-two', root), /run-two$/);
+});
+
+test('a worker reporting a model outside its tier is flagged in status and handoff', async () => {
+  const { checkModel } = await import('../lib/models.ts');
+  const { statusReport } = await import('../lib/run.ts');
+  const REPO = (await import('./helpers.ts')).REPO;
+  assert.equal(checkModel('claude-haiku-5-5', 'qa-worker-test-writer', REPO).check, 'ok');
+  assert.equal(checkModel('Claude Haiku 5.5 (copilot)', undefined, REPO).check, 'ok');
+  assert.equal(checkModel('composer-2', 'qa-worker-test-writer', REPO).check, 'mismatch');
+  assert.equal(checkModel('unknown', 'qa-worker-test-writer', REPO).check, 'unverified');
+  assert.equal(checkModel('claude-sonnet-5-5', 'qa-coordinator', REPO).check, 'ok');
+
+  const root = tempProject();
+  const dir = initRun({ source: 'paste', scope: 'api', tool: 'cursor', title: 'Model' }, root);
+  upsertItem(dir, { id: 'area-1', phase: 'intake', status: 'done', model: 'composer-2', model_check: 'mismatch' });
+  checkpoint(dir);
+  assert.match(readFileSync(join(dir, 'handoff.md'), 'utf8'), /Model warnings[\s\S]*area-1.*composer-2/);
+  assert.match(statusReport(dir), /Model warnings/);
 });
