@@ -147,7 +147,7 @@ Written by \`qa checkpoint\` at ${nowIso()}. Read this and \`state.md\` only; th
 - **Source:** ${state.source.type} ${state.source.ref} · **Scope:** ${state.scope}
 - **Tool / orchestration:** ${state.tool} / ${state.mode}
 - **Phase:** ${state.phase} (${state.phase_status})
-- **App profile:** ${state.app ? `\`${profilePath(String(state.app), undefined, true)}\`` : '(none yet: \`npm run qa -- profile init --app <slug>\`)'}
+- **App profile:** ${state.app ? `\`${profilePath(String(state.app), undefined, true)}\`` : '(none yet: `npm run qa -- profile init --app <slug>`)'}
 
 ## Next action
 
