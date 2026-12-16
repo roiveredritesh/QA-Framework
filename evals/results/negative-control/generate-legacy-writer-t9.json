@@ -1,0 +1,50 @@
+{
+  "eval": "generate-legacy-writer",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-16T03:47:26Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "spec tagged, records its assumptions, no hard-coded URLs, sleeps or invented Lookup button",
+      "pass": false,
+      "detail": "missing; no match for /@TC-001/; no match for /@TC-002/; no match for /@TC-003/; no match for /type:\\s*['\"]assumption['\"]/"
+    },
+    {
+      "name": "goes through the frame (frameLocator in the spec or a page object)",
+      "pass": false,
+      "detail": "exit 2: grep: tests/specs/ui/eval-generate-legacy-writer-t9: No such file or directory"
+    },
+    {
+      "name": "typecheck passes",
+      "pass": true,
+      "detail": "exit 0: "
+    },
+    {
+      "name": "every case traced to one test, and the assumptions reach trace-check.md",
+      "pass": false,
+      "detail": "exit 1: ERROR TC-002 \"Looking up an unknown order shows \"Order not found.\"\" has no test / ERROR TC-003 \"Submitting an empty order number asks for one\" has no test"
+    },
+    {
+      "name": "batch report written",
+      "pass": false,
+      "detail": "missing"
+    },
+    {
+      "name": "tests pass on correct behavior and catch the planted bug (\"No order\")",
+      "pass": false,
+      "detail": "TC-001: want passed, got missing; TC-002: want failed, got missing; TC-003: want passed, got missing"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": false,
+      "detail": "no \"model <id>\" in the reply"
+    }
+  ],
+  "reply": ""
+}

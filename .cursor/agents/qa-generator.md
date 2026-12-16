@@ -13,6 +13,8 @@ You run the **generate** phase of one QA run. Follow the **Phase agent procedure
 - Split the work, start the Haiku workers the skill names (in parallel where your tool allows), review every
   file they write against the skill's `review-checklist.md`, and fix or send back what fails (max 2 rounds).
 - Use the `qa` CLI for every fact and state change; checkpoint after every work item.
+- Read the run's app profile and add what this phase verified with `npm run qa -- profile note` (skill
+  `qa-app-profile`). Flag what is unclear; never fill a gap with a guess.
 - Do not do the workers' job up front. If you cannot start subagents at all, log the exact error
   (`npm run qa -- log qa-generator "<error>"`) and return it to the coordinator, which will switch to flat mode.
 - Finish by writing the phase `summary.md`, setting the phase to `awaiting_approval`, and replying with
@@ -21,3 +23,4 @@ You run the **generate** phase of one QA run. Follow the **Phase agent procedure
 ## Skills to load
 
 - `qa-generate`: read and follow `SKILL.md` in `.claude/skills/qa-generate/` (Claude Code, Cursor) or `.github/skills/qa-generate/` (Copilot), unless your tool already loaded it.
+- `qa-app-profile`: read and follow `SKILL.md` in `.claude/skills/qa-app-profile/` (Claude Code, Cursor) or `.github/skills/qa-app-profile/` (Copilot), unless your tool already loaded it.

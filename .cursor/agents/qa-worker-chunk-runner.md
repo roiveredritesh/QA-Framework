@@ -18,9 +18,15 @@ model: claude-haiku-5-5
    - `reasoning:` one sentence on the suspected root cause.
    To decide, read the failing test and its case in `RUN/01-plan/test-plan.md`. If the app contradicts the
    case's Expected result, it is a product bug. Do not change any test.
+   A block may start with a `<!-- qa hint: ... -->` line from the CLI. **Locator failure** (an action could
+   not find its element, or found several) means `test-defect` unless the screenshot shows the element is
+   really missing (then name the screenshot path in evidence). **The writer assumed ...** means check that
+   assumption first: if it was wrong, it is a `test-defect` and your reasoning says which assumption.
+   Read the app profile's Waits and Known quirks if the task names one: a known slow page is not a bug.
 3. Run `npm run qa -- verify-chunk <chunk-id> --run <run-id>` and fix what it reports in the Triage section.
 4. Reply with one line only: `<chunk-id>: <passed> passed, <failed> failed, triaged, verify ok, model <your model id>`.
 
 ## Skills to load
 
 - `qa-execute`: read and follow `SKILL.md` in `.claude/skills/qa-execute/` (Claude Code, Cursor) or `.github/skills/qa-execute/` (Copilot), unless your tool already loaded it.
+- `qa-app-profile`: read and follow `SKILL.md` in `.claude/skills/qa-app-profile/` (Claude Code, Cursor) or `.github/skills/qa-app-profile/` (Copilot), unless your tool already loaded it.

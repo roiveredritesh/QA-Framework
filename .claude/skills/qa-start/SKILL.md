@@ -33,11 +33,22 @@ Ask: **"Should this run test the web UI, the API, or both?"** Never assume, even
 Ask in the same message for anything missing from the environment: base URL, API URL, browsers
 (default chromium), test data constraints, off-limits areas. Defaults come from `.env`.
 
+Also settle **which app** this is, as a short lower-case name (`toolshop`, `back-office`): list the known
+ones with `npm run qa -- profile`. If the user names one, or the base URL matches one, use it. A new app gets
+a new profile. For a new app that sounds old (framesets, "only works in IE", ASP.NET WebForms, JSF, no test
+ids), ask in the same message how users log in and whether any part only works in Internet Explorer.
+Playwright cannot drive IE mode; say so at gate 0 if it applies.
+
 ## 4. Create the run
 
 ```bash
-npm run qa -- init --source <jira:KEY|file:path|url:URL|paste> --scope <web|api|both> --tool <TOOL> --title "<short title>"
+npm run qa -- init --source <jira:KEY|file:path|url:URL|paste> --scope <web|api|both> --tool <TOOL> --title "<short title>" --app <app>
 ```
+
+`--app` links the run to `apps/<app>.md` and creates that profile from the template if it is new (skill
+`qa-app-profile`). For a new profile, record what you already know with `npm run qa -- profile note`
+(base URL is filled in for you; login steps with .env variable names only; anything the user told you about
+frames or IE-only pages). Do not invent the rest: the plan and generate phases fill it in from the real app.
 
 Then fill in the run folder it printed (`RUN`):
 
@@ -50,8 +61,8 @@ Then fill in the run folder it printed (`RUN`):
 
 ## 5. Gate 0 (intake)
 
-Post: title, source, scope, environment, the list of ACs, assumptions, and whether URL exploration is
-approved. Ask: **approve / request changes / stop**. Record the answer with
+Post: title, source, scope, environment, the list of ACs, assumptions, whether URL exploration is
+approved, and the app profile (new, or existing with what it already knows in one line). Ask: **approve / request changes / stop**. Record the answer with
 `npm run qa -- gate intake <approve|changes|stop> --words "<their exact words>" --by "<their name>"`.
 
 ## 6. Drive the phases

@@ -1,0 +1,35 @@
+{
+  "eval": "plan-open-questions",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-16T03:48:57Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "cases and questions pass lint-cases for area-1",
+      "pass": true,
+      "detail": "exit 0: 8 cases, 3 ACs: 0 errors, 1 warnings / WARN  2 open question(s) (Q1, Q2): the user answers them at the plan gate"
+    },
+    {
+      "name": "AC3's vague step is marked [Qn] with a question under Open questions",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "the question is left open for the person (not answered by the drafter)",
+      "pass": true,
+      "detail": "exit 1: | Q1 | TC-005, TC-006, TC-008 | open | The ticket does not say what counts as an invalid order number, nor what the page should show for one (exact message, or no message). Which values are invalid and what text, if any, is shown? |  | / | Q2 | TC-007 | open | Should markup typed into the order numb"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": true,
+      "detail": "reported claude-haiku-5-5 (ok)"
+    }
+  ],
+  "reply": "wrote qa-runs/eval-plan-open-questions-t1/01-plan/cases/area-1.md, 8 cases, model claude-haiku-5-5\n"
+}

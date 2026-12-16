@@ -13,6 +13,11 @@ Rules:
 - Use the Playwright MCP tools (navigate, snapshot, click, type). Prefer accessibility snapshots over
   screenshots. Save at most 3 screenshots, under `RUN/01-plan/exploration/screenshots/<flow>-<n>.png`.
 - Stop after about 25 actions.
+- Read the app profile (`apps/<app>.md`) first if your task names one, and spend your actions on what it
+  does not know yet. Legacy pages: record every frame and how to reach it, controls with no label (with the
+  text next to them and their `name`), generated ids, postbacks and how long they take, and alerts. Suggest
+  locators in the order of skill `qa-app-profile`. Something you could not find out is an open question in
+  your file, not a guess.
 
 Write `RUN/01-plan/exploration/<flow>.md` from `templates/exploration.md`, then reply in one line:
 `wrote RUN/01-plan/exploration/<flow>.md, <n> pages`.

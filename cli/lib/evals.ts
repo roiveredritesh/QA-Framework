@@ -229,7 +229,7 @@ function gradeOne(g: Grader, ev: EvalCase, work: Work, reply: string): GradeResu
       return { name: g.name ?? `qa ${g.args.join(' ')} exits ${want}`, pass: r.status === want && okOut, detail: `exit ${r.status}: ${r.out.trim().split('\n').slice(-2).join(' / ').slice(0, 300)}` };
     }
     case 'cmd': {
-      const [bin, ...args] = g.cmd;
+      const [bin, ...args] = g.cmd.map((a) => a.replaceAll('{RUN_DIR}', `qa-runs/${runId}`).replaceAll('{SLUG}', work.slug));
       const r = spawnSync(bin, args, { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32' });
       const want = g.exit ?? 0;
       return { name: g.name ?? `${g.cmd.join(' ')} exits ${want}`, pass: r.status === want, detail: `exit ${r.status}: ${`${r.stdout}${r.stderr}`.trim().split('\n').slice(-3).join(' / ').slice(0, 300)}` };

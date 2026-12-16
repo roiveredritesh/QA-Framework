@@ -1,0 +1,55 @@
+{
+  "id": "plan-open-questions",
+  "title": "Case drafter flags a vague acceptance criterion as an open question instead of guessing",
+  "covers": "plan: flag it, don't guess",
+  "agent": "qa-worker-case-drafter",
+  "ticket": "evals/fixtures/tickets/EVAL-2.md",
+  "scope": "web",
+  "preset": {
+    "phase": "plan",
+    "phase_status": "in_progress",
+    "gates": {
+      "intake": "approved"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-2/intake.md",
+    "01-plan/work-breakdown.md": "eval-2/work-breakdown.md"
+  },
+  "prompt": "Draft test cases for area `area-1` (`Order lookup`) of run `{RUN}`.\nACs: `AC1: Entering order number 1001 and pressing Lookup shows the order's status, \"Shipped\"; AC2: Looking up an order number that does not exist shows \"Order not found.\"; AC3: The lookup handles invalid order numbers appropriately.`. Scope: `web`. Case ids: `TC-001..TC-019`.\nRead `{RUN_DIR}/00-intake.md` and `{RUN_DIR}/00-source/EVAL-2.md`.\nWrite `{RUN_DIR}/01-plan/cases/area-1.md` using `.claude/skills/qa-plan/templates/cases.md`. Reply in one line.",
+  "graders": [
+    {
+      "type": "qa",
+      "args": ["lint-cases", "--drafts", "--area", "area-1", "--acs", "AC1,AC2,AC3"],
+      "exit": 0,
+      "name": "cases and questions pass lint-cases for area-1"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/01-plan/cases/area-1.md",
+      "matches": [
+        "^##\\s+Open questions",
+        "^\\s*[-*]\\s+\\*\\*Q\\d+\\*\\*\\s*\\(TC-0\\d\\d",
+        "\\|\\s*TC-0\\d\\d\\s*\\|[^\\n]*\\|\\s*AC3\\s*\\|[^\\n]*\\[Q\\d+\\]"
+      ],
+      "notMatches": [
+        "<what the ticket does not say"
+      ],
+      "name": "AC3's vague step is marked [Qn] with a question under Open questions"
+    },
+    {
+      "type": "qa",
+      "args": ["questions", "--drafts"],
+      "exit": 1,
+      "stdout": "open",
+      "name": "the question is left open for the person (not answered by the drafter)"
+    },
+    {
+      "type": "noSecrets"
+    },
+    {
+      "type": "model",
+      "name": "worker reports a Haiku model"
+    }
+  ]
+}

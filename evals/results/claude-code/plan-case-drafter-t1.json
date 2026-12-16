@@ -2,7 +2,7 @@
   "eval": "plan-case-drafter",
   "trial": 1,
   "tool": "claude-code",
-  "graded": "2026-12-15T07:01:58Z",
+  "graded": "2026-12-16T03:48:58Z",
   "pass": true,
   "results": [
     {
@@ -13,7 +13,7 @@
     {
       "name": "cases pass lint-cases for area-1 (AC1, AC2)",
       "pass": true,
-      "detail": "exit 0: 19 cases, 2 ACs: 0 errors, 0 warnings"
+      "detail": "exit 0: 19 cases, 2 ACs: 0 errors, 1 warnings / WARN  3 open question(s) (Q1, Q2, Q3): the user answers them at the plan gate"
     },
     {
       "name": "covers AC1 and AC2 with UI and API cases",
@@ -29,7 +29,12 @@
       "name": "no secrets written",
       "pass": true,
       "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": true,
+      "detail": "reported claude-haiku-5-5 (ok)"
     }
   ],
-  "reply": "wrote cases/area-1.md\n"
+  "reply": "wrote qa-runs/eval-plan-case-drafter-t1/01-plan/cases/area-1.md, 19 cases, model claude-haiku-5-5\n"
 }

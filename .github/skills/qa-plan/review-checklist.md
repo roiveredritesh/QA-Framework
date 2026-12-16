@@ -13,5 +13,13 @@ For every area file `01-plan/cases/<area-id>.md`:
 - [ ] Priorities are sensible: happy paths of ACs are P1.
 - [ ] No duplicates across areas (same steps and expectation).
 - [ ] Nothing contradicts the ticket; assumptions are listed, not hidden.
+- [ ] **Flag it, don't guess:** a step or expectation the ticket does not pin down (which page, which
+      control, which value, which message, what "appropriately" means) is marked `[Qn]` with a question
+      under `## Open questions`, not filled in with an invented button name, URL or message. A plausible
+      invented detail is a rework reason even if it looks right.
+- [ ] Each question names its case ids, asks one thing, and can be answered in a sentence.
+- [ ] Known app quirks from the profile (login, frames, IE-only parts) are reflected in preconditions or
+      listed as out of scope.
 
-Whole plan: `npm run qa -- lint-cases --write` has 0 errors, and `traceability.md` shows every AC covered.
+Whole plan: `npm run qa -- lint-cases --write` has 0 errors, `traceability.md` shows every AC covered, and
+`npm run qa -- questions` lists every open question that the summary shows.

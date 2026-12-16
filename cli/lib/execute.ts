@@ -2,7 +2,8 @@ import { existsSync, rmSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { loadPlanCases } from './cases.ts';
 import { loadConfig } from './config.ts';
-import { flattenResults, listTests, runPlaywright, type FlatResult, type FlatTest, type PwReport } from './playwright.ts';
+import { LOCATOR_ERROR_RE, flattenResults, listTests, runPlaywright, type FlatResult, type FlatTest, type PwReport } from './playwright.ts';
+import { profileEnv } from './profile.ts';
 import { parseFrontMatter, withFrontMatter } from './frontmatter.ts';
 import { appendLog, readState, upsertItem, ownTests } from './state.ts';
 import { QaError, ROOT, mdTable, readJson, readText, sha256, writeJson, writeText } from './util.ts';
@@ -119,6 +120,14 @@ export function runEnv(runDir: string): Record<string, string> {
   return env;
 }
 
+/** CLI-written guidance inside a triage block (an HTML comment, so it is not a triage field). */
+export function triageHint(r: FlatResult): string {
+  const hints: string[] = [];
+  if (LOCATOR_ERROR_RE.test(r.error)) hints.push('locator failure: the test did not find its element. Usually test-defect (wrong locator, frame or wait); product-bug only if the screenshot shows the element is really missing');
+  if (r.assumptions?.length) hints.push(`the writer assumed: ${r.assumptions.join('; ')}. A failure here may mean the assumption was wrong (test-defect)`);
+  return hints.length ? `<!-- qa hint: ${hints.join(' · ').replace(/--/g, '-')} -->\n` : '';
+}
+
 const FACTS_START = '<!-- facts: written by qa run-chunk; do not edit -->';
 const FACTS_END = '<!-- /facts -->';
 
@@ -137,6 +146,7 @@ export function runChunk(runDir: string, id: string, root = ROOT): { counts: Ret
   upsertItem(runDir, { id, status: 'in_progress' });
   const targets = [...new Set(chunk.tests.map((t) => `${t.file}:${t.line}`))];
   const res = runPlaywright(['test', ...targets, `--project=${chunk.project}`, '--reporter=json,blob', `--output=${rel(root, join(raw, 'test-results'))}`], {
+    ...profileEnv(typeof readState(runDir).app === 'string' ? String(readState(runDir).app) : undefined, root),
     ...runEnv(runDir),
     PLAYWRIGHT_JSON_OUTPUT_FILE: join(raw, 'results.json'),
     PLAYWRIGHT_BLOB_OUTPUT_FILE: blob,
@@ -163,7 +173,7 @@ ${failures
   .map((r) => {
     const key = `### ${r.tcIds.join(', ') || r.title} · ${r.project}`;
     const prev = oldTriage.split(/^### /m).find((b) => `### ${b}`.startsWith(key));
-    return prev ? `### ${prev.trim()}\n` : `${key}\n\n- category:\n- evidence:\n- reasoning:\n`;
+    return prev ? `### ${prev.trim()}\n` : `${key}\n\n${triageHint(r)}- category:\n- evidence:\n- reasoning:\n`;
   })
   .join('\n')}`
     : '## Triage\n\nNo failures.\n';
@@ -230,6 +240,8 @@ export function verifyChunk(runDir: string, id: string, root = ROOT): string[] {
     else {
       if (!(TRIAGE_CATEGORIES as readonly string[]).includes(t.category)) problems.push(`${id}: ${key} has category "${t.category}"; use one of ${TRIAGE_CATEGORIES.join(', ')}`);
       if (!t.evidence) problems.push(`${id}: ${key} has no evidence`);
+      // A locator that found nothing is a test mistake unless a screenshot or trace shows the element is really missing.
+      if (t.category === 'product-bug' && LOCATOR_ERROR_RE.test(r.error) && !/\.(png|jpe?g|zip|webm)\b|trace|screenshot/i.test(t.evidence)) problems.push(`${id}: ${key} is a locator failure triaged product-bug without a screenshot or trace in evidence; locator failures are test-defect unless the evidence shows the element is really missing`);
     }
   }
   if (!problems.length) {

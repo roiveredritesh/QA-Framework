@@ -21,6 +21,8 @@ export interface FlatTest {
   project: string;
   tcIds: string[];
   tags: string[];
+  /** Details the test writer inferred instead of reading them in the case: `annotation: { type: 'assumption' }`. */
+  assumptions?: string[];
 }
 
 export interface FlatResult extends FlatTest {
@@ -33,6 +35,17 @@ export interface FlatResult extends FlatTest {
 }
 
 export const TC_RE = /^TC-\d{3,}$/;
+
+function assumptionsOf(t: PwTest): string[] {
+  return [...new Set((t.annotations ?? []).filter((a) => a.type.toLowerCase() === 'assumption' && a.description).map((a) => a.description!.trim()))];
+}
+
+/**
+ * Errors where an action (click, fill, ...) could not find or pick its element, or a locator matched
+ * several elements: usually a test mistake. A failed expect(...) is not matched: "element(s) not found" in
+ * an assertion can be the product bug the case is about.
+ */
+export const LOCATOR_ERROR_RE = /\b(?:locator|frameLocator|page|frame)\.(?:click|dblclick|fill|press|pressSequentially|type|check|uncheck|setChecked|selectOption|hover|setInputFiles|focus|tap|dragTo|waitFor|textContent|innerText|inputValue|getAttribute)\b[^]*?(?:timeout|waiting for|resolved to)|strict mode violation/i;
 
 function walk(suite: PwSuite, prefix: string[], out: { spec: PwSpec; path: string[] }[]): void {
   for (const spec of suite.specs ?? []) out.push({ spec, path: prefix });
@@ -73,6 +86,7 @@ export function flatten(report: PwReport, root = ROOT): FlatTest[] {
         project: t.projectName,
         tcIds: tags.filter((x) => TC_RE.test(x)),
         tags,
+        assumptions: assumptionsOf(t),
       });
     }
   }
@@ -105,6 +119,7 @@ export function flattenResults(report: PwReport, root = ROOT): FlatResult[] {
         project: t.projectName,
         tcIds: tags.filter((x) => TC_RE.test(x)),
         tags,
+        assumptions: assumptionsOf(t),
         outcome: outcomeOf(t),
         durationMs: Math.round(t.results.reduce((a, r) => a + (r.duration || 0), 0)),
         retries: Math.max(0, t.results.length - 1),

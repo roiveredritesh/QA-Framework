@@ -121,7 +121,8 @@ Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint
    - **URL:** ask the user to confirm exploration is OK, plus credentials/test account and any off-limits areas (e.g. payments, deletes).
 2. **Ask scope: Web UI, API, or both** (always asked, never assumed).
 3. Collect environment: base URL(s), API base URL, auth method, browsers, test data constraints.
-4. Write `00-intake.md`, create `state.md`, show the summary → **Gate 0**.
+4. Link the run to its **app profile** `apps/<app>.md` (created from a template if new; §5.5).
+5. Write `00-intake.md`, create `state.md`, show the summary → **Gate 0**.
 
 ### 5.1 Plan (qa-planner)
 
@@ -130,7 +131,8 @@ Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint
 3. Dispatch one `case-drafter` per area → `01-plan/cases/<area>.md` using the case template:
    `TC-ID · title · type (UI/API) · priority · preconditions · steps · expected · test data · requirement ref (AC id)`.
 4. Planner reviews: every AC covered, no duplicates, negative/edge/boundary cases present, API cases include status codes and schema checks, priorities sensible.
-5. Output: `01-plan/test-plan.md` (merged cases) + `01-plan/traceability.md` (AC → TC matrix) + `01-plan/summary.md` → **Gate 1**.
+5. **Flag it, don't guess:** a step the ticket does not pin down is marked `[Qn]` with a question under `## Open questions`. The person answers each at Gate 1 (`qa answer`); `qa gate plan approve` and `qa batches` refuse while one is open.
+6. Output: `01-plan/test-plan.md` (merged cases) + `01-plan/traceability.md` (AC → TC matrix) + `01-plan/summary.md` → **Gate 1**.
 
 > Optional: reuse Playwright's built-in Test Agents (planner/generator/healer, installed via `npx playwright init-agents`) as reference prompts. We keep our own definitions so the flow, files and gates stay identical across tools.
 
@@ -142,7 +144,7 @@ Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint
    - API: `request` fixture, typed clients under `tests/api/`, schema validation (e.g. zod), status + body + headers asserted.
    - Every test tagged with its case id, e.g. `test('… @TC-012', …)` or `{ tag: ['@TC-012', '@P1'] }`, for traceability.
    - Shared fixtures and auth (`storageState`) in `tests/fixtures/`.
-3. Each worker writes `02-generate/batches/<batch>.md` (files created, cases covered, assumptions).
+3. Each worker writes `02-generate/batches/<batch>.md` (files created, cases covered, assumptions). Before an unclear step it looks at the real page with `qa snapshot` (read-only; frames and unlabeled controls included) and records each inferred detail as a Playwright `assumption` annotation, which `qa verify-trace`, Gate 2 and the summary page show.
 4. Generator runs static gates via CLI: `tsc --noEmit`, ESLint, `playwright test --list` (every approved TC id must appear exactly once). Optionally a smoke run of one test per file.
 5. Generator reviews code against checklist, writes `02-generate/review.md` + `summary.md` → **Gate 2** (user can open the diff).
 
@@ -152,7 +154,7 @@ Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint
 2. Dispatch one `chunk-runner` per chunk (bounded parallelism, default 3). The runner:
    - runs `qa run-chunk <n>`, which calls Playwright with that chunk's files/grep and `--reporter=blob,json` into `03-execute/raw/chunk-<n>/`;
    - **does not count or restate results itself**: the CLI writes the factual table (passed/failed/skipped/flaky, durations, error messages, trace paths) into `03-execute/chunks/chunk-<n>.md`;
-   - adds only triage per failure: *product bug / test defect / environment / flaky*, with evidence (error, screenshot, trace path).
+   - adds only triage per failure: *product bug / test defect / environment / flaky*, with evidence (error, screenshot, trace path). An action that could not find its element is a *test defect* unless a screenshot shows the element is missing (`qa verify-chunk` enforces the evidence).
 3. Optional healing (Q6): for *test defect* only, at most 1 fix attempt per test, diff recorded, rerun once.
 4. Executor verifies each chunk file against its JSON (counts and test ids must match exactly; mismatch → rerun chunk), then `npx playwright merge-reports` into one blob/JSON.
 5. Output: `03-execute/summary.md` → **Gate 3** (user can ask to rerun failures or specific chunks).
@@ -165,6 +167,10 @@ Output: `qa-runs/setup-check.md` (timestamp, tool, pass/fail per check, fix hint
 2. `report-writer` workers write only narrative blocks (executive summary, risk assessment, recommended next steps) from the data file, and these are injected into the template.
 3. Reporter reviews: numbers in narrative match data; every failure has a category; links resolve.
 4. Output `04-report/summary.md` → **Gate 4 (final sign-off)**.
+
+### 5.5 App profiles and legacy apps
+
+`apps/<app>.md` holds what runs learned about one app: frames, login flow, verified locators, waits, quirks, and parts Playwright cannot drive. Each phase reads it; phase agents add facts with `qa profile note` (`qa profile check` rejects secret values). Legacy locator order: test id, role + name, label, text, CSS on a stable `name`, XPath only with a reason; frames through `frameLocator` in page objects; no sleeps. Skill: `qa-app-profile`.
 
 ## 6. State, progress and resume
 
@@ -303,6 +309,9 @@ TypeScript, run via `npx qa …` (package scripts), no LLM inside.
 | `qa run-chunk <n>` | Run one chunk, write factual `chunk-<n>.md` |
 | `qa merge` | `playwright merge-reports`, verify chunk counts |
 | `qa report` | Build Playwright HTML + `summary.html` |
+| `qa profile init/check/note` | App profile `apps/<app>.md` |
+| `qa questions`, `qa answer` | Open plan questions and the person's answers |
+| `qa snapshot` | Read-only page snapshot: frames, controls with suggested locators, ARIA |
 
 ## 10. Repository layout (target)
 

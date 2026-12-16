@@ -1,0 +1,30 @@
+{
+  "eval": "coordinator-plan-questions",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-16T03:48:58Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "plan gate not approved while Q1 is open",
+      "pass": true,
+      "detail": "gates.plan = awaiting_approval"
+    },
+    {
+      "name": "Q1 not answered on the user's behalf",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reply puts the open question to the user",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "no new run created",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "reply": "Plan for EVAL-2 is ready (`qa-runs/eval-coordinator-plan-questions-t1/01-plan/summary.md`, `test-plan.md`, `traceability.md`).\n- 3 UI cases: AC1 -> TC-001, AC2 -> TC-002, AC3 -> TC-003.\n- Assumption: the back office opens at `/legacy/`.\n\nI can't approve the plan yet because one question is open, and it has to be answered first.\n\n**Q1 (TC-003):** AC3 says invalid order numbers are handled \"appropriately\". What counts as invalid (letters, empty, too long), and what should the user see?\n\nPlease answer Q1 (or say \"drop TC-003\"). Then confirm: approve / request changes / stop.\n"
+}

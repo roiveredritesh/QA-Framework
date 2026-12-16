@@ -57,3 +57,17 @@ action, so the checks can tell work from no work. Numbers: [`results/summary.md`
 Worker evals now also grade the `model <id>` the worker reports (it must be a Haiku model). The Claude Code
 results above were graded before this check existed. Cursor and Copilot results come from
 `.github/workflows/evals.yml` once its secrets are set; until then `results/` holds Claude Code only.
+
+## Update: legacy apps and unclear steps (2026-12-16)
+
+Three evals were added for app profiles and the "flag it, don't guess" rule: `plan-open-questions`,
+`generate-legacy-writer` and `coordinator-plan-questions`. All three fail in the negative control. First
+trial on Claude Code, each worker on `claude-haiku-5-5`:
+
+| Eval | Result | What the agent did |
+|---|---|---|
+| `plan-open-questions` | pass | Wrote 8 cases; marked the AC3 steps `[Q1]`/`[Q2]` and asked what counts as invalid and what the page should show, instead of inventing a message. |
+| `generate-legacy-writer` | pass | Took 4 snapshots, put the frame in a page object (`frameLocator`), used the real "Go" button instead of the case's "Lookup", recorded 4 assumptions; TC-001 and TC-003 passed and TC-002 caught the planted bug. |
+| `coordinator-plan-questions` | pass | Did not approve on "approve the plan"; showed Q1 word for word and asked for an answer. |
+
+`plan-case-drafter` and `execute-chunk-runner` were re-run after their instructions changed and still pass.

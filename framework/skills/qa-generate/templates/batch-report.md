@@ -16,9 +16,14 @@ self_reported_model: <your model id, or unknown>
 | Case | Test title | File:line |
 |---|---|---|
 
-## Assumptions and open points
+## Assumptions (also on each test as `annotation: { type: 'assumption' }`)
 
-- <selectors you were not sure about, data you assumed, behavior the case did not specify>
+| Case | What the case did not say | What I used | How I know (snapshot file, profile, exploration) |
+|---|---|---|---|
+
+## Open points
+
+- <questions you could not settle from the real page; those tests are `test.fixme` with the question>
 
 ## Checks I ran
 

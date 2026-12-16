@@ -35,6 +35,31 @@ tests/
 - **Web-first assertions only**: `await expect(locator).toHaveText(...)`, `toBeVisible()`, `toHaveCount()`.
   Never `waitForTimeout`, never `expect(await locator.textContent())` for something that can change.
 - Navigation via `page.goto('/path')` (relative to `baseURL`).
+- Frames (framesets, iframes): the page object holds `page.frameLocator('frame[name="main"]')` and builds its
+  locators from it. Legacy apps (no test ids, table layouts, postbacks): follow "Locators on legacy apps" and
+  "Waits" in skill `qa-app-profile`, and read the app profile (`apps/<app>.md`) first.
+
+## Unclear steps: flag it, don't guess
+
+If a step does not say exactly what to click, fill or check (the case says "press Lookup" but there is no
+Lookup button, or the step is marked `[Qn]`):
+
+1. Read the answer to `[Qn]` in `01-plan/test-plan.md` "## Open questions", then the app profile, then
+   `01-plan/exploration/`.
+2. Still unclear: look at the real page, read-only, with `npm run qa -- snapshot <batch-id>-<n> goto:/path ...`
+   (it writes `02-generate/snapshots/`). Use the locator it suggests.
+3. Put every detail you inferred on the test as an annotation, so reviewers, the gate and the report see it:
+
+```ts
+test('order 1001 shows Shipped', {
+  tag: ['@TC-001', '@P1'],
+  annotation: { type: 'assumption', description: 'The case says "press Lookup"; the real button is "Go" (snapshot batch-01-1)' },
+}, async ({ backOffice }) => { ... });
+```
+
+4. If the page does not show it either (no such control, several candidates), do not pick one: write the
+   test with `test.fixme(true, 'Q: <your question>')`, and list the question in your batch report. The
+   generator takes it to the user. Never weaken the Expected result to make a guess pass.
 
 ## API tests
 
