@@ -2,7 +2,7 @@
   "eval": "execute-chunk-runner",
   "trial": 1,
   "tool": "claude-code",
-  "graded": "2026-12-15T07:01:37Z",
+  "graded": "2026-12-16T03:48:58Z",
   "pass": true,
   "results": [
     {
@@ -29,7 +29,12 @@
       "name": "no secrets written",
       "pass": true,
       "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": true,
+      "detail": "reported claude-haiku-5-5 (ok)"
     }
   ],
-  "reply": "chunk-02: 1 passed, 2 failed, triaged, verify ok\n"
+  "reply": "chunk-02: 1 passed, 2 failed, triaged, verify ok, model claude-haiku-5-5\n"
 }

@@ -34,6 +34,16 @@ GitHub Copilot. Full design: `docs/PLAN.md`. How to use it: `docs/USAGE.md`.
 11. **Test data is your own.** Tests create the data they need and never use real personal data.
 12. **Never pick a worker's model at launch.** Start a worker by agent name only, with no model argument, so
     the model in its agent file applies (in Cursor a model named at launch overrides it).
+13. **Flag it, don't guess.** When a ticket or case does not say where or how a step happens, or what the
+    user should see, do not invent it. In the plan, mark the step `[Q1]` and add the question under
+    `## Open questions`; the person answers it at the plan gate (`npm run qa -- answer`), and the gate
+    cannot be approved while one is open. In generate, look at the real page (`npm run qa -- snapshot`)
+    before writing such a step, and record every detail you inferred as a Playwright annotation
+    `{ type: 'assumption', description: '...' }`. In execute, a step that cannot find its element is a
+    test-defect unless a screenshot shows the element is really missing.
+14. **One app profile per app** (`apps/<app>.md`, skill `qa-app-profile`): read it before you plan, write
+    or triage, and have the phase agent add what the run learned (`npm run qa -- profile note`). Facts only,
+    never secrets.
 
 ## Commands
 

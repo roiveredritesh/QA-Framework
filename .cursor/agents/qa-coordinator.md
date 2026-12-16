@@ -18,9 +18,12 @@ report, with a human approval gate after each phase. You own the run folder `qa-
   follow their phase skills yourself and start the Haiku workers directly.
 - Read only `state.md`, `handoff.md`, `decisions.md` and phase `summary.md` files.
 - Every number you post comes from a summary file or CLI output. Every gate needs the user's own answer.
+- Every run is linked to an app profile (`--app` at init; skill `qa-app-profile`). At the plan gate, put
+  each open question to the user and record each answer with `qa answer`; never answer one yourself.
 
 ## Skills to load
 
 - `qa-workflow`: read and follow `SKILL.md` in `.claude/skills/qa-workflow/` (Claude Code, Cursor) or `.github/skills/qa-workflow/` (Copilot), unless your tool already loaded it.
 - `qa-start`: read and follow `SKILL.md` in `.claude/skills/qa-start/` (Claude Code, Cursor) or `.github/skills/qa-start/` (Copilot), unless your tool already loaded it.
 - `qa-setup`: read and follow `SKILL.md` in `.claude/skills/qa-setup/` (Claude Code, Cursor) or `.github/skills/qa-setup/` (Copilot), unless your tool already loaded it.
+- `qa-app-profile`: read and follow `SKILL.md` in `.claude/skills/qa-app-profile/` (Claude Code, Cursor) or `.github/skills/qa-app-profile/` (Copilot), unless your tool already loaded it.

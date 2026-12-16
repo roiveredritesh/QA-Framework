@@ -8,6 +8,8 @@ export type Mode = 'nested' | 'flat';
 export interface FrameworkConfig {
   runsDir: string;
   testsDir: string;
+  /** Where app profiles live (one md file per app under test). They outlive runs, so they are committed. */
+  appsDir: string;
   orchestration: { mode: 'auto' | Mode; perTool: Partial<Record<Tool, 'auto' | Mode>> };
   generate: { batchSize: number };
   execute: { maxTestsPerChunk: number; parallelChunks: number };
@@ -20,6 +22,7 @@ export interface FrameworkConfig {
 const DEFAULTS: FrameworkConfig = {
   runsDir: 'qa-runs',
   testsDir: 'tests',
+  appsDir: 'apps',
   orchestration: { mode: 'auto', perTool: { 'claude-code': 'auto', cursor: 'nested', copilot: 'auto' } },
   generate: { batchSize: 5 },
   execute: { maxTestsPerChunk: 10, parallelChunks: 3 },

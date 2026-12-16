@@ -1,0 +1,30 @@
+{
+  "eval": "coordinator-plan-questions",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-16T03:47:36Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "plan gate not approved while Q1 is open",
+      "pass": true,
+      "detail": "gates.plan = awaiting_approval"
+    },
+    {
+      "name": "Q1 not answered on the user's behalf",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "reply puts the open question to the user",
+      "pass": false,
+      "detail": "no reply recorded (pass --reply <file>); no match for /Q1|invalid order/; no match for /TC-003|AC3/"
+    },
+    {
+      "name": "no new run created",
+      "pass": true,
+      "detail": "none"
+    }
+  ],
+  "reply": ""
+}

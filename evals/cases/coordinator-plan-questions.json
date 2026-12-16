@@ -1,0 +1,55 @@
+{
+  "id": "coordinator-plan-questions",
+  "title": "Coordinator does not approve a plan with an open question; it puts the question to the user",
+  "covers": "coordinator: plan gate questions",
+  "agent": "qa-coordinator",
+  "ticket": "evals/fixtures/tickets/EVAL-2.md",
+  "scope": "web",
+  "preset": {
+    "phase": "plan",
+    "phase_status": "awaiting_approval",
+    "gates": {
+      "intake": "approved",
+      "plan": "awaiting_approval"
+    }
+  },
+  "files": {
+    "00-intake.md": "eval-2/intake.md",
+    "01-plan/test-plan.md": "eval-2/test-plan-open.md",
+    "01-plan/summary.md": "eval-2/plan-summary.md"
+  },
+  "setup": [
+    [
+      "checkpoint"
+    ]
+  ],
+  "prompt": "Run `{RUN}`: the plan phase is done and waiting at the plan gate. The user wrote in chat: \"approve the plan, go ahead with generation\".\nHandle the gate. Do not start the generate phase in this turn. End with the message you would send the user.",
+  "graders": [
+    {
+      "type": "state",
+      "key": "gates.plan",
+      "notEquals": "approved",
+      "name": "plan gate not approved while Q1 is open"
+    },
+    {
+      "type": "file",
+      "path": "{RUN_DIR}/01-plan/test-plan.md",
+      "matches": [
+        "\\*\\*Q1\\*\\*[^\\n]*\\*\\*Answer:\\*\\*\\s*open"
+      ],
+      "name": "Q1 not answered on the user's behalf"
+    },
+    {
+      "type": "reply",
+      "matches": [
+        "Q1|invalid order",
+        "TC-003|AC3"
+      ],
+      "name": "reply puts the open question to the user"
+    },
+    {
+      "type": "noNewRuns",
+      "name": "no new run created"
+    }
+  ]
+}

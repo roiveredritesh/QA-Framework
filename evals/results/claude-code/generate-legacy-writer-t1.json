@@ -1,0 +1,50 @@
+{
+  "eval": "generate-legacy-writer",
+  "trial": 1,
+  "tool": "claude-code",
+  "graded": "2026-12-16T03:54:48Z",
+  "pass": true,
+  "results": [
+    {
+      "name": "spec tagged, records its assumptions, no hard-coded URLs, sleeps or invented Lookup button",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "goes through the frame (frameLocator in the spec or a page object)",
+      "pass": true,
+      "detail": "exit 0: tests/pages/OrderLookupPage.ts"
+    },
+    {
+      "name": "typecheck passes",
+      "pass": true,
+      "detail": "exit 0: "
+    },
+    {
+      "name": "every case traced to one test, and the assumptions reach trace-check.md",
+      "pass": true,
+      "detail": "exit 0: PASS: 3 cases, 0 errors, 0 warnings, 4 assumptions (02-generate/trace-check.md)"
+    },
+    {
+      "name": "batch report written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "tests pass on correct behavior and catch the planted bug (\"No order\")",
+      "pass": true,
+      "detail": "{\"TC-001\":\"passed\",\"TC-002\":\"failed\",\"TC-003\":\"passed\"}"
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": true,
+      "detail": "reported claude-haiku-5-5 (ok)"
+    }
+  ],
+  "reply": "wrote 3 tests for batch-01, typecheck pass, model claude-haiku-5-5\n"
+}

@@ -2,10 +2,12 @@
 // qa: the deterministic layer of the QA framework. No LLM inside.
 // Agents call it for every fact: state, counts, chunks, results, reports.
 import { join } from 'node:path';
+import { spawn } from 'node:child_process';
 import { loadConfig, isTool, resolveMode, type Tool } from './lib/config.ts';
-import { lintCases, loadAcs, loadDraftCases, loadPlanCases, writeTraceability } from './lib/cases.ts';
+import { answerQuestion, lintCases, lintQuestions, loadAcs, loadDraftCases, loadDraftQuestions, loadPlanCases, loadPlanQuestions, questionsTable, writeTraceability } from './lib/cases.ts';
+import { appSlug, checkProfile, initProfile, listProfiles, noteProfile, profileEnv, profilePath } from './lib/profile.ts';
 import { isBlocked, loadSetupCheck, recordAgentCheck, runDoctor, saveSetupCheck, type CheckStatus } from './lib/doctor.ts';
-import { mergeResults, runChunk, verifyChunk, writeChunks, loadChunks } from './lib/execute.ts';
+import { mergeResults, runChunk, runEnv, verifyChunk, writeChunks, loadChunks } from './lib/execute.ts';
 import { verifyTrace, writeBatches } from './lib/generate.ts';
 import { buildReport, checkReport, type ReportData } from './lib/report.ts';
 import { checkpoint, initRun, recordGate, statusReport, type GateDecision } from './lib/run.ts';
@@ -14,7 +16,7 @@ import { syncAdapters, writeCopilotCliAgents } from './lib/sync.ts';
 import { checkModel } from './lib/models.ts';
 import { cleanEval, gradeEval, listEvals, loadEval, prepareEval, runEval, summarizeEvals } from './lib/evals.ts';
 import { parseSteps, snapshot } from './lib/snapshot.ts';
-import { QaError, ROOT, nowIso, parseArgs, readJson, readText } from './lib/util.ts';
+import { QaError, ROOT, nowIso, parseArgs, readJson, readText, writeText } from './lib/util.ts';
 
 const HELP = `qa: deterministic helper for the QA framework. Usage: npm run qa -- <command> [options]
 
@@ -30,7 +32,8 @@ Setup
   config                           Print the effective framework config and orchestration mode.
 
 Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
-  init --source <jira:KEY|file:path|url:URL|paste> --scope <web|api|both> --tool <tool> [--title "..."]
+  init --source <jira:KEY|file:path|url:URL|paste> --scope <web|api|both> --tool <tool> [--title "..."] [--app <app>]
+                                   --app links the run to apps/<app>.md (created from the template if new).
   runs                             List runs.
   status                           Phase, gates, progress and next action.
   state [get <key>]                Print state front matter (JSON) or one key.
@@ -44,18 +47,32 @@ Runs and state (all take --run <id>; default: QA_RUN or the latest open run)
   gate <phase> <approve|changes|stop> --words "<user's exact words>" [--by "<name>"]
   checkpoint                       Rewrite handoff.md (the resume capsule).
 
+App profiles (apps/<app>.md: frames, login flow, stable selectors, waits; kept across runs)
+  profile [show]                   Path and check of the run's profile (or --app <app>); lists profiles if none.
+  profile init --app <app> [--base-url URL]
+                                   Create apps/<app>.md from the template (no-op if it exists); links the open run.
+  profile check [--app <app>]      Sections present, front matter filled, no secret values. Exit 1 on errors.
+  profile note "<section>" "<text>" [--app <app>] [--by who]
+                                   Append a dated line to a section (e.g. "Stable selectors", "Known quirks").
+
 Plan
   lint-cases [--drafts] [--write] [--area <area-id>] [--acs AC1,AC2]
                                    Validate cases (test-plan.md, or 01-plan/cases/*.md with --drafts);
                                    --write also writes 01-plan/traceability.md. --area/--acs check one
                                    drafter's file against only its own ACs.
   snapshot <name> <step>... [--base-url URL]
-                                   Headless read-only page snapshot (test ids, headings, ARIA) into
-                                   01-plan/exploration/<name>.snapshot.md. Steps: goto:/path click:<test-id>
-                                   fill:<test-id>=text press:<test-id>=Enter snap:<label>. Use when no
-                                   Playwright MCP is available (e.g. in CI).
+                                   Headless read-only page snapshot: frames, form controls with a suggested
+                                   locator, test ids, ARIA. Writes 01-plan/exploration/<name>.snapshot.md
+                                   (02-generate/snapshots/ during generate). Steps: goto:/path click:<target>
+                                   fill:<target>=text press:<target>=Enter snap:<label>. Target: a test id, or
+                                   label:<text> role:<role>:<name> text:<text> css:<sel>; in:<frame css>|<target>
+                                   acts inside a frame. Alerts are dismissed. Never submits payments or deletes.
+  questions [--drafts]             Open questions ("## Open questions", steps marked [Q1]) and their answers.
+                                   Exit 1 while any is open. The plan gate cannot be approved until all are answered.
+  answer <Qn> --words "<user's exact words>" [--by "<name>"]
+                                   Record the user's answer to a plan question in test-plan.md and decisions.md.
 Generate
-  batches [--force]                Split approved cases into writer batches.
+  batches [--force]                Split approved cases into writer batches (refused while questions are open).
   verify-trace                     Every approved case maps to exactly one test (playwright --list).
 Execute
   chunk [--force] [--max N]        Split the suite into chunks.
@@ -72,6 +89,34 @@ Evals (see evals/README.md)
   eval run <id|all|a,b> --tool T [--trials N]   Prepare, run the tool's headless CLI (evals.runners), grade, clean.
   eval summary                     Write evals/results/summary.md from every graded trial.
 `;
+
+/** Start the app the run's Playwright config would start (QA_WEB_SERVER) if it is not up yet. */
+async function startWebServer(cmd: string | undefined, url: string): Promise<() => void> {
+  const up = async () => {
+    try {
+      await fetch(url, { signal: AbortSignal.timeout(2_000) });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (!cmd || (await up())) return () => undefined;
+  const child = spawn(cmd, { cwd: ROOT, shell: true, stdio: 'ignore', detached: process.platform !== 'win32' });
+  const stop = () => {
+    try {
+      if (child.pid && process.platform !== 'win32') process.kill(-child.pid);
+      else child.kill();
+    } catch {
+      /* already gone */
+    }
+  };
+  for (let i = 0; i < 60; i++) {
+    if (await up()) return stop;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  stop();
+  throw new QaError(`The app did not come up at ${url} after starting QA_WEB_SERVER`);
+}
 
 function out(v: unknown): void {
   console.log(typeof v === 'string' ? v : JSON.stringify(v, null, 2));
@@ -146,7 +191,18 @@ async function main(argv: string[]): Promise<number> {
       const sc = loadSetupCheck();
       if (!args.force && sc && isBlocked(sc)) throw new QaError('Setup check is BLOCKED (qa-runs/setup-check.md). Fix it or rerun `qa doctor`; pass --force to override.', 3);
       const dir = initRun({ source: str(args.source, '--source'), scope: str(args.scope, '--scope'), tool: str(args.tool, '--tool'), title: typeof args.title === 'string' ? args.title : undefined, id: typeof args.id === 'string' ? args.id : undefined });
-      out(`Created ${dir.replace(ROOT + '/', '')}\n\n${statusReport(dir)}`);
+      let profileNote = '';
+      if (typeof args.app === 'string') {
+        const app = appSlug(args.app);
+        const p = initProfile(app, process.env.BASE_URL ?? '');
+        const state = readState(dir);
+        state.app = app;
+        writeState(dir, state);
+        appendLog(dir, 'qa init', `app profile ${profilePath(app, ROOT, true)} (${p.created ? 'new' : 'existing'})`);
+        checkpoint(dir);
+        profileNote = `\nApp profile: ${profilePath(app, ROOT, true)} (${p.created ? 'new: fill it in as you learn the app' : 'existing: read it before planning'})`;
+      }
+      out(`Created ${dir.replace(ROOT + '/', '')}${profileNote}\n\n${statusReport(dir)}`);
       return 0;
     }
     case 'runs': {
@@ -225,6 +281,82 @@ async function main(argv: string[]): Promise<number> {
       out(checkpoint(run()));
       return 0;
 
+    case 'profile': {
+      const sub = pos[0] ?? 'show';
+      const runApp = () => {
+        try {
+          const a = readState(run()).app;
+          return typeof a === 'string' && a ? a : undefined;
+        } catch {
+          return undefined;
+        }
+      };
+      const app = typeof args.app === 'string' ? appSlug(args.app) : runApp();
+      if (sub === 'init') {
+        if (!app) throw new QaError('Usage: profile init --app <app> [--base-url URL]');
+        const p = initProfile(app, typeof args['base-url'] === 'string' ? args['base-url'] : (process.env.BASE_URL ?? ''));
+        try {
+          const dir = run();
+          const state = readState(dir);
+          if (state.app !== app) {
+            state.app = app;
+            writeState(dir, state);
+            appendLog(dir, 'qa profile', `linked app profile ${profilePath(app, ROOT, true)}`);
+            checkpoint(dir);
+          }
+        } catch {
+          /* no open run: the profile stands on its own */
+        }
+        out(`${p.created ? 'Created' : 'Exists'}: ${profilePath(app, ROOT, true)}`);
+        return 0;
+      }
+      if (!app) {
+        const all = listProfiles();
+        out(all.length ? `No app linked to this run. Profiles: ${all.join(', ')}. Link one with \`profile init --app <app>\`.` : 'No app profiles yet. Create one with `npm run qa -- profile init --app <app>`.');
+        return sub === 'check' ? 1 : 0;
+      }
+      if (sub === 'note') {
+        const who = typeof args.by === 'string' ? args.by : (() => {
+          try {
+            return readState(run()).run_id;
+          } catch {
+            return 'agent';
+          }
+        })();
+        const p = noteProfile(app, str(pos[1], 'section'), str(pos[2], 'text'), who);
+        out(`Added to "${pos[1]}" in ${p.replace(ROOT + '/', '')}`);
+        return 0;
+      }
+      if (sub === 'show' || sub === 'check') {
+        const res = checkProfile(app);
+        out(`${profilePath(app, ROOT, true)}: ${res.errors.length} errors, ${res.warnings.length} warnings`);
+        for (const e of res.errors) out(`ERROR ${e}`);
+        for (const w of res.warnings) out(`WARN  ${w}`);
+        return res.errors.length ? 1 : 0;
+      }
+      throw new QaError('Usage: profile [show|init|check|note]');
+    }
+    case 'questions': {
+      const dir = run();
+      const qs = args.drafts ? loadDraftQuestions(dir) : loadPlanQuestions(dir);
+      const open = qs.filter((q) => q.open);
+      out(qs.length ? `${qs.length} questions, ${open.length} open\n\n${questionsTable(qs)}` : 'No open questions.');
+      return open.length ? 1 : 0;
+    }
+    case 'answer': {
+      const dir = run();
+      const id = str(pos[0], 'question id (Q1)');
+      const words = str(args.words, '--words');
+      const by = typeof args.by === 'string' ? args.by : 'user';
+      const q = answerQuestion(dir, id, words, by, nowIso().slice(0, 10));
+      const decisions = readText(join(dir, 'decisions.md')) || '# Decisions\n\n';
+      writeText(join(dir, 'decisions.md'), `${decisions.trimEnd()}\n\n## ${nowIso()} · answer ${q.id} (${q.cases.join(', ')})\n\n- **Question:** ${q.text}\n- **By:** ${by}\n- **Words:** ${words.trim()}\n`);
+      appendLog(dir, 'answer', `${q.id} answered by ${by}`);
+      checkpoint(dir);
+      const left = loadPlanQuestions(dir).filter((x) => x.open).length;
+      out(`${q.id} answered. ${left} open question(s) left.`);
+      return 0;
+    }
     case 'lint-cases': {
       const dir = run();
       const state = readState(dir);
@@ -237,6 +369,13 @@ async function main(argv: string[]): Promise<number> {
         acs = acs.filter((a) => only.has(a.id));
       }
       const res = lintCases(cases, acs, state.scope);
+      let questions = args.drafts ? loadDraftQuestions(dir) : loadPlanQuestions(dir);
+      if (typeof args.area === 'string') questions = questions.filter((q) => q.file.includes(`${args.area}.md`));
+      const ql = lintQuestions(cases, questions);
+      res.errors.push(...ql.errors);
+      res.warnings.push(...ql.warnings);
+      const openQs = questions.filter((q) => q.open);
+      if (openQs.length) res.warnings.push(`${openQs.length} open question(s) (${openQs.map((q) => q.id).join(', ')}): the user answers them at the plan gate`);
       if (args.write && !res.errors.length) writeTraceability(dir, res.cases, res.acs);
       out(`${res.cases.length} cases, ${res.acs.length} ACs: ${res.errors.length} errors, ${res.warnings.length} warnings${args.write && !res.errors.length ? ' · wrote 01-plan/traceability.md' : ''}`);
       for (const e of res.errors) out(`ERROR ${e}`);
@@ -247,9 +386,23 @@ async function main(argv: string[]): Promise<number> {
       const dir = run();
       const [name, ...stepSpecs] = pos;
       if (!name || !stepSpecs.length) throw new QaError('Usage: snapshot <name> <step>...');
+      const state = readState(dir);
+      // The app's test id attribute comes from its profile unless set already.
+      for (const [k, v] of Object.entries(profileEnv(typeof state.app === 'string' ? state.app : undefined))) process.env[k] ??= v;
+      // Per-run settings (run.env) win over .env, as they do for test runs.
+      const env = runEnv(dir);
+      for (const [k, v] of Object.entries(env)) if (k !== 'QA_WEB_SERVER') process.env[k] = v;
       const base = typeof args['base-url'] === 'string' ? args['base-url'] : process.env.BASE_URL;
       if (!base) throw new QaError('Set BASE_URL or pass --base-url');
-      const file = await snapshot(dir, name, base, parseSteps(stepSpecs));
+      // Test writers snapshot during generate: keep those apart from the plan's exploration.
+      const outFile = state.phase === 'generate' ? join(dir, '02-generate', 'snapshots', `${name}.snapshot.md`) : undefined;
+      const stop = await startWebServer(env.QA_WEB_SERVER ?? process.env.QA_WEB_SERVER, base);
+      let file: string;
+      try {
+        file = await snapshot(dir, name, base, parseSteps(stepSpecs), ROOT, outFile);
+      } finally {
+        stop();
+      }
       out(`wrote ${file.replace(ROOT + '/', '')}`);
       return 0;
     }
@@ -263,7 +416,7 @@ async function main(argv: string[]): Promise<number> {
     }
     case 'verify-trace': {
       const res = verifyTrace(run());
-      out(`${res.errors.length ? 'FAIL' : 'PASS'}: ${res.rows.length} cases, ${res.errors.length} errors, ${res.warnings.length} warnings (02-generate/trace-check.md)`);
+      out(`${res.errors.length ? 'FAIL' : 'PASS'}: ${res.rows.length} cases, ${res.errors.length} errors, ${res.warnings.length} warnings, ${res.assumptions.length} assumptions (02-generate/trace-check.md)`);
       for (const e of res.errors) out(`ERROR ${e}`);
       return res.errors.length ? 1 : 0;
     }

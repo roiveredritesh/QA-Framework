@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import { listFiles, mdTable, readText, writeText } from './util.ts';
+import { QaError, listFiles, mdTable, readText, writeText } from './util.ts';
 
 export interface AcceptanceCriterion {
   id: string; // AC1
@@ -162,4 +162,119 @@ Total: ${cases.length} test cases for ${acs.length} acceptance criteria.
 
 export function writeTraceability(runDir: string, cases: TestCase[], acs: AcceptanceCriterion[]): void {
   writeText(join(runDir, '01-plan', 'traceability.md'), traceabilityMarkdown(cases, acs));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Open questions: "flag it, don't guess". A drafter that cannot tell from the ticket where or how a
+// step happens writes its best reading, marks the step with [Q1], and adds a line under
+// "## Open questions". The human settles each one at the plan gate (`qa answer`).
+
+export interface OpenQuestion {
+  id: string; // Q1
+  cases: string[]; // [TC-004]
+  text: string;
+  answer: string; // '' while open
+  open: boolean;
+  file: string;
+  line: number;
+}
+
+const QUESTION_RE = /^\s*[-*]\s+\**\s*(Q\d+)\s*\**\s*(?:\(([^)]*)\))?\s*:?\s*(.*)$/i;
+const OPEN_ANSWERS = /^(open|tbd|todo|pending|\?|-|—|\(open\))?$/i;
+
+/** Read the "## Open questions" section: lines like `- **Q1** (TC-004): question · **Answer:** open`. */
+export function parseQuestions(markdown: string, file = ''): OpenQuestion[] {
+  const lines = markdown.replace(/\r\n/g, '\n').split('\n');
+  const out: OpenQuestion[] = [];
+  let inSection = false;
+  for (let i = 0; i < lines.length; i++) {
+    const h = lines[i].match(/^#{2,3}\s+(.*)$/);
+    if (h) {
+      inSection = /^open questions/i.test(h[1].trim());
+      continue;
+    }
+    if (!inSection) continue;
+    const m = lines[i].match(QUESTION_RE);
+    if (!m) continue;
+    const rest = m[3];
+    const split = rest.split(/\*\*\s*Answer\s*:?\s*\*\*\s*:?/i);
+    const text = split[0].replace(/[\s·|]+$/, '').trim();
+    const answer = (split[1] ?? '').trim();
+    out.push({
+      id: m[1].toUpperCase(),
+      cases: (m[2] ?? '').split(/[,\s]+/).map((c) => c.trim().toUpperCase()).filter((c) => /^TC-\d{3,}$/.test(c)),
+      text,
+      answer: OPEN_ANSWERS.test(answer) ? '' : answer,
+      open: OPEN_ANSWERS.test(answer),
+      file,
+      line: i + 1,
+    });
+  }
+  return out;
+}
+
+/** Question ids a case refers to with [Q1] markers in its Steps, Expected or Preconditions. */
+export function caseQuestionRefs(c: TestCase): string[] {
+  const refs = `${c.preconditions} ${c.steps} ${c.expected} ${c.testData}`.match(/\[Q\d+\]/gi) ?? [];
+  return [...new Set(refs.map((r) => r.slice(1, -1).toUpperCase()))];
+}
+
+/** Check questions against the cases of the same file: ids unique, every [Qn] marker has a question, and back. */
+export function lintQuestions(cases: TestCase[], questions: OpenQuestion[]): { errors: string[]; warnings: string[] } {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const short = (f: string) => f.split('/').slice(-2).join('/');
+  const byFile = new Map<string, { cases: TestCase[]; questions: OpenQuestion[] }>();
+  for (const c of cases) {
+    if (!byFile.has(c.file)) byFile.set(c.file, { cases: [], questions: [] });
+    byFile.get(c.file)!.cases.push(c);
+  }
+  for (const q of questions) {
+    if (!byFile.has(q.file)) byFile.set(q.file, { cases: [], questions: [] });
+    byFile.get(q.file)!.questions.push(q);
+  }
+  for (const [file, { cases: cs, questions: qs }] of byFile) {
+    const ids = new Map<string, OpenQuestion>();
+    for (const q of qs) {
+      if (ids.has(q.id)) errors.push(`${q.id} (${short(file)}:${q.line}): duplicate question id (also at line ${ids.get(q.id)!.line})`);
+      ids.set(q.id, q);
+      if (!q.text) errors.push(`${q.id} (${short(file)}:${q.line}): question text is empty`);
+      const caseIds = new Set(cs.map((c) => c.id));
+      for (const tc of q.cases) if (!caseIds.has(tc)) errors.push(`${q.id} (${short(file)}:${q.line}): refers to ${tc}, which is not a case in this file`);
+      if (!cs.some((c) => caseQuestionRefs(c).includes(q.id))) warnings.push(`${q.id} (${short(file)}:${q.line}): no case step is marked [${q.id}]`);
+    }
+    for (const c of cs) for (const ref of caseQuestionRefs(c)) if (!ids.has(ref)) errors.push(`${c.id} (${short(file)}:${c.line}): step is marked [${ref}] but "## Open questions" has no ${ref}`);
+  }
+  return { errors, warnings };
+}
+
+export function loadPlanQuestions(runDir: string): OpenQuestion[] {
+  const plan = join(runDir, '01-plan', 'test-plan.md');
+  return parseQuestions(readText(plan), plan);
+}
+
+export function loadDraftQuestions(runDir: string): OpenQuestion[] {
+  return listFiles(join(runDir, '01-plan', 'cases'), (n) => n.endsWith('.md')).flatMap((f) => parseQuestions(readText(f), f));
+}
+
+/** Write the human's answer into test-plan.md, in place of "open". */
+export function answerQuestion(runDir: string, id: string, words: string, by: string, date: string): OpenQuestion {
+  const plan = join(runDir, '01-plan', 'test-plan.md');
+  const text = readText(plan);
+  const q = parseQuestions(text, plan).find((x) => x.id === id.toUpperCase());
+  if (!q) throw new QaError(`No question ${id} under "## Open questions" in 01-plan/test-plan.md`);
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const line = lines[q.line - 1];
+  const answer = `**Answer:** "${words.trim().replace(/\s*\n\s*/g, ' ')}" (${by}, ${date})`;
+  const idx = line.search(/\*\*\s*Answer\s*:?\s*\*\*/i);
+  lines[q.line - 1] = idx >= 0 ? `${line.slice(0, idx).trimEnd()} ${answer}` : `${line.trimEnd()} · ${answer}`;
+  writeText(plan, lines.join('\n'));
+  return parseQuestions(lines.join('\n'), plan).find((x) => x.id === q.id)!;
+}
+
+export function questionsTable(questions: OpenQuestion[]): string {
+  return mdTable(
+    ['Question', 'Cases', 'Status', 'Question text', 'Answer'],
+    questions.map((q) => [q.id, q.cases.join(', '), q.open ? 'open' : 'answered', q.text, q.answer]),
+  );
 }

@@ -1,5 +1,8 @@
 // A tiny shop used only by the eval suite, so evals do not depend on an outside site.
 // It has a deliberate bug: product search is case-sensitive (EVAL-1 AC2 says it must not be).
+// /legacy/ is an old-style order lookup (EVAL-2): a frameset, a table-layout form with no labels or test
+// ids, generated ids, and a slow full-page postback. Its deliberate bug: an unknown order shows "No order"
+// instead of "Order not found." (EVAL-2 AC2).
 // Run: node evals/fixtures/app/server.ts   (port from EVAL_APP_PORT, default 4599)
 import { createServer } from 'node:http';
 
@@ -36,6 +39,16 @@ form.addEventListener('submit', (e) => { e.preventDefault(); load(form.q.value.t
 load('');
 </script></body></html>`;
 
+const ORDERS: Record<string, string> = { '1001': 'Shipped', '1002': 'Processing' };
+
+const legacyPage = (order: string, status: string) => `<!doctype html><html><head><title>Order Lookup</title></head>
+<body bgcolor="#ffffff"><form method="post" action="/legacy/lookup" id="aspnetForm">
+<input type="hidden" name="__VIEWSTATE" value="dDwtMTA4NzE4NTk0Mzs7Pg==">
+<table border="0" cellpadding="2"><tr><td colspan="2"><font size="4"><b>Order Lookup</b></font></td></tr>
+<tr><td>Order No:</td><td><input type="text" name="ctl00$Main$txtOrder" id="ctl00_Main_txtOrder" value="${order.replace(/[^0-9A-Za-z-]/g, '')}" size="10"></td></tr>
+<tr><td></td><td><input type="submit" name="ctl00$Main$btnGo" value="Go" id="ctl00_Main_btnGo"></td></tr>
+<tr><td colspan="2"><span id="ctl00_Main_lblStatus">${status}</span></td></tr></table></form></body></html>`;
+
 const port = Number(process.env.EVAL_APP_PORT || 4599);
 createServer((req, res) => {
   const url = new URL(req.url || '/', 'http://localhost');
@@ -46,6 +59,33 @@ createServer((req, res) => {
   if (url.pathname === '/' ) {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
     return res.end(PAGE);
+  }
+  if (url.pathname === '/legacy/' || url.pathname === '/legacy') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end('<html><head><title>Back Office</title></head><frameset cols="160,*"><frame name="nav" src="/legacy/nav"><frame name="main" src="/legacy/lookup"></frameset></html>');
+  }
+  if (url.pathname === '/legacy/nav') {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end('<html><body><a href="/legacy/lookup" target="main">Order lookup</a><br><a href="/legacy/lookup" target="main">Reports</a></body></html>');
+  }
+  if (url.pathname === '/legacy/lookup') {
+    if (req.method === 'POST') {
+      let body = '';
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        const order = (new URLSearchParams(body).get('ctl00$Main$txtOrder') || '').trim();
+        // BUG (intentional): EVAL-2 AC2 says an unknown order shows "Order not found."
+        const status = !order ? 'Enter an order number.' : ORDERS[order] ? `Status: ${ORDERS[order]}` : 'No order';
+        // A slow postback, as old back-office apps have: tests must wait for the result, not sleep.
+        setTimeout(() => {
+          res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+          res.end(legacyPage(order, status));
+        }, 700);
+      });
+      return;
+    }
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    return res.end(legacyPage('', ''));
   }
   if (url.pathname === '/api/products') return json(200, { data: search(url.searchParams.get('q') || ''), total: search(url.searchParams.get('q') || '').length });
   const m = url.pathname.match(/^\/api\/products\/([^/]+)$/);

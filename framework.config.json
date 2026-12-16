@@ -2,6 +2,7 @@
   "$comment": "Framework settings. Read by the qa CLI and by the agents through `npm run qa -- config`.",
   "runsDir": "qa-runs",
   "testsDir": "tests",
+  "appsDir": "apps",
   "orchestration": {
     "$comment": "auto: nested where the tool allows it, else flat. Claude Code: depth from CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH. Copilot: nested when VS Code's chat.subagents.allowInvocationsFromSubagents is on. QA_ORCHESTRATION=flat|nested overrides.",
     "mode": "auto",

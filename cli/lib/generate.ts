@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadPlanCases, type TestCase } from './cases.ts';
+import { loadPlanCases, loadPlanQuestions, type TestCase } from './cases.ts';
 import { loadConfig } from './config.ts';
 import { listTests, type FlatTest } from './playwright.ts';
 import { readState, upsertItem, appendLog, ownTests, specSlug } from './state.ts';
@@ -31,6 +31,8 @@ export function writeBatches(runDir: string, force = false, root = ROOT): Batch[
   if (existsSync(jsonPath) && !force) throw new QaError('Batches already exist. Use --force to rebuild them (this resets generate work items).');
   const cases = loadPlanCases(runDir);
   if (!cases.length) throw new QaError('No cases in 01-plan/test-plan.md');
+  const open = loadPlanQuestions(runDir).filter((q) => q.open);
+  if (open.length) throw new QaError(`Open questions in 01-plan/test-plan.md must be answered before tests are written: ${open.map((q) => q.id).join(', ')}. Record answers with \`npm run qa -- answer <Qn> --words "..."\`.`, 3);
   const batches = makeBatches(cases, loadConfig(root).generate.batchSize);
   writeJson(jsonPath, batches);
   const byId = new Map(cases.map((c) => [c.id, c]));
@@ -58,7 +60,7 @@ export function loadBatches(runDir: string): Batch[] {
   return readJson<Batch[]>(p);
 }
 
-export interface TraceResult { errors: string[]; warnings: string[]; rows: [string, string, string, string][] }
+export interface TraceResult { errors: string[]; warnings: string[]; rows: [string, string, string, string][]; assumptions: [string, string, string][] }
 
 export function checkTrace(cases: TestCase[], tests: FlatTest[], scope: string): TraceResult {
   const errors: string[] = [];
@@ -89,7 +91,14 @@ export function checkTrace(cases: TestCase[], tests: FlatTest[], scope: string):
     rows.push([c.id, c.type, specs.map((s) => `${s[0].file}:${s[0].line}`).join(', ') || '—', projects.join(', ') || '—']);
   }
   if (scope === 'web' && tests.some((t) => t.project === 'api' && t.tcIds.some((tc) => planned.has(tc)))) warnings.push('Scope is web but some planned tests run in the api project');
-  return { errors, warnings, rows };
+  const assumptions: [string, string, string][] = [];
+  const seenSpec = new Set<string>();
+  for (const t of tests) {
+    if (!t.tcIds.some((tc) => planned.has(tc)) || seenSpec.has(t.id)) continue;
+    seenSpec.add(t.id);
+    for (const a of t.assumptions ?? []) assumptions.push([t.tcIds.join(', '), `${t.file}:${t.line}`, a]);
+  }
+  return { errors, warnings, rows, assumptions };
 }
 
 export function verifyTrace(runDir: string, root = ROOT): TraceResult {
@@ -106,7 +115,7 @@ Written by \`qa verify-trace\` from \`playwright test --list\`, for specs under 
 
 **Result: ${res.errors.length ? `FAIL (${res.errors.length} errors)` : 'PASS'}** · ${cases.length} cases · ${tests.length} test runs listed (tests × projects)
 
-${res.errors.length ? `## Errors\n\n${res.errors.map((e) => `- ${e}`).join('\n')}\n` : ''}${res.warnings.length ? `## Warnings\n\n${res.warnings.map((e) => `- ${e}`).join('\n')}\n` : ''}
+${res.assumptions.length ? `## Assumptions made while writing tests\n\nDetails a writer inferred from the real page because the case did not say them (\`annotation: { type: 'assumption' }\`). Check them at the generate gate.\n\n${mdTable(['Case', 'Test', 'Assumption'], res.assumptions)}\n\n` : ''}${res.errors.length ? `## Errors\n\n${res.errors.map((e) => `- ${e}`).join('\n')}\n` : ''}${res.warnings.length ? `## Warnings\n\n${res.warnings.map((e) => `- ${e}`).join('\n')}\n` : ''}
 ## Case → test
 
 ${mdTable(['Case', 'Type', 'Test', 'Projects'], res.rows)}

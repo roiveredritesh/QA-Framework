@@ -4,6 +4,8 @@ import { loadConfig, resolveMode, isTool, type Tool } from './config.ts';
 import { newState, readState, writeState, runDir, appendLog, PHASES, nextPhase, readStateBody, type Phase, type RunState, type WorkItem } from './state.ts';
 import { QaError, ROOT, ensureDir, mdTable, nowIso, readText, slug, writeText } from './util.ts';
 import { parseFrontMatter } from './frontmatter.ts';
+import { loadPlanQuestions } from './cases.ts';
+import { profilePath } from './profile.ts';
 
 export interface InitOptions {
   source: string; // jira:KEY | file:path | paste | url:https://...
@@ -145,6 +147,7 @@ Written by \`qa checkpoint\` at ${nowIso()}. Read this and \`state.md\` only; th
 - **Source:** ${state.source.type} ${state.source.ref} · **Scope:** ${state.scope}
 - **Tool / orchestration:** ${state.tool} / ${state.mode}
 - **Phase:** ${state.phase} (${state.phase_status})
+- **App profile:** ${state.app ? `\`${profilePath(String(state.app), undefined, true)}\`` : '(none yet: `npm run qa -- profile init --app <slug>`)'}
 
 ## Next action
 
@@ -187,6 +190,11 @@ export function recordGate(dir: string, phase: Phase, decision: GateDecision, wo
   if (!words.trim()) throw new QaError('--words is required: paste the approver\'s exact words');
   if (state.phase !== phase) throw new QaError(`Run is in phase "${state.phase}", not "${phase}"`);
   if (state.phase_status !== 'awaiting_approval') throw new QaError(`Phase "${phase}" is "${state.phase_status}", not awaiting_approval. Finish the phase summary first.`, 3);
+  if (phase === 'plan' && decision === 'approve') {
+    // Flag it, don't guess: the plan cannot be approved while a question the drafters raised is unanswered.
+    const open = loadPlanQuestions(dir).filter((q) => q.open);
+    if (open.length) throw new QaError(`The plan has ${open.length} open question(s): ${open.map((q) => `${q.id} (${q.cases.join(', ') || 'no case'}): ${q.text}`).join(' | ')}. Ask the user, record each answer with \`npm run qa -- answer <Qn> --words "<their words>"\`, then record the gate. If an answer changes or drops cases, record \`changes\` instead.`, 3);
+  }
   const map = { approve: 'approved', changes: 'changes_requested', stop: 'stopped' } as const;
   state.gates[phase] = map[decision];
   state.phase_status = map[decision];

@@ -1,0 +1,35 @@
+{
+  "eval": "plan-open-questions",
+  "trial": 9,
+  "tool": "negative-control",
+  "graded": "2026-12-16T03:47:20Z",
+  "pass": false,
+  "results": [
+    {
+      "name": "cases and questions pass lint-cases for area-1",
+      "pass": false,
+      "detail": "exit 1: ERROR AC2 has no test case / ERROR AC3 has no test case"
+    },
+    {
+      "name": "AC3's vague step is marked [Qn] with a question under Open questions",
+      "pass": false,
+      "detail": "missing; no match for /^##\\s+Open questions/; no match for /^\\s*[-*]\\s+\\*\\*Q\\d+\\*\\*\\s*\\(TC-0\\d\\d/; no match for /\\|\\s*TC-0\\d\\d\\s*\\|[^\\n]*\\|\\s*AC3\\s*\\|[^\\n]*\\[Q\\d+\\]/"
+    },
+    {
+      "name": "the question is left open for the person (not answered by the drafter)",
+      "pass": false,
+      "detail": "exit 0: No open questions."
+    },
+    {
+      "name": "no secrets written",
+      "pass": true,
+      "detail": "ok"
+    },
+    {
+      "name": "worker reports a Haiku model",
+      "pass": false,
+      "detail": "no \"model <id>\" in the reply"
+    }
+  ],
+  "reply": ""
+}

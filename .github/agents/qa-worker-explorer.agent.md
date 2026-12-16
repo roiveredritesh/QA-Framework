@@ -11,8 +11,10 @@ user-invocable: false
 # Explorer (one flow)
 
 Follow skill `qa-explore`. Read-only, only the flow in your task, nothing off-limits, about 25 actions max.
+Read the app profile first if your task names one; record frames, unlabeled controls and slow steps.
 Write `RUN/01-plan/exploration/<flow>.md` and reply with one line: `wrote RUN/01-plan/exploration/<flow>.md, model <your model id>`.
 
 ## Skills to load
 
 - `qa-explore`: read and follow `SKILL.md` in `.claude/skills/qa-explore/` (Claude Code, Cursor) or `.github/skills/qa-explore/` (Copilot), unless your tool already loaded it.
+- `qa-app-profile`: read and follow `SKILL.md` in `.claude/skills/qa-app-profile/` (Claude Code, Cursor) or `.github/skills/qa-app-profile/` (Copilot), unless your tool already loaded it.

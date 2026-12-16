@@ -22,7 +22,8 @@ npm run qa -- gate-check plan        # refuses if intake is not approved
 npm run qa -- phase plan in_progress
 ```
 
-Read `RUN/handoff.md`, `RUN/00-intake.md` and the source in `RUN/00-source/`. If `decisions.md` has a
+Read `RUN/handoff.md`, `RUN/00-intake.md` and the source in `RUN/00-source/`. If the handoff names an
+app profile, read its Login flow, Known quirks and Not testable here sections (skill `qa-app-profile`). If `decisions.md` has a
 "changes_requested" entry for plan, read it: redo only what it asks for.
 
 ### 1. Work breakdown
@@ -46,9 +47,15 @@ area-2 TC-020..TC-039, and so on. Register work items:
 Start one `qa-worker-explorer` per flow (in parallel if your tool allows), with this task:
 
 > Explore flow `<flow>` of `<base URL>` for run `RUN`. Starting page: `<url>`. Goal: `<what to look at>`.
-> Off-limits: `<list>`. Write `RUN/01-plan/exploration/<flow>.md` from the template in skill `qa-explore`.
+> Off-limits: `<list>`. App profile: `apps/<app>.md` (read it first). Write `RUN/01-plan/exploration/<flow>.md`
+> from the template in skill `qa-explore`.
 
 Mark each item `done` when its file exists (`npm run qa -- item explore-<flow> done --model <id from the reply>`).
+Then copy what exploration found about frames, waits and quirks into the profile with
+`npm run qa -- profile note "<section>" "<fact> (seen in exploration/<flow>.md)"`.
+
+No Playwright MCP? A drafter or you can still look at a page with `npm run qa -- snapshot` (read-only).
+Only with exploration approved.
 
 ### 3. Draft cases
 
@@ -56,7 +63,9 @@ Start one `qa-worker-case-drafter` per area (parallel where possible). Task:
 
 > Draft test cases for area `<area-id>` (`<area name>`) of run `RUN`.
 > ACs: `<AC ids with text>`. Scope: `<web|api|both>`. Case ids: `<TC-0xx..TC-0yy>`.
-> Read `RUN/00-intake.md` and, if present, `RUN/01-plan/exploration/<flow>.md`.
+> Read `RUN/00-intake.md`, the app profile `apps/<app>.md` if there is one, and, if present,
+> `RUN/01-plan/exploration/<flow>.md`. Flag what the ticket does not say: mark the step `[Q1]` and add the
+> question under `## Open questions`; do not invent buttons, pages, values or messages.
 > Write `RUN/01-plan/cases/<area-id>.md` using `.claude/skills/qa-plan/templates/cases.md`
 > (Copilot: `.github/skills/qa-plan/templates/cases.md`). Reply in one line.
 
@@ -72,8 +81,15 @@ once all areas are in, `npm run qa -- lint-cases --drafts` must show 0 errors.
 
 ### 5. Merge into the test plan
 
-Write `RUN/01-plan/test-plan.md`: a short intro (scope, environment, assumptions, out of scope), then one
-`## <Area name>` section per area containing its case table, unchanged in format. Then:
+Write `RUN/01-plan/test-plan.md`: a short intro (scope, environment, assumptions, out of scope), then a
+`## Open questions` section, then one `## <Area name>` section per area containing its case table,
+unchanged in format.
+
+**Open questions.** Collect every drafter's questions into the one section, numbered again from Q1 across
+the plan, and update the `[Qn]` markers in the case steps to match. Keep each line in the drafter's form:
+`- **Q1** (TC-004, TC-005): <question> · **Answer:** open`. Merge duplicates. Drop a question only if the
+ticket or the app profile already answers it (then fix the step and say so in `review.md`). Never answer a
+question yourself: only the person does, at the gate. Then:
 
 ```bash
 npm run qa -- lint-cases --write     # must be 0 errors; writes 01-plan/traceability.md
@@ -82,8 +98,9 @@ npm run qa -- lint-cases --write     # must be 0 errors; writes 01-plan/traceabi
 ### 6. Summary and handoff
 
 Write `RUN/01-plan/summary.md` (max 40 lines): number of cases (from lint-cases output), by type and
-priority, ACs covered (from `traceability.md`), negative/edge cases count, assumptions and open questions,
-what was explored. Then:
+priority, ACs covered (from `traceability.md`), negative/edge cases count, assumptions, what was explored,
+and **every open question in full** with its case ids (from `npm run qa -- questions`), because the
+coordinator shows them to the person at the gate and the gate cannot be approved until each is answered. Then:
 
 ```bash
 npm run qa -- phase plan awaiting_approval

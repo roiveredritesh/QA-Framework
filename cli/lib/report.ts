@@ -209,6 +209,7 @@ ${r.triage ? `<p><b>Evidence:</b> ${escapeHtml(r.triage.evidence)}</p><p><b>Susp
   }</section>
 ${flaky.length ? `<section class="card"><h2>Flaky tests (${flaky.length})</h2><table><thead><tr><th>Case</th><th>Test</th><th>Project</th><th>Retries</th><th>Triage</th></tr></thead><tbody>${flaky.map((r) => `<tr><td>${escapeHtml(r.tcIds.join(', '))}</td><td><a href="${escapeHtml(r.testUrl)}">${escapeHtml(r.title)}</a></td><td>${escapeHtml(r.project)}</td><td>${r.retries}</td><td>${chip(r.triage?.category || 'untriaged')} ${escapeHtml(r.triage?.reasoning || '')}</td></tr>`).join('')}</tbody></table></section>` : ''}
 <section class="card"><h2>Coverage gaps</h2>${gaps.length ? `<table><thead><tr><th>AC</th><th>Requirement</th><th>Status</th><th>Cases</th></tr></thead><tbody>${gaps.map((a) => `<tr><td>${escapeHtml(a.id)}</td><td>${escapeHtml(a.text)}</td><td>${chip(a.status)}</td><td>${escapeHtml(a.cases.join(', ') || '—')}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Every acceptance criterion has passing tests.</p>'}</section>
+${assumptionsSection(d)}
 ${narrativeBlock('risk-assessment', 'Risk assessment')}
 <section class="card"><h2>Slowest tests</h2><table><thead><tr><th>Test</th><th>Project</th><th>Case</th><th>Duration</th></tr></thead><tbody>${d.slowest.map((s) => `<tr><td>${escapeHtml(s.title)}</td><td>${escapeHtml(s.project)}</td><td>${escapeHtml(s.tcIds.join(', '))}</td><td>${secs(s.durationMs)}</td></tr>`).join('')}</tbody></table></section>
 ${narrativeBlock('next-steps', 'Recommended next steps')}
@@ -217,6 +218,12 @@ ${narrativeBlock('next-steps', 'Recommended next steps')}
 </body>
 </html>
 `;
+}
+
+function assumptionsSection(d: ReportData): string {
+  const rows = d.results.filter((r) => r.assumptions?.length);
+  if (!rows.length) return '';
+  return `<section class="card"><h2>Assumptions made while writing tests (${rows.length})</h2><p class="muted">The approved case did not say these details, so the test writer read them from the real page. A failure on one of these tests may mean the assumption was wrong.</p><table><thead><tr><th>Case</th><th>Project</th><th>Assumption</th><th>Result</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${escapeHtml(r.tcIds.join(', '))}</td><td>${escapeHtml(r.project)}</td><td>${escapeHtml((r.assumptions ?? []).join('; '))}</td><td>${chip(r.outcome)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 export function readNarrative(runDir: string): Record<string, string> {
